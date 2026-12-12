@@ -6,7 +6,7 @@ Herramienta de consulta de las fichas técnicas EPSS 2024-2028 para áreas de sa
 
 ## Contenido
 
-La recopilación recibida el 27 de octubre de 2026 incorpora 37 indicadores de evaluación y 47 complementarios, respaldados por 100 documentos. Los PDF se conservan sin modificaciones y se comprueban mediante SHA-256. Los indicadores agrupados en una misma ficha oficial tienen accesos separados por código.
+La actualización 2027 incorpora el diseño consolidado de la Dirección Compra de Servicios de Salud y las fichas del primer nivel incluidas en el paquete de modificaciones. Las versiones sustituidas se pueden consultar desde sus enlaces históricos. Los PDF se conservan sin modificaciones y se comprueban mediante SHA-256.
 
 Cada indicador comparte una fuente para Resumen y Completa. Los CIE-10 distinguen selección, exclusión y registro. Los rangos y familias no se ofrecen como un diagnóstico único para copiar. El PDF original conserva tablas y presentación; la vista Completa ofrece lectura por páginas del texto íntegro, con tipografía legible. Los campos se leen en vertical; las fracciones y las tablas se adaptan a la pantalla conservando sus relaciones. La ficha escaneada 11-02-3.0 tiene transcripción revisada visualmente.
 
