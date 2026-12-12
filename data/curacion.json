@@ -1752,32 +1752,25 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "06-01-2.0_COBERTURA_DE_ATENCIÓN_DM2.pdf",
-      "categoryId": "06",
+      "id": "06-01-2.1",
       "kind": "evaluation",
+      "categoryId": "06",
       "title": "Cobertura de atención de DM2",
-      "population": "Personas de 20 años y más con DM2 que consultan por primera vez en el año.",
+      "population": "Personas de 20 años y más con diabetes mellitus tipo 2. El denominador corresponde a los casos esperados en el área de salud.",
       "requiredActions": [
-        "Brindar y registrar la consulta de primera vez en el año por DM2."
+        "Contabilizar una vez a cada persona con diabetes mellitus tipo 2 atendida por primera vez en el año según los perfiles y servicios de la ficha.",
+        "Estimar los casos esperados con las prevalencias proyectadas por sexo y grupo de edad y la pirámide poblacional del área de salud."
       ],
       "timing": [
-        "Período anual; se identifica la primera consulta del año."
+        "Medición anual. En cada monitoreo se acumula desde enero hasta la fecha de corte."
       ],
       "recording": [
-        "Registrar el diagnóstico E11 y la atención en EDUS. Se utiliza el Cubo DCSS EPSS Cardiovascular DM2."
+        "Verificar asignación territorial y los registros del EDUS descritos en la ficha."
       ],
       "pitfalls": [
-        "La cobertura se calcula contra la población con DM2 estimada y ajustada del área, no contra todas las personas que consultaron.",
-        "La atención se asigna al área donde se realizó la primera consulta del año."
+        "Comparar con cautela los resultados de hasta 2025. Cambió el método de estimación del denominador."
       ],
-      "essentialNotes": [
-        "El denominador utiliza estructura poblacional por edad y sexo, prevalencias nacionales y tendencia interanual. La ficha menciona población de 20 años y más en la definición, aunque una variable usa la expresión mayores de 20. Se conserva la redacción original en Completa.",
-        "El Manual GM_DCSS_MA01 (versión 01, 2026) modifica la estimación de población blanco: incorpora evolución interanual de prevalencia y estratificación por edad y sexo. Consulte el manual para el denominador; no use una prevalencia fija general como sustituto."
-      ],
-      "target": "Quinquenal: 56 %.",
-      "levels": [
-        "Primer Nivel"
-      ],
+      "essentialNotes": [],
       "cie10": [
         {
           "code": "E11",
@@ -1802,20 +1795,21 @@
           }
         }
       ],
-      "changes": [
-        "Versión 2.0: estimación de población ajustada por estructura de edad y sexo y tendencia interanual."
+      "levels": [
+        "Primer Nivel"
       ],
-      "calculation": "Consultas de primera vez en el año de personas de 20 años y más con DM2 ÷ población con DM2 estimada y ajustada para el área y año ×100.",
-      "evaluationRefs": [],
-      "code": "06-01-2.0",
-      "sourceId": "doc-237d6594542de495",
-      "id": "06-01-2.0",
-      "sourceLabel": "Ficha publicada · versión 2.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null,
-      "supportingSources": [
-        "doc-38a72400ad49481f"
-      ]
+      "target": "56 %. Línea base: 51 %.",
+      "calculation": "Personas únicas atendidas de primera vez en el año ÷ población blanco estimada × 100.",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Se actualiza la estimación de la población blanco. La ficha documenta la aplicación metodológica desde el primer monitoreo de 2026."
+      ],
+      "edition": 2027,
+      "effectiveFrom": "Primer monitoreo de la EPSS 2026, para la estimación del denominador según el Manual GM_DCSS_MA01.",
+      "sourceMember": "06-01-2.1_COBERTURA_DE_ATENCION_DM2.pdf",
+      "sourceId": "doc-e890e2f3134ba03b",
+      "code": "06-01-2.1"
     },
     {
       "sourceMember": "06_02_1_0_DM2_CONTROL_GLICÉMICO_ÓPTIMO.pdf",
@@ -1926,52 +1920,48 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "07-01-2.0_COBERTURA_HT.pdf",
-      "categoryId": "07",
+      "id": "07-01-2.1",
       "kind": "evaluation",
+      "categoryId": "07",
       "title": "Cobertura de atención de hipertensión",
-      "population": "Personas de 20 años y más con diagnóstico de hipertensión atendidas de primera vez en el período.",
+      "population": "Personas de 20 años y más con hipertensión. El denominador corresponde a los casos esperados en el área de salud.",
       "requiredActions": [
-        "Registrar la atención de primera vez del período con diagnóstico de HT."
+        "Contabilizar una vez a cada persona con hipertensión atendida por primera vez en el año según los perfiles y servicios de la ficha.",
+        "Estimar los casos esperados con las prevalencias proyectadas por sexo y grupo de edad y la pirámide poblacional del área de salud."
       ],
       "timing": [
-        "Período anual."
+        "Medición anual. En cada monitoreo se acumula desde enero hasta la fecha de corte."
       ],
       "recording": [
-        "Registrar el diagnóstico de HT y la atención en EDUS, Reporte de HT o Cubo Cardiovascular."
+        "Verificar asignación territorial y los registros del EDUS descritos en la ficha."
       ],
       "pitfalls": [
-        "El denominador es la población con HT estimada mediante ajuste por área, edad, sexo y tendencia interanual; no es el total de personas que consultaron."
+        "Comparar con cautela los resultados de hasta 2025. Cambió el método de estimación del denominador."
       ],
-      "essentialNotes": [
-        "El Manual GM_DCSS_MA01 (versión 01, 2026) modifica la estimación de población blanco: incorpora evolución interanual de prevalencia y estratificación por edad y sexo. Consulte el manual para el denominador; no use una prevalencia fija general como sustituto."
+      "essentialNotes": [],
+      "cie10": [
+        {
+          "code": "I10X",
+          "label": "Hipertensión esencial primaria",
+          "role": "Selección de población",
+          "criteria": "Código con el que la ficha identifica a las personas con hipertensión en los registros."
+        }
       ],
-      "target": "52 %.",
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [
-        {
-          "code": "I10",
-          "label": "Hipertensión esencial (primaria)",
-          "role": "Selección de población",
-          "criteria": "La ficha expresa I10x o I10X para identificar la familia diagnóstica de hipertensión esencial."
-        }
-      ],
+      "target": "52 %. Línea base: 48 %.",
+      "calculation": "Personas únicas atendidas de primera vez en el año ÷ población blanco estimada × 100.",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
       "changes": [
-        "Versión 2.0: ajusta la prevalencia por estructura poblacional y tendencia interanual."
+        "Se actualiza la estimación de la población blanco. La ficha documenta la aplicación metodológica desde el primer monitoreo de 2026."
       ],
-      "calculation": "Personas de 20 años y más atendidas por HT ÷ población estimada con HT ajustada al área y año ×100.",
-      "evaluationRefs": [],
-      "code": "07-01-2.0",
-      "sourceId": "doc-d4eb7fac02d652ea",
-      "id": "07-01-2.0",
-      "sourceLabel": "Ficha publicada · versión 2.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null,
-      "supportingSources": [
-        "doc-38a72400ad49481f"
-      ]
+      "edition": 2027,
+      "effectiveFrom": "Primer monitoreo de la EPSS 2026, para la estimación del denominador según el Manual GM_DCSS_MA01.",
+      "sourceMember": "07-01-2.1_COBERTURA_HT.pdf",
+      "sourceId": "doc-2fc954b559a56cd9",
+      "code": "07-01-2.1"
     },
     {
       "sourceMember": "07-02-2.0_CONTROL_ÓPTIMO_HT.pdf",
@@ -2025,32 +2015,20 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "08-03-1.0 ERC_Tamizaje Bioquímico HT-DM.pdf",
-      "categoryId": "08",
+      "id": "08-03-1.0",
       "kind": "evaluation",
+      "categoryId": "08",
       "title": "Tamizaje renal completo en HTA o DM2",
-      "population": "Personas de 20 años y más con HT, DM2 o ambas condiciones, atendidas de primera vez en el año.",
+      "population": "Personas de 20 años y más con HT, DM2 o ambas, según los criterios de inclusión y exclusión de la ficha.",
       "requiredActions": [
-        "Contar con creatinina sérica y una prueba de albuminuria IAC/RAC; usar IPC cuando no se dispone de RAC."
+        "Verificar el tamizaje bioquímico con creatinina sérica y una prueba de albuminuria o proteinuria según la ficha."
       ],
-      "timing": [
-        "Primer valor de creatinina sérica, IAC o IPC durante el año evaluado."
-      ],
+      "timing": [],
       "recording": [
-        "Registrar fecha de toma de muestra y resultado de creatinina sérica, IAC/RAC o IPC en los sistemas de laboratorio o el énfasis correspondiente de EDUS."
+        "Comprobar las pruebas con su fecha y resultado registrados."
       ],
-      "pitfalls": [
-        "Creatinina aislada no constituye pruebas completas.",
-        "Excluir a quienes tengan ERC N18.0–N18.9 registrada en el año anterior.",
-        "La falta de una o ambas pruebas corresponde a pruebas incompletas."
-      ],
-      "essentialNotes": [
-        "La ficha declara meta quinquenal en construcción y línea base a definir con el análisis 2026. No asignar un porcentaje por inferencia."
-      ],
-      "target": "Quinquenal: en construcción.",
-      "levels": [
-        "Primer Nivel"
-      ],
+      "pitfalls": [],
+      "essentialNotes": [],
       "cie10": [
         {
           "code": "I10",
@@ -2087,48 +2065,41 @@
           "criteria": "Excluir diagnóstico registrado en el año anterior. Es un rango de selección, no un código individual."
         }
       ],
+      "levels": [
+        "Primer Nivel"
+      ],
+      "target": "Meta quinquenal en construcción.",
+      "calculation": "Personas incluidas con ambas pruebas de tamizaje ÷ personas incluidas atendidas por primera vez en el período × 100.",
+      "sourceStatus": "design_2027",
+      "sourceLabel": "Diseño EPSS 2024-2028, actualización 2027",
       "changes": [
-        "Ficha 08-03-1.0 de tamizaje renal incorporada al catálogo descargado."
+        "Se referencia la definición de tamizaje bioquímico vigente en el consolidado 2027."
       ],
-      "calculation": "Personas de alto riesgo atendidas con creatinina y IAC o IPC completos ÷ personas de alto riesgo atendidas ×100.",
-      "evaluationRefs": [],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "Diseño EPSS 2024-2028 Actualización 2027.pdf",
+      "sourceId": "doc-9ee544f840cf6617",
       "code": "08-03-1.0",
-      "sourceId": "doc-a2293bb2769744b5",
-      "id": "08-03-1.0",
-      "sourceLabel": "Ficha publicada · versión 1.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "sourcePage": 74,
+      "sourceEndPage": 74
     },
     {
-      "sourceMember": "08-04-1.0 ERC_Confirmación Cronicidad HT-DM.pdf",
-      "categoryId": "08",
+      "id": "08-04-2.0",
       "kind": "evaluation",
+      "categoryId": "08",
       "title": "Confirmación de cronicidad renal en HTA o DM2",
-      "population": "Personas de 20 años y más con HT, DM2 o ambas, con sospecha de ERC en la ventana de selección.",
+      "population": "Personas de 20 años y más con HT, DM2 o ambas y con sospecha de ERC incluida en el período de evaluación.",
       "requiredActions": [
-        "Contar con prueba bioquímica de seguimiento oportuno para confirmar o descartar cronicidad.",
-        "La sospecha contempla TFGe <60 ml/min/1,73 m², RAC ≥30 mg/g, IPC ≥150 mg/g u otras alteraciones renales descritas en la ficha."
+        "Identificar a quienes cuentan con una prueba de seguimiento oportuna. La ficha excluye el diagnóstico de ERC registrado en el año anterior."
       ],
       "timing": [
-        "Seguimiento oportuno: prueba entre 90 y 119 días, previa o posterior al resultado inicial alterado.",
-        "La sospecha debe ocurrir entre los 118 días previos al inicio del período y los 119 días anteriores a su finalización; la prueba de seguimiento debe corresponder al período evaluado."
+        "La ficha admite pruebas previas o posteriores a la toma de muestra que originó la sospecha, con un intervalo de 90 a 180 días naturales inclusive, según los criterios del período evaluado."
       ],
       "recording": [
-        "Registrar fecha de toma de muestra y resultado de creatinina sérica, IAC/RAC o IPC en los sistemas de laboratorio o el énfasis correspondiente de EDUS."
+        "Comprobar fecha de toma de muestra y resultado de creatinina sérica, IAC o IPC."
       ],
-      "pitfalls": [
-        "Excluir a quienes tengan ERC (rango N18.0–N19 de la ficha) registrada en el año anterior.",
-        "Un control a <90 días o ≥120 días no cumple la ventana de seguimiento oportuno."
-      ],
-      "essentialNotes": [
-        "La evaluación utiliza las pruebas bioquímicas fundamentales; no incorpora sedimento urinario, histología ni imagen en su cálculo.",
-        "La TFGe se calcula mediante CKD-EPI 2021 sin ajuste racial.",
-        "Meta quinquenal en construcción; línea base a definir con el análisis 2026."
-      ],
-      "target": "Quinquenal: en construcción.",
-      "levels": [
-        "Primer Nivel"
-      ],
+      "pitfalls": [],
+      "essentialNotes": [],
       "cie10": [
         {
           "code": "N18.0–N19",
@@ -2137,139 +2108,37 @@
           "criteria": "Rango utilizado en la ficha para excluir diagnóstico registrado en el año anterior. Es un rango de selección, no un diagnóstico único para registrar."
         }
       ],
-      "changes": [],
-      "calculation": "Personas de alto riesgo con sospecha de ERC y prueba de seguimiento oportuno ÷ personas de alto riesgo con sospecha de ERC seleccionadas ×100.",
-      "evaluationRefs": [],
-      "code": "08-04-1.0",
-      "sourceId": "doc-910d2caf85efedcb",
-      "id": "08-04-1.0",
-      "sourceLabel": "Ficha publicada · versión 1.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "08-05-1.0 ERC_Confirmación Cronicidad ERCnt.pdf",
-      "categoryId": "08",
-      "kind": "evaluation",
-      "title": "Confirmación de cronicidad en sospecha de ERCnt",
-      "population": "Personas de 10 a 60 años con sospecha de ERC no tradicional, sin enfermedad asociada reconocida ni lesión/enfermedad renal aguda al diagnóstico.",
-      "requiredActions": [
-        "Contar con prueba bioquímica de seguimiento oportuno para confirmar o descartar cronicidad.",
-        "La sospecha contempla TFGe <60 ml/min/1,73 m², IAC ≥30 mg/g, IPC ≥150 mg/g o alteraciones renales descritas en la ficha."
-      ],
-      "timing": [
-        "Seguimiento oportuno: prueba entre 90 y 119 días, previa o posterior al resultado inicial alterado.",
-        "La sospecha debe ocurrir entre los 118 días previos al inicio del período y los 119 días anteriores a su finalización; la prueba de seguimiento debe corresponder al período evaluado."
-      ],
-      "recording": [
-        "Registrar fecha de toma de muestra y resultado de creatinina sérica, IAC/RAC o IPC en los sistemas de laboratorio o el énfasis correspondiente de EDUS."
-      ],
-      "pitfalls": [
-        "Excluir diabetes E10–E14, enfermedades hipertensivas I10–I15, nefropatía hereditaria N07, enfermedades autoinmunes M30–M36, uropatía obstructiva N13, malformaciones Q60–Q64, trastornos falciformes D57 y mieloma C90.",
-        "Excluir ERC N18.0–N19 registrada en el año anterior.",
-        "No clasificar como ERCnt cuando existe lesión renal aguda o enfermedad renal aguda al diagnóstico.",
-        "Seguimiento a <90 o ≥120 días no cumple la ventana de oportunidad."
-      ],
-      "essentialNotes": [
-        "La evaluación utiliza las pruebas bioquímicas fundamentales; no incorpora sedimento urinario, histología ni imagen en su cálculo.",
-        "La solicitud inicial de pruebas se realiza según criterio clínico; la ficha evalúa el seguimiento de los casos con sospecha.",
-        "Meta quinquenal en construcción; línea base a definir con el análisis 2026."
-      ],
-      "target": "Quinquenal: en construcción.",
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [
-        {
-          "code": "E10–E14",
-          "label": "Diabetes mellitus",
-          "role": "Exclusión",
-          "criteria": "Rango diagnóstico excluido de la población con sospecha de ERC no tradicional."
-        },
-        {
-          "code": "I10–I15",
-          "label": "Enfermedades hipertensivas",
-          "role": "Exclusión",
-          "criteria": "Rango diagnóstico excluido de la población con sospecha de ERC no tradicional."
-        },
-        {
-          "code": "N07",
-          "label": "Nefropatía hereditaria no clasificada en otra parte",
-          "role": "Exclusión",
-          "criteria": "Exclusión explícita de la ficha de ERCnt."
-        },
-        {
-          "code": "M30–M36",
-          "label": "Enfermedades autoinmunes sistémicas del tejido conjuntivo",
-          "role": "Exclusión",
-          "criteria": "Rango de exclusión; incluye enfermedades asociadas reconocidas como lupus."
-        },
-        {
-          "code": "N13",
-          "label": "Uropatía obstructiva y por reflujo",
-          "role": "Exclusión",
-          "criteria": "Exclusión explícita de la ficha de ERCnt."
-        },
-        {
-          "code": "Q60–Q64",
-          "label": "Malformaciones congénitas del sistema urinario",
-          "role": "Exclusión",
-          "criteria": "Rango de exclusión; no es un código único para registrar."
-        },
-        {
-          "code": "D57",
-          "label": "Trastornos falciformes",
-          "role": "Exclusión",
-          "criteria": "Exclusión explícita de la ficha de ERCnt."
-        },
-        {
-          "code": "C90",
-          "label": "Mieloma múltiple y tumores malignos de células plasmáticas",
-          "role": "Exclusión",
-          "criteria": "Exclusión explícita de la ficha de ERCnt."
-        },
-        {
-          "code": "N18.0–N19",
-          "label": "Enfermedad/insuficiencia renal",
-          "role": "Exclusión",
-          "criteria": "Rango utilizado en la ficha para excluir diagnóstico registrado en el año anterior. Es un rango de selección, no un diagnóstico único para registrar."
-        }
+      "target": "Meta quinquenal en construcción.",
+      "calculation": "Personas incluidas con prueba de seguimiento oportuna ÷ personas incluidas cuya sospecha de ERC cumple 180 días durante el período evaluado × 100.",
+      "sourceStatus": "design_2027",
+      "sourceLabel": "Diseño EPSS 2024-2028, actualización 2027",
+      "changes": [
+        "El consolidado identifica 08-04-2.0 para la confirmación de cronicidad en personas de alto riesgo."
       ],
-      "changes": [],
-      "calculation": "Personas de 10 a 60 años con sospecha de ERCnt y seguimiento oportuno ÷ personas de 10 a 60 años con sospecha de ERCnt seleccionadas ×100.",
-      "evaluationRefs": [],
-      "code": "08-05-1.0",
-      "sourceId": "doc-b44a8fb050bdcf8d",
-      "id": "08-05-1.0",
-      "sourceLabel": "Ficha publicada · versión 1.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "Diseño EPSS 2024-2028 Actualización 2027.pdf",
+      "sourceId": "doc-9ee544f840cf6617",
+      "code": "08-04-2.0",
+      "sourcePage": 75,
+      "sourceEndPage": 76
     },
     {
-      "sourceMember": "06_DM2_COBERTURA_SEGÚN_PREVALENCIA_POR_GRUPO.pdf",
-      "categoryId": "06",
+      "id": "comp-06-cobertura-edad-sexo",
       "kind": "complementary",
+      "categoryId": "06",
       "title": "Cobertura de DM2 por edad y sexo",
-      "population": "Personas de 20 años y más con DM2 que consultan por primera vez en el año.",
+      "population": "Población definida en la ficha complementaria de diabetes mellitus tipo 2.",
       "requiredActions": [
-        "Analizar la cobertura por sexo y grupos de edad 20–39, 40–64, 20–64 y 65 años y más."
+        "Calcular cobertura por sexo y grupo de edad con las prevalencias proyectadas y la población del grupo."
       ],
-      "timing": [
-        "Primera consulta del año; periodicidad anual."
-      ],
-      "recording": [
-        "Registrar diagnóstico E11 y consulta de primera vez en EDUS."
-      ],
-      "pitfalls": [
-        "Usar el denominador estimado y ajustado correspondiente a cada grupo, no el total de población atendida."
-      ],
-      "essentialNotes": [
-        "Línea base: se tomará de la EPSS 2026. La asignación del caso corresponde al área de la primera consulta del año."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
-      "levels": [
-        "Primer Nivel"
-      ],
+      "timing": [],
+      "recording": [],
+      "pitfalls": [],
+      "essentialNotes": [],
       "cie10": [
         {
           "code": "E11",
@@ -2294,16 +2163,23 @@
           }
         }
       ],
-      "changes": [],
-      "calculation": "Personas con DM2 atendidas de primera vez en cada grupo de edad y sexo ÷ población con DM2 estimada y ajustada para ese grupo ×100.",
-      "evaluationRefs": [
-        "06-01"
+      "levels": [
+        "Primer Nivel"
       ],
-      "id": "comp-06-cobertura-edad-sexo",
-      "sourceId": "doc-6d57d331a9942906",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Documento complementario incorporado al corte 2027."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "06_06_1C_a_06_11_1C_DM2_COBERTURA_SEGÚN_PREVALENCIA_POR_GRUPO.V1.1.pdf",
+      "sourceId": "doc-399f352f392f177d",
+      "relatedEvaluationCodes": [
+        "06-01-2.1"
+      ]
     },
     {
       "sourceMember": "06_DM2_CONTROL_ÓPTIMO_PARA CADA_PARAMETRO_CLÍNICO_POR_EDAD_Y_SEXO.pdf",
@@ -2347,86 +2223,72 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "06_DM2_INERCIA_TERAPEUTICA_CONTROL_GLICÉMICO-V2.0.pdf",
-      "categoryId": "06",
+      "id": "comp-06-inercia-glicemico",
       "kind": "complementary",
+      "categoryId": "06",
       "title": "Inercia terapéutica en el control glicémico de DM2",
-      "population": "Personas de 20 años y más con DM2 que consultan por primera vez en el año. Se seleccionan controles no óptimos persistentes y un mínimo de dos consultas.",
+      "population": "Personas con control glicémico en diabetes mellitus tipo 2 no óptimo que cumplen los criterios de inclusión de la ficha.",
       "requiredActions": [
-        "Identificar resultados de A1c no óptimos en cuatro momentos, uno cada tres meses, y verificar si hubo ajuste de dosis o tipo de medicamento."
+        "Identificar los registros persistentes de control no óptimo y comprobar si se ajustó la dosis o el medicamento, según la definición del indicador."
       ],
-      "timing": [
-        "Cuatro momentos trimestrales; completar un año de seguimiento desde el último monitoreo. Periodicidad anual."
-      ],
+      "timing": [],
       "recording": [
-        "Registrar fecha y resultado de A1c y las prescripciones con fecha, medicamento y dosis."
+        "Comprobar fechas, controles y prescripción farmacológica en el EDUS."
       ],
-      "pitfalls": [
-        "Excluir a quienes tengan solamente la consulta del listado base.",
-        "Excluir seguimiento menor de un año desde el último monitoreo.",
-        "Excluir a quienes presenten al menos un control óptimo en el período.",
-        "Excluir a quienes no tengan prescripción de medicamentos pese al control no óptimo.",
-        "La ausencia de fecha o resultado de la prueba se clasifica como control no óptimo."
-      ],
-      "essentialNotes": [
-        "Versión V-2.0. Línea base en construcción con resultados 2026. Es una medición de inercia; su porcentaje no es la proporción de personas con control óptimo."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [],
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [],
-      "changes": [],
-      "calculation": "Personas con DM2, control glicemico no óptimo e inercia ÷ personas con DM2 y control glicemico no óptimo seleccionadas ×100.",
-      "evaluationRefs": [
-        "06-02"
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Se incorpora la ficha complementaria de inercia terapéutica del paquete 2027."
       ],
-      "id": "comp-06-inercia-glicemico",
-      "sourceId": "doc-82fc47d80705edba",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "06_46_1C_DM2_INERCIA_TERAPEUTICA_CONTROL_GLICÉMICO-V2.0.pdf",
+      "sourceId": "doc-c3f9fcd5c881033c",
+      "relatedEvaluationCodes": [
+        "06-02-1.0"
+      ]
     },
     {
-      "sourceMember": "06_DM2_INERCIA_TERAPEUTICA_CONTROL_LIPÍDICO-V2.0.pdf",
-      "categoryId": "06",
+      "id": "comp-06-inercia-lipidico",
       "kind": "complementary",
+      "categoryId": "06",
       "title": "Inercia terapéutica en el control lipídico de DM2",
-      "population": "Personas de 20 años y más con DM2 que consultan por primera vez en el año. Se seleccionan controles no óptimos persistentes y un mínimo de dos consultas.",
+      "population": "Personas con control lipídico en diabetes mellitus tipo 2 no óptimo que cumplen los criterios de inclusión de la ficha.",
       "requiredActions": [
-        "Identificar resultados de LDL no óptimos en cuatro momentos, uno cada tres meses, y verificar si hubo ajuste de dosis o tipo de medicamento."
+        "Identificar los registros persistentes de control no óptimo y comprobar si se ajustó la dosis o el medicamento, según la definición del indicador."
       ],
-      "timing": [
-        "Cuatro momentos trimestrales; completar un año de seguimiento desde el último monitoreo. Periodicidad anual."
-      ],
+      "timing": [],
       "recording": [
-        "Registrar fecha y resultado de LDL y las prescripciones con fecha, medicamento y dosis."
+        "Comprobar fechas, controles y prescripción farmacológica en el EDUS."
       ],
-      "pitfalls": [
-        "Excluir a quienes tengan solamente la consulta del listado base.",
-        "Excluir seguimiento menor de un año desde el último monitoreo.",
-        "Excluir a quienes presenten al menos un control óptimo en el período.",
-        "Excluir a quienes no tengan prescripción de medicamentos pese al control no óptimo.",
-        "La ausencia de fecha o resultado de la prueba se clasifica como control no óptimo."
-      ],
-      "essentialNotes": [
-        "Versión V-2.0. Línea base en construcción con resultados 2026. Es una medición de inercia; su porcentaje no es la proporción de personas con control óptimo."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [],
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [],
-      "changes": [],
-      "calculation": "Personas con DM2, control lipidico no óptimo e inercia ÷ personas con DM2 y control lipidico no óptimo seleccionadas ×100.",
-      "evaluationRefs": [
-        "06-04"
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Se incorpora la ficha complementaria de inercia terapéutica del paquete 2027."
       ],
-      "id": "comp-06-inercia-lipidico",
-      "sourceId": "doc-70d78dab2fc2a373",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "06_47_1C_DM2_INERCIA_TERAPEUTICA_CONTROL_LIPÍDICO-V2.0.pdf",
+      "sourceId": "doc-7e1a70460aeffb71",
+      "relatedEvaluationCodes": [
+        "06-04-1.0"
+      ]
     },
     {
       "sourceMember": "06_DM2_PORCENTAJE_CON_METAS_ALCANZADAS_DE_MANERA_INTEGRAL.pdf",
@@ -2471,32 +2333,18 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "06_DM2_PORCENTAJE_CON_SOBREPESO_OBESIDAD_HT_DISLIPIDEMIA_DEPRESIÓN_ECV_ERC.pdf",
-      "categoryId": "06",
+      "id": "comp-06-condiciones-asociadas",
       "kind": "complementary",
+      "categoryId": "06",
       "title": "Condiciones asociadas en personas con DM2",
-      "population": "Personas de 20 años y más con DM2 que consultan por primera vez en el año.",
+      "population": "Población definida en la ficha complementaria de diabetes mellitus tipo 2.",
       "requiredActions": [
-        "Calcular por separado y en conjunto la presencia de IMC ≥25, HT, dislipidemia, depresión, ECV y ERC.",
-        "Desglosar IMC ≥25 en sobrepeso (≥25 y <30) y obesidad (≥30)."
+        "Medir las condiciones asociadas en el grupo atendido. Consulte el criterio y código de cada condición en el PDF."
       ],
-      "timing": [
-        "Período anual."
-      ],
-      "recording": [
-        "Registrar peso y talla en signos vitales para calcular IMC, y los diagnósticos asociados correspondientes."
-      ],
-      "pitfalls": [
-        "Los porcentajes de distintas condiciones tienen grupos superpuestos; no deben sumarse como categorías excluyentes."
-      ],
-      "essentialNotes": [
-        "La definición admite diagnóstico de depresión, ECV y ERC en consultas de primer, segundo o tercer nivel. La fuente de depresión menciona solo primer nivel; se conserva esa diferencia en el texto completo.",
-        "Obesidad 48 % e HT 78 % son líneas base, no metas. Las restantes líneas base se tomarán de EPSS 2026."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
-      "levels": [
-        "Primer Nivel"
-      ],
+      "timing": [],
+      "recording": [],
+      "pitfalls": [],
+      "essentialNotes": [],
       "cie10": [
         {
           "code": "E11",
@@ -2551,18 +2399,23 @@
           "criteria": "Identifica ERC asociada en personas atendidas por DM2."
         }
       ],
-      "changes": [],
-      "calculation": "Personas atendidas con DM2 y cada condición o conjunto de condiciones ÷ total de personas atendidas con DM2 ×100.",
-      "evaluationRefs": [
-        "06-02",
-        "06-03",
-        "06-04"
+      "levels": [
+        "Primer Nivel"
       ],
-      "id": "comp-06-condiciones-asociadas",
-      "sourceId": "doc-9eef8878b8e5f0e3",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Documento complementario incorporado al corte 2027."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "06_38_1C_a_06_45_1C_DM2_PORCENTAJE_CON_SOBREPESO_OBESIDAD_HT_DISLIPIDEMIA_DEPRESIÓN_ECV_ERC.pdf",
+      "sourceId": "doc-1d7e23d59ddf050c",
+      "relatedEvaluationCodes": [
+        "06-01-2.1"
+      ]
     },
     {
       "sourceMember": "06_DM2_PORCENTAJE_REALIZACION_A1C_POR_SEMESTRE.pdf",
@@ -2642,99 +2495,82 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "07_COBERTURA_CON_CONTROL_OPTIMO_HT.pdf",
-      "categoryId": "07",
+      "id": "comp-07-cobertura-con-control",
       "kind": "complementary",
+      "categoryId": "07",
       "title": "Cobertura poblacional de HTA con control óptimo",
-      "population": "Personas de 20 años y más con HT, según grupo de edad y sexo.",
+      "population": "Población definida en la ficha complementaria de hipertensión.",
       "requiredActions": [
-        "Medir el acceso con control óptimo respecto de la población con HT estimada y ajustada.",
-        "De 20 a 84 años con riesgo cardiovascular bajo o moderado: PAS <140 y PAD <90 mmHg.",
-        "De 20 años y más con diabetes, ERC, cardiopatía isquémica o alto riesgo cardiovascular: PAS <130 y PAD <80 mmHg.",
-        "De 85 años y más sin esas condiciones: PAS <140 y PAD <90 mmHg."
+        "Medir la cobertura poblacional con control óptimo, por edad y sexo según el código de la ficha."
       ],
-      "timing": [
-        "Consultas de primera vez y última consulta con PA registrada durante el período."
+      "timing": [],
+      "recording": [],
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [
+        {
+          "code": "I10X",
+          "label": "Hipertensión esencial primaria",
+          "role": "Selección de población",
+          "criteria": "Código con el que la ficha identifica a las personas con hipertensión en los registros."
+        }
       ],
-      "recording": [
-        "Registrar diagnóstico de HT y última PAS/PAD en EDUS; desglosar por edad y sexo."
-      ],
-      "pitfalls": [
-        "Excluir cifras inconsistentes: PAS <50 mmHg o PAD <40 mmHg.",
-        "Excluir consultas sin PA realizadas en PVP que no cuentan con SIES.",
-        "La ficha excluye a personas sin registro de peso y talla (IMC) y fumado (sí/no), atendidas en PVP sin SIES. Esta excepción no se generaliza a todas las consultas.",
-        "El denominador es población con HT estimada, no solo personas atendidas. No confundirlo con el porcentaje de control óptimo entre atendidos."
-      ],
-      "essentialNotes": [
-        "Versión V-2.0. Línea base a definir con resultados EPSS 2025. La ficha rotula Periodicidad como Quinquenal: en construcción; no declara una meta porcentual."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [
-        {
-          "code": "I10",
-          "label": "Hipertensión esencial (primaria)",
-          "role": "Selección de población",
-          "criteria": "La ficha expresa I10x o I10X para identificar la familia diagnóstica de hipertensión esencial."
-        }
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Documento complementario incorporado al corte 2027."
       ],
-      "changes": [],
-      "calculation": "Personas con HT y últimas cifras óptimas por edad y sexo ÷ población estimada con HT del mismo grupo, ajustada al área y año ×100.",
-      "evaluationRefs": [
-        "07-01",
-        "07-02"
-      ],
-      "id": "comp-07-cobertura-con-control",
-      "sourceId": "doc-3da3bcda0189494e",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "07_01_9C_a_07_01_16C_COBERTURA_CON_CONTROL_OPTIMO_HT.pdf",
+      "sourceId": "doc-81273f3be1b06598",
+      "relatedEvaluationCodes": [
+        "07-01-2.1"
+      ]
     },
     {
-      "sourceMember": "07_COBERTURA_HT_SEGUN_GRUPO_EDAD_SEXO.pdf",
-      "categoryId": "07",
+      "id": "comp-07-cobertura-edad-sexo",
       "kind": "complementary",
+      "categoryId": "07",
       "title": "Cobertura de HTA por edad y sexo",
-      "population": "Personas de 20 años y más con HT, según edad y sexo.",
+      "population": "Población definida en la ficha complementaria de hipertensión.",
       "requiredActions": [
-        "Calcular cobertura por edad y sexo con la prevalencia ajustada a la estructura poblacional del área y tendencia interanual."
+        "Calcular la cobertura por cada grupo de edad y sexo con la población blanco estimada."
       ],
-      "timing": [
-        "Consultas de primera vez del período."
+      "timing": [],
+      "recording": [],
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [
+        {
+          "code": "I10X",
+          "label": "Hipertensión esencial primaria",
+          "role": "Selección de población",
+          "criteria": "Código con el que la ficha identifica a las personas con hipertensión en los registros."
+        }
       ],
-      "recording": [
-        "Registrar diagnóstico y atención en EDUS, Reporte de HT o Cubo Cardiovascular."
-      ],
-      "pitfalls": [
-        "No sustituir el denominador por todas las personas que consultan ni utilizar una prevalencia única sin el ajuste definido."
-      ],
-      "essentialNotes": [
-        "Versión V-2.0. Línea base a definir con EPSS 2025. La ficha rotula Periodicidad como Quinquenal: en construcción; no es una meta porcentual."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [
-        {
-          "code": "I10",
-          "label": "Hipertensión esencial (primaria)",
-          "role": "Selección de población",
-          "criteria": "La ficha expresa I10x o I10X para identificar la familia diagnóstica de hipertensión esencial."
-        }
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Documento complementario incorporado al corte 2027."
       ],
-      "changes": [],
-      "calculation": "Personas atendidas con HT por edad y sexo ÷ población con HT estimada y ajustada para el mismo grupo ×100.",
-      "evaluationRefs": [
-        "07-01"
-      ],
-      "id": "comp-07-cobertura-edad-sexo",
-      "sourceId": "doc-0525bf354915e7f2",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "07_01_1C_a_07_01_8C_COBERTURA_HT_SEGUN_GRUPO_EDAD_SEXO.pdf",
+      "sourceId": "doc-7557f627dea9dbb9",
+      "relatedEvaluationCodes": [
+        "07-01-2.1"
+      ]
     },
     {
       "sourceMember": "07_CONTROL_OPTIMO_ HT_POR_GRUPO_DE_EDAD.pdf",
@@ -2786,51 +2622,51 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "07_INERCIA_TERAPEUTICA_CONTROL_HT_V2.0.pdf",
-      "categoryId": "07",
+      "id": "comp-07-inercia-terapeutica",
       "kind": "complementary",
+      "categoryId": "07",
       "title": "Inercia terapéutica en hipertensión",
-      "population": "Personas de 20 años y más atendidas por HT con PA no óptima en el período.",
+      "population": "Personas con control de la presión arterial en hipertensión no óptimo que cumplen los criterios de inclusión de la ficha.",
       "requiredActions": [
-        "Identificar PA no óptima persistente en los últimos 12 meses, en cuatro momentos, uno cada tres meses, sin ajuste de dosis o tipo de antihipertensivo."
+        "Identificar los registros persistentes de control no óptimo y comprobar si se ajustó la dosis o el medicamento, según la definición del indicador."
       ],
-      "timing": [
-        "Últimos 12 meses; cuatro momentos trimestrales. Periodicidad anual."
-      ],
+      "timing": [],
       "recording": [
-        "Registrar PA cuando existan condiciones para hacerlo en EDUS. Consignar las prescripciones con fecha, tipo de medicamento y dosis interpretable.",
-        "El listado de fármacos incluido para la extracción se conserva en la versión Completa."
+        "Comprobar fechas, controles y prescripción farmacológica en el EDUS."
       ],
-      "pitfalls": [
-        "La PA puede proceder de cualquier consulta, sea por HT o por otro motivo.",
-        "Incluye como PA no óptima la falta de registro cuando existían condiciones para registrarla en EDUS.",
-        "Excluir PAS <50 o PAD <40 mmHg, consultas sin PA en PVP sin SIES y prescripciones cuya dosis o frecuencia no sea interpretable."
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [
+        {
+          "code": "I10X",
+          "label": "Hipertensión esencial primaria",
+          "role": "Selección de población",
+          "criteria": "Código con el que la ficha identifica a las personas con hipertensión en los registros."
+        },
+        {
+          "code": "Z098",
+          "label": "Examen de seguimiento",
+          "role": "Inclusión de consultas",
+          "criteria": "La ficha incluye este código para consultas de seguimiento con presión arterial no óptima registrada."
+        }
       ],
-      "essentialNotes": [
-        "Versión V-2.0. Sin línea base disponible. La fórmula utiliza como denominador a personas con PA no óptima, aunque la introducción menciona total de atendidos; se conserva el original para interpretar la medición."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [
-        {
-          "code": "I10",
-          "label": "Hipertensión esencial (primaria)",
-          "role": "Selección de población",
-          "criteria": "La ficha expresa I10x o I10X para identificar la familia diagnóstica de hipertensión esencial."
-        }
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Se incorpora la ficha complementaria de inercia terapéutica del paquete 2027."
       ],
-      "changes": [],
-      "calculation": "Personas con HT, PA no óptima e inercia terapéutica ÷ personas con PA no óptima seleccionadas ×100.",
-      "evaluationRefs": [
-        "07-02"
-      ],
-      "id": "comp-07-inercia-terapeutica",
-      "sourceId": "doc-ba63425df4b09835",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "07_02_13C_INERCIA_TERAPEUTICA_CONTROL_HT.pdf",
+      "sourceId": "doc-7bbafa3dda58301d",
+      "relatedEvaluationCodes": [
+        "07-02-2.0"
+      ]
     },
     {
       "sourceMember": "07_PRESION_ARTERIAL_ELEVADA_REFERIDA_EBAIS.pdf",
@@ -2873,118 +2709,89 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "07_REGISTRO_PRESION_ARTERIAL_DOMICILIAR_HT.pdf",
-      "categoryId": "07",
+      "id": "comp-07-registro-pa-domiciliar",
       "kind": "complementary",
+      "categoryId": "07",
       "title": "Registro de PA en la visita domiciliar",
-      "population": "Personas de 20 años y más presentes y atendidas en una visita domiciliar efectiva de ATAP.",
+      "population": "Población definida en la ficha complementaria de hipertensión.",
       "requiredActions": [
-        "Realizar la toma de PA y registrar las cifras de las personas atendidas en SIFF."
+        "Medir el registro de la presión arterial en el escenario domiciliar por el ATAP."
       ],
-      "timing": [
-        "Durante la visita domiciliar efectiva del período."
-      ],
-      "recording": [
-        "Registrar la atención y las cifras de PA en SIFF."
-      ],
-      "pitfalls": [
-        "Una visita efectiva requiere al menos tres actividades por familia, según el número de integrantes.",
-        "Excluir personas no asociadas a un núcleo familiar de las fichas familiares adscritas al sector."
-      ],
-      "essentialNotes": [
-        "Versión V-2.0. El denominador son las personas atendidas en visita efectiva, no toda la población del sector. Línea base a definir con EPSS 2025; periodicidad declarada quinquenal."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
+      "timing": [],
+      "recording": [],
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [],
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [],
-      "changes": [],
-      "calculation": "Personas de 20 años y más atendidas en visita efectiva con PA registrada en SIFF ÷ personas de 20 años y más atendidas en visita efectiva ×100.",
-      "evaluationRefs": [
-        "07-01"
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Documento complementario incorporado al corte 2027."
       ],
-      "id": "comp-07-registro-pa-domiciliar",
-      "sourceId": "doc-2ebe18d43d4954dc",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
+      "edition": 2027,
       "effectiveFrom": null,
-      "supportingSources": []
+      "sourceMember": "07_01_17C_REGISTRO_PRESION_ARTERIAL_DOMICILIAR_HT.pdf",
+      "sourceId": "doc-75afd0844835c45b",
+      "relatedEvaluationCodes": [
+        "07-01-2.1"
+      ]
     },
     {
-      "sourceMember": "07_REGISTRO_RIESGO_CARDIOVASCULAR_HT.pdf",
-      "categoryId": "07",
+      "id": "comp-07-riesgo-cardiovascular",
       "kind": "complementary",
+      "categoryId": "07",
       "title": "Estratificación de riesgo cardiovascular en HTA",
-      "population": "Personas de 20 años y más con diagnóstico de hipertensión atendidas de primera vez en el período.",
+      "population": "Población definida en la ficha complementaria de hipertensión.",
       "requiredActions": [
-        "Consignar el nivel de riesgo cardiovascular total en el espacio destinado del énfasis de hipertensión, según el protocolo institucional."
+        "Medir el registro de la estratificación del riesgo cardiovascular total en las personas con hipertensión."
       ],
-      "timing": [
-        "Primera consulta del período; colesterol total con fecha y resultado del período evaluado."
-      ],
-      "recording": [
-        "Registrar la estratificación en el campo del énfasis HT, la condición de fumado y los resultados de colesterol total con fecha."
-      ],
-      "pitfalls": [
-        "Excluir consultas cuyos registros no se encuentran en SIES.",
-        "Excluir los registros de fumado con respuesta No responde.",
-        "33 % corresponde a línea base; no se declara meta porcentual en esta ficha."
-      ],
-      "essentialNotes": [
-        "Versión V-1.0. La ficha remite a la página 27 del protocolo de HTA de 2025; periodicidad declarada quinquenal."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
-      "levels": [
-        "Primer Nivel"
-      ],
+      "timing": [],
+      "recording": [],
+      "pitfalls": [],
+      "essentialNotes": [],
       "cie10": [
         {
-          "code": "I10",
-          "label": "Hipertensión esencial (primaria)",
+          "code": "I10X",
+          "label": "Hipertensión esencial primaria",
           "role": "Selección de población",
-          "criteria": "La ficha expresa I10x o I10X para identificar la familia diagnóstica de hipertensión esencial."
+          "criteria": "Código con el que la ficha identifica a las personas con hipertensión en los registros."
         }
       ],
-      "changes": [],
-      "calculation": "Personas con HT a quienes se estratifica riesgo cardiovascular total ÷ personas con HT atendidas de primera vez en el período ×100.",
-      "evaluationRefs": [
-        "07-02"
-      ],
-      "id": "comp-07-riesgo-cardiovascular",
-      "sourceId": "doc-125cdcd5b0664ff0",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "07_TAMIZAJE_DOMICILIAR_NO_HT.pdf",
-      "categoryId": "07",
-      "kind": "complementary",
-      "title": "Tamizaje domiciliar de personas no conocidas con HTA",
-      "population": "Personas de 20 años y más no conocidas con HT presentes en visita domiciliar efectiva de ATAP.",
-      "requiredActions": [
-        "Tomar y registrar PA en SIFF durante la visita domiciliar efectiva."
-      ],
-      "timing": [
-        "Período anual."
-      ],
-      "recording": [
-        "Registrar las cifras de PA en SIFF y verificar diagnóstico en SIAC/SIES y autorreporte de HT."
-      ],
-      "pitfalls": [
-        "Excluir a las personas conocidas con HT (rango I10–I15 en SIAC/SIES).",
-        "El denominador es población no conocida con HT estimada y ajustada por área, edad y sexo; incluye prevalencia de no HT y de HT no diagnosticada.",
-        "Una visita efectiva requiere al menos tres actividades por familia, según sus integrantes."
-      ],
-      "essentialNotes": [
-        "Versión V-2.0. Línea base a definir con resultados de evaluación 2025.",
-        "El Manual GM_DCSS_MA01 (versión 01, 2026) modifica la estimación de población blanco: incorpora evolución interanual de prevalencia y estratificación por edad y sexo. Consulte el manual para el denominador; no use una prevalencia fija general como sustituto."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
       "levels": [
         "Primer Nivel"
       ],
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Documento complementario incorporado al corte 2027."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "07_02_14C_REGISTRO_RIESGO_CARDIOVASCULAR_HT.pdf",
+      "sourceId": "doc-d1e95bcd35e14c1e",
+      "relatedEvaluationCodes": [
+        "07-02-2.0"
+      ]
+    },
+    {
+      "id": "comp-07-tamizaje-domiciliar",
+      "kind": "complementary",
+      "categoryId": "07",
+      "title": "Tamizaje domiciliar de personas no conocidas con HTA",
+      "population": "Personas sin hipertensión conocida, según las inclusiones de la ficha domiciliar.",
+      "requiredActions": [
+        "Medir el tamizaje domiciliar por el ATAP de personas sin hipertensión conocida."
+      ],
+      "timing": [],
+      "recording": [],
+      "pitfalls": [],
+      "essentialNotes": [],
       "cie10": [
         {
           "code": "I10–I15",
@@ -2993,387 +2800,155 @@
           "criteria": "Excluir personas conocidas con HT de la población de este tamizaje. Es un rango de selección."
         }
       ],
-      "changes": [],
-      "calculation": "Personas no conocidas con HT con PA registrada por ATAP en SIFF ÷ población no conocida con HT estimada y ajustada al área y año ×100.",
-      "evaluationRefs": [
-        "07-01"
+      "levels": [
+        "Primer Nivel"
       ],
-      "id": "comp-07-tamizaje-domiciliar",
-      "sourceId": "doc-390b0ce52f8d9a1c",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Documento complementario incorporado al corte 2027."
+      ],
+      "edition": 2027,
       "effectiveFrom": null,
-      "supportingSources": [
-        "doc-38a72400ad49481f"
+      "sourceMember": "07_01_18C_TAMIZAJE_DOMICILIAR_NO_HT.pdf",
+      "sourceId": "doc-e1ae30885d0de2d1",
+      "relatedEvaluationCodes": [
+        "07-01-2.1"
       ]
     },
     {
-      "sourceMember": "01_ERC_TAMIZAJE BIOQUIMICO_ALTO RIESGO.pdf",
-      "categoryId": "08",
-      "kind": "complementary",
-      "title": "Tamizaje renal incompleto: solo creatinina",
-      "population": "Personas de 20 años y más con HT, DM2 o ambas condiciones, atendidas de primera vez en el año.",
-      "requiredActions": [
-        "Identificar a quienes tienen creatinina sérica, pero carecen tanto de IAC/RAC como de IPC."
-      ],
-      "timing": [
-        "Primer valor de las pruebas del año, según la ficha 08-03-1.0."
-      ],
-      "recording": [
-        "Registrar fecha de toma de muestra y resultado de creatinina sérica, IAC/RAC o IPC en los sistemas de laboratorio o el énfasis correspondiente de EDUS."
-      ],
-      "pitfalls": [
-        "Aplicar las mismas inclusiones y exclusiones de 08-03-1.0, incluida ERC N18.0–N18.9 registrada en el año anterior.",
-        "Este porcentaje describe una brecha de pruebas; no equivale al tamizaje completo."
-      ],
-      "essentialNotes": [
-        "Línea base a definir con análisis 2026; sin meta porcentual declarada."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
-      "levels": [
-        "Primer Nivel"
-      ],
-      "cie10": [],
-      "changes": [],
-      "calculation": "Personas de alto riesgo atendidas con solo creatinina y sin IAC ni IPC ÷ personas de alto riesgo atendidas ×100.",
-      "evaluationRefs": [
-        "08-03"
-      ],
       "id": "comp-08-solo-creatinina",
-      "sourceId": "doc-008f242002730b9e",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "02_ERC_SIN SEGUIMIENTO_ALTO RIESGO.pdf",
-      "categoryId": "08",
       "kind": "complementary",
-      "title": "Sospecha renal de alto riesgo sin seguimiento oportuno",
-      "population": "Personas de 20 años y más con HT, DM2 o ambas condiciones, atendidas de primera vez en el año. Se aplican la selección y exclusiones de 08-04-1.0.",
+      "categoryId": "08",
+      "title": "Tamizaje renal incompleto: solo creatinina",
+      "population": "Personas de alto riesgo con HT, DM2 o ambas.",
       "requiredActions": [
-        "Clasificar ausencia de seguimiento, seguimiento tardío (≥120 días) o prematuro (<90 días), según la distancia respecto del resultado alterado."
+        "Identificar a las personas tamizadas solo con creatinina sérica, sin albuminuria (IAC/RAC) ni proteinuria (IPC)."
       ],
-      "timing": [
-        "La sospecha debe ocurrir entre los 118 días previos al inicio del período y los 119 días anteriores a su finalización; la prueba de seguimiento debe corresponder al período evaluado.",
-        "La ventana oportuna del indicador principal es de 90 a 119 días, previa o posterior al resultado inicial alterado."
-      ],
-      "recording": [
-        "Registrar fecha de toma de muestra y resultado de creatinina sérica, IAC/RAC o IPC en los sistemas de laboratorio o el énfasis correspondiente de EDUS."
-      ],
-      "pitfalls": [
-        "Aplicar las exclusiones del indicador principal correspondiente, incluido diagnóstico de ERC en el año anterior.",
-        "Calcular cada categoría respecto del total de personas con sospecha seleccionadas, no únicamente respecto de las personas que tuvieron control."
-      ],
-      "essentialNotes": [
-        "La evaluación utiliza las pruebas bioquímicas fundamentales; no incorpora sedimento urinario, histología ni imagen en su cálculo.",
-        "Línea base a definir con análisis 2026; sin meta porcentual declarada."
-      ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
+      "timing": [],
+      "recording": [],
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [],
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [],
-      "changes": [],
-      "calculation": "Personas en cada categoría de seguimiento no oportuno ÷ total de personas con sospecha del mismo grupo ×100.",
-      "evaluationRefs": [
-        "08-04"
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Se consulta la ficha complementaria vigente 08-03-1C."
       ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "08_03_1C_ERC_TAMIZAJE BIOQUIMICO_ALTO RIESGO.pdf",
+      "sourceId": "doc-e261e44fd986e4de",
+      "relatedEvaluationCodes": [
+        "08-03-1.0"
+      ]
+    },
+    {
       "id": "comp-08-sin-seguimiento-alto-riesgo",
-      "sourceId": "doc-1df42f4ebd55d8a8",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "03_ERC_SIN SEGUIMIENTO_ERCnt.pdf",
-      "categoryId": "08",
       "kind": "complementary",
-      "title": "Sospecha de ERCnt sin seguimiento oportuno",
-      "population": "Personas de 10 a 60 años con sospecha de ERC no tradicional, sin enfermedad asociada reconocida ni lesión/enfermedad renal aguda al diagnóstico. Se aplican la selección y exclusiones de 08-05-1.0.",
+      "categoryId": "08",
+      "title": "Sospecha renal de alto riesgo sin seguimiento oportuno",
+      "population": "Personas de 20 años y más con HT, DM2 o ambas y sospecha de ERC, según los criterios de la ficha.",
       "requiredActions": [
-        "Clasificar ausencia de seguimiento, seguimiento tardío (≥120 días) o prematuro (<90 días), según la distancia respecto del resultado alterado."
+        "Consultar las categorías anticipado (antes de 90 días), posterior (después de 180 días), pendiente (todavía dentro de la ventana) y ausente (sin prueba posterior al cierre al cumplirse los 180 días)."
       ],
-      "timing": [
-        "La sospecha debe ocurrir entre los 118 días previos al inicio del período y los 119 días anteriores a su finalización; la prueba de seguimiento debe corresponder al período evaluado.",
-        "La ventana oportuna del indicador principal es de 90 a 119 días, previa o posterior al resultado inicial alterado."
-      ],
+      "timing": [],
       "recording": [
-        "Registrar fecha de toma de muestra y resultado de creatinina sérica, IAC/RAC o IPC en los sistemas de laboratorio o el énfasis correspondiente de EDUS."
+        "Consultar en EDUS y en los sistemas de laboratorio la fecha y el resultado de creatinina sérica, IAC o IPC, según la ficha."
       ],
-      "pitfalls": [
-        "Aplicar las exclusiones del indicador principal correspondiente, incluido diagnóstico de ERC en el año anterior.",
-        "Calcular cada categoría respecto del total de personas con sospecha seleccionadas, no únicamente respecto de las personas que tuvieron control."
-      ],
+      "pitfalls": [],
       "essentialNotes": [
-        "La evaluación utiliza las pruebas bioquímicas fundamentales; no incorpora sedimento urinario, histología ni imagen en su cálculo.",
-        "Línea base a definir con análisis 2026; sin meta porcentual declarada."
+        "La ficha individual conserva referencias internas a 08-04-1.0. El inventario de evaluación del consolidado 2027 identifica la ficha principal como 08-04-2.0."
       ],
-      "target": "Sin meta declarada en esta ficha complementaria.",
+      "cie10": [],
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [],
-      "changes": [],
-      "calculation": "Personas en cada categoría de seguimiento no oportuno ÷ total de personas con sospecha del mismo grupo ×100.",
-      "evaluationRefs": [
-        "08-05"
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "Personas de la categoría en el período ÷ personas de alto riesgo con sospecha de ERC en el mismo período × 100.",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Se actualiza la ficha agrupada 08-04-1C a 08-04-4C y se incorpora la categoría Ausente."
       ],
-      "id": "comp-08-sin-seguimiento-ercnt",
-      "sourceId": "doc-f96527d480e18b12",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "08_04_XC_ERC_SIN SEGUIMIENTO_ALTO RIESGO.pdf",
+      "sourceId": "doc-67cf07310550120e",
+      "relatedEvaluationCodes": [
+        "08-04-2.0"
+      ]
     },
     {
-      "sourceMember": "02_01_1_0_02-01-1_0_COBERTURA_ATENCION_BUCODENTAL.pdf",
+      "id": "02-01-2.0",
       "kind": "evaluation",
+      "categoryId": "02",
       "title": "Cobertura de salud oral: 20 a 64 años",
-      "population": "Personas de 20 a 64 años de la estructura poblacional del período.",
+      "population": "Personas de 20 a 64 años adscritas al área de salud.",
       "requiredActions": [
-        "Brindar atención en salud oral de primera vez en los servicios de odontología general durante el período."
+        "Contabilizar las personas atendidas por primera vez en el año en los servicios de odontología, según los criterios de la ficha."
       ],
-      "timing": [
-        "Período anual de evaluación."
-      ],
+      "timing": [],
       "recording": [
-        "Registrar la atención de primera vez en EDUS, Cubo Atenciones. El denominador procede de la población estimada DAE/INEC del mismo grupo de edad."
+        "Usar los registros del EDUS y la población adscrita del grupo de edad."
       ],
-      "pitfalls": [
-        "El cálculo usa personas con atención de primera vez, no todas las consultas ni las subsecuentes.",
-        "El denominador es la población estimada del grupo de edad, no únicamente quienes acudieron al servicio."
-      ],
-      "essentialNotes": [
-        "La ficha oficial comparte criterios para 02-01 y 02-02, pero los resultados se calculan por grupo de edad.",
-        "La ficha no establece un CIE-10 específico para esta cobertura."
-      ],
-      "target": "Quinquenal: 11 %.",
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [],
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [],
-      "changes": [],
-      "code": "02-01-1.0",
-      "calculation": "Personas del grupo de edad con atención en salud oral de primera vez ÷ población estimada del mismo grupo × 100.",
-      "sourceId": "doc-ddc734073266d52b",
-      "id": "02-01-1.0",
-      "categoryId": "02",
-      "sourceLabel": "Ficha publicada · versión 1.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "target": "15 % para este grupo de edad. Línea base 2023: 10 %.",
+      "calculation": "Personas atendidas del grupo de edad ÷ población adscrita del grupo de edad × 100.",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "El inventario 2027 identifica la versión 2.0 para la cobertura de atención en salud oral."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "02-01-2.0_02-02-2.0_COBERTURA_ATENCION_BUCODENTAL (23112026).pdf",
+      "sourceId": "doc-9ea828ac6d14815c",
+      "code": "02-01-2.0"
     },
     {
-      "sourceMember": "02_01_1_0_02-01-1_0_COBERTURA_ATENCION_BUCODENTAL.pdf",
+      "id": "02-02-2.0",
       "kind": "evaluation",
+      "categoryId": "02",
       "title": "Cobertura de salud oral: 65 años y más",
-      "population": "Personas de 65 años y más de la estructura poblacional del período.",
+      "population": "Personas de 65 años y más adscritas al área de salud.",
       "requiredActions": [
-        "Brindar atención en salud oral de primera vez en los servicios de odontología general durante el período."
+        "Contabilizar las personas atendidas por primera vez en el año en los servicios de odontología, según los criterios de la ficha."
       ],
-      "timing": [
-        "Período anual de evaluación."
-      ],
+      "timing": [],
       "recording": [
-        "Registrar la atención de primera vez en EDUS, Cubo Atenciones. El denominador procede de la población estimada DAE/INEC del mismo grupo de edad."
+        "Usar los registros del EDUS y la población adscrita del grupo de edad."
       ],
-      "pitfalls": [
-        "El cálculo usa personas con atención de primera vez, no todas las consultas ni las subsecuentes.",
-        "El denominador es la población estimada del grupo de edad, no únicamente quienes acudieron al servicio."
-      ],
-      "essentialNotes": [
-        "La ficha oficial comparte criterios para 02-01 y 02-02, pero los resultados se calculan por grupo de edad.",
-        "La ficha no establece un CIE-10 específico para esta cobertura."
-      ],
-      "target": "Quinquenal: 11 %.",
-      "levels": [
-        "Primer Nivel"
-      ],
+      "pitfalls": [],
+      "essentialNotes": [],
       "cie10": [],
-      "changes": [],
-      "code": "02-02-1.0",
-      "calculation": "Personas del grupo de edad con atención en salud oral de primera vez ÷ población estimada del mismo grupo × 100.",
-      "sourceId": "doc-ddc734073266d52b",
-      "id": "02-02-1.0",
-      "categoryId": "02",
-      "sourceLabel": "Ficha publicada · versión 1.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "02_03_1_0_AL_02_06_1_0_ATENCIONES_CON_EDUCACION_BUCODENTAL_PREVENTIVA.pdf",
-      "kind": "evaluation",
-      "title": "Educación en salud oral: 0 a 9 años",
-      "population": "Atenciones de primera vez y subsecuentes de odontología general en personas de 0 a 9 años.",
-      "requiredActions": [
-        "Brindar educación preventiva en salud oral durante la atención."
-      ],
-      "timing": [
-        "Registrar la educación brindada en las atenciones del período anual."
-      ],
-      "recording": [
-        "Registrar Z719 (Consejos en salud) cuando se brinda la educación. La fuente es EDUS, Cubo de Atenciones."
-      ],
-      "pitfalls": [
-        "Se cuentan atenciones, incluidas primeras y subsecuentes, no personas únicas.",
-        "El código aislado no reemplaza la educación efectivamente brindada.",
-        "El grupo de edad determina la meta; no aplicar la meta de otro grupo."
-      ],
-      "essentialNotes": [
-        "La ficha agrupa los cuatro códigos 02-03 a 02-06; cada uno conserva su resultado y meta por edad."
-      ],
-      "target": "Quinquenal: 80 %.",
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [
-        {
-          "code": "Z719",
-          "label": "Consejos en salud",
-          "role": "Registro requerido",
-          "criteria": "Registro de la educación preventiva brindada en la atención odontológica; forma parte del numerador de este indicador."
-        }
+      "target": "15 % para este grupo de edad. Línea base 2023: 10 %.",
+      "calculation": "Personas atendidas del grupo de edad ÷ población adscrita del grupo de edad × 100.",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "El inventario 2027 identifica la versión 2.0 para la cobertura de atención en salud oral."
       ],
-      "changes": [],
-      "code": "02-03-1.0",
-      "calculation": "Atenciones del grupo de edad con educación preventiva registrada ÷ total de atenciones en salud oral del grupo × 100.",
-      "sourceId": "doc-b0b5a73266cf2177",
-      "id": "02-03-1.0",
-      "categoryId": "02",
-      "sourceLabel": "Ficha publicada · versión 1.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "02_03_1_0_AL_02_06_1_0_ATENCIONES_CON_EDUCACION_BUCODENTAL_PREVENTIVA.pdf",
-      "kind": "evaluation",
-      "title": "Educación en salud oral: 10 a 19 años",
-      "population": "Atenciones de primera vez y subsecuentes de odontología general en personas de 10 a 19 años.",
-      "requiredActions": [
-        "Brindar educación preventiva en salud oral durante la atención."
-      ],
-      "timing": [
-        "Registrar la educación brindada en las atenciones del período anual."
-      ],
-      "recording": [
-        "Registrar Z719 (Consejos en salud) cuando se brinda la educación. La fuente es EDUS, Cubo de Atenciones."
-      ],
-      "pitfalls": [
-        "Se cuentan atenciones, incluidas primeras y subsecuentes, no personas únicas.",
-        "El código aislado no reemplaza la educación efectivamente brindada.",
-        "El grupo de edad determina la meta; no aplicar la meta de otro grupo."
-      ],
-      "essentialNotes": [
-        "La ficha agrupa los cuatro códigos 02-03 a 02-06; cada uno conserva su resultado y meta por edad."
-      ],
-      "target": "Quinquenal: 80 %.",
-      "levels": [
-        "Primer Nivel"
-      ],
-      "cie10": [
-        {
-          "code": "Z719",
-          "label": "Consejos en salud",
-          "role": "Registro requerido",
-          "criteria": "Registro de la educación preventiva brindada en la atención odontológica; forma parte del numerador de este indicador."
-        }
-      ],
-      "changes": [],
-      "code": "02-04-1.0",
-      "calculation": "Atenciones del grupo de edad con educación preventiva registrada ÷ total de atenciones en salud oral del grupo × 100.",
-      "sourceId": "doc-b0b5a73266cf2177",
-      "id": "02-04-1.0",
-      "categoryId": "02",
-      "sourceLabel": "Ficha publicada · versión 1.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "02_03_1_0_AL_02_06_1_0_ATENCIONES_CON_EDUCACION_BUCODENTAL_PREVENTIVA.pdf",
-      "kind": "evaluation",
-      "title": "Educación en salud oral: 20 a 64 años",
-      "population": "Atenciones de primera vez y subsecuentes de odontología general en personas de 20 a 64 años.",
-      "requiredActions": [
-        "Brindar educación preventiva en salud oral durante la atención."
-      ],
-      "timing": [
-        "Registrar la educación brindada en las atenciones del período anual."
-      ],
-      "recording": [
-        "Registrar Z719 (Consejos en salud) cuando se brinda la educación. La fuente es EDUS, Cubo de Atenciones."
-      ],
-      "pitfalls": [
-        "Se cuentan atenciones, incluidas primeras y subsecuentes, no personas únicas.",
-        "El código aislado no reemplaza la educación efectivamente brindada.",
-        "El grupo de edad determina la meta; no aplicar la meta de otro grupo."
-      ],
-      "essentialNotes": [
-        "La ficha agrupa los cuatro códigos 02-03 a 02-06; cada uno conserva su resultado y meta por edad."
-      ],
-      "target": "Quinquenal: 75 %.",
-      "levels": [
-        "Primer Nivel"
-      ],
-      "cie10": [
-        {
-          "code": "Z719",
-          "label": "Consejos en salud",
-          "role": "Registro requerido",
-          "criteria": "Registro de la educación preventiva brindada en la atención odontológica; forma parte del numerador de este indicador."
-        }
-      ],
-      "changes": [],
-      "code": "02-05-1.0",
-      "calculation": "Atenciones del grupo de edad con educación preventiva registrada ÷ total de atenciones en salud oral del grupo × 100.",
-      "sourceId": "doc-b0b5a73266cf2177",
-      "id": "02-05-1.0",
-      "categoryId": "02",
-      "sourceLabel": "Ficha publicada · versión 1.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "02_03_1_0_AL_02_06_1_0_ATENCIONES_CON_EDUCACION_BUCODENTAL_PREVENTIVA.pdf",
-      "kind": "evaluation",
-      "title": "Educación en salud oral: 65 años y más",
-      "population": "Atenciones de primera vez y subsecuentes de odontología general en personas de 65 años y más.",
-      "requiredActions": [
-        "Brindar educación preventiva en salud oral durante la atención."
-      ],
-      "timing": [
-        "Registrar la educación brindada en las atenciones del período anual."
-      ],
-      "recording": [
-        "Registrar Z719 (Consejos en salud) cuando se brinda la educación. La fuente es EDUS, Cubo de Atenciones."
-      ],
-      "pitfalls": [
-        "Se cuentan atenciones, incluidas primeras y subsecuentes, no personas únicas.",
-        "El código aislado no reemplaza la educación efectivamente brindada.",
-        "El grupo de edad determina la meta; no aplicar la meta de otro grupo."
-      ],
-      "essentialNotes": [
-        "La ficha agrupa los cuatro códigos 02-03 a 02-06; cada uno conserva su resultado y meta por edad."
-      ],
-      "target": "Quinquenal: 73 %.",
-      "levels": [
-        "Primer Nivel"
-      ],
-      "cie10": [
-        {
-          "code": "Z719",
-          "label": "Consejos en salud",
-          "role": "Registro requerido",
-          "criteria": "Registro de la educación preventiva brindada en la atención odontológica; forma parte del numerador de este indicador."
-        }
-      ],
-      "changes": [],
-      "code": "02-06-1.0",
-      "calculation": "Atenciones del grupo de edad con educación preventiva registrada ÷ total de atenciones en salud oral del grupo × 100.",
-      "sourceId": "doc-b0b5a73266cf2177",
-      "id": "02-06-1.0",
-      "categoryId": "02",
-      "sourceLabel": "Ficha publicada · versión 1.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "02-01-2.0_02-02-2.0_COBERTURA_ATENCION_BUCODENTAL (23112026).pdf",
+      "sourceId": "doc-9ea828ac6d14815c",
+      "code": "02-02-2.0"
     },
     {
       "sourceMember": "02_INDICE_SALUD_BUCODENTAL.pdf",
@@ -3854,190 +3429,157 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "05_04_1_0_SINDROME_METABOLICO_TG_NL.pdf",
+      "id": "05-04-1.1",
       "kind": "evaluation",
+      "categoryId": "05",
       "title": "Triglicéridos normales al completar la atención de SM",
-      "population": "Personas de 20 años y más con síndrome metabólico y al menos cinco atenciones grupales de atención multidisciplinaria completa (AMC), en áreas con Nutrición.",
+      "population": "Personas de 20 años y más con síndrome metabólico que completaron la AMC, según las inclusiones de la ficha.",
       "requiredActions": [
-        "Completar cinco atenciones grupales de síndrome metabólico.",
-        "Contar con triglicéridos <150 mg/dL disponibles a partir de la quinta consulta."
+        "Verificar triglicéridos menores de 150 mg/dL con un resultado disponible a partir de la quinta consulta de la AMC."
       ],
-      "timing": [
-        "La prueba de triglicéridos debe realizarse después de la fecha de la cuarta atención de AMC.",
-        "El resultado normal debe estar disponible a partir de la quinta consulta."
-      ],
+      "timing": [],
       "recording": [
-        "Registrar cada atención grupal con Z728.",
-        "Registrar el resultado de triglicéridos en la fuente institucional de laboratorio/énfasis correspondiente.",
-        "La ficha cita registrar Z863 al completar cinco atenciones."
+        "La atención multidisciplinaria completa (AMC) exige al menos cinco atenciones grupales por síndrome metabólico registradas en EDUS con Z728 durante el período."
       ],
-      "pitfalls": [
-        "Excluir personas con SM atendidas en AMC en los cinco años previos al período.",
-        "El resultado debe ser <150 mg/dL; 150 mg/dL no cumple el umbral indicado.",
-        "Tener cinco atenciones y tener triglicéridos normales son condiciones distintas; ambas deben verificarse."
-      ],
-      "essentialNotes": [
-        "La fuente cuenta con apoyo de los complementarios de AMC completada y registro del diagnóstico E889.",
-        "El denominador son las personas con SM y AMC, no todas las personas que iniciaron el programa."
-      ],
-      "target": "Quinquenal: 43 %.",
-      "levels": [
-        "Primer Nivel"
-      ],
-      "cie10": [
-        {
-          "code": "Z728",
-          "label": "Otros problemas relacionados con el estilo de vida",
-          "role": "Selección de población",
-          "criteria": "Identifica las consultas grupales de atención multidisciplinaria por síndrome metabólico."
-        },
-        {
-          "code": "Z863",
-          "label": "Historia personal de enfermedades endocrinas, nutricionales y metabólicas",
-          "role": "Registro requerido",
-          "criteria": "Según el oficio citado en comentarios, se registra cuando se completa el programa con cinco atenciones. No sustituye el registro de cada atención con Z728."
-        }
-      ],
-      "changes": [],
-      "code": "05-04-1.0",
-      "calculation": "Personas con síndrome metabólico, AMC y triglicéridos normales ÷ personas con síndrome metabólico y AMC × 100.",
-      "sourceId": "doc-022b7d9493550c02",
-      "id": "05-04-1.0",
-      "categoryId": "05",
-      "sourceLabel": "Ficha publicada · versión 1.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "05_05_1.1_Porcentaje_personas_20_años_mas_con_SM_con_AMC_que_reducen_5porc_peso_corporal.pdf",
-      "kind": "evaluation",
-      "title": "Reducción de al menos 5 % de peso al completar AMC",
-      "population": "Personas de 20 años y más con síndrome metabólico y al menos cinco atenciones grupales de AMC del período, en áreas con Nutrición.",
-      "requiredActions": [
-        "Completar cinco atenciones grupales de síndrome metabólico.",
-        "Registrar los pesos de la primera y quinta consulta y verificar una reducción de al menos 5 %."
-      ],
-      "timing": [
-        "Se comparan la primera y quinta consulta de la AMC del período."
-      ],
-      "recording": [
-        "Registrar ambas consultas con Z728.",
-        "Consignar los pesos en kilogramos con un decimal.",
-        "La ficha cita registrar Z863 al completar cinco atenciones."
-      ],
-      "pitfalls": [
-        "Excluir personas con SM atendidas en AMC en los cinco años previos al período.",
-        "Usar el peso de la primera y de la quinta consulta, no cualquier par de mediciones.",
-        "La meta institucional de 6 % y el criterio individual de pérdida de al menos 5 % son medidas diferentes."
-      ],
-      "essentialNotes": [
-        "Pérdida individual de peso (%) = (peso de primera consulta − peso de quinta consulta) ÷ peso de primera consulta × 100.",
-        "Línea base: 4 %."
-      ],
-      "target": "Quinquenal: 6 %.",
-      "levels": [
-        "Primer Nivel"
-      ],
-      "cie10": [
-        {
-          "code": "Z728",
-          "label": "Otros problemas relacionados con el estilo de vida",
-          "role": "Selección de población",
-          "criteria": "Identifica las consultas grupales de atención multidisciplinaria por síndrome metabólico."
-        },
-        {
-          "code": "Z863",
-          "label": "Historia personal de enfermedades endocrinas, nutricionales y metabólicas",
-          "role": "Registro requerido",
-          "criteria": "Según el oficio citado en comentarios, se registra cuando se completa el programa con cinco atenciones. No sustituye el registro de cada atención con Z728."
-        }
-      ],
-      "changes": [
-        "La descarga publica el código 05-05-1.1; la comparación del peso utiliza primera y quinta consulta de la AMC del período."
-      ],
-      "code": "05-05-1.1",
-      "calculation": "Personas con SM y AMC que reducen al menos 5 % de peso ÷ personas con SM y AMC × 100.",
-      "sourceId": "doc-7d97ec04d631b1ca",
-      "id": "05-05-1.1",
-      "categoryId": "05",
-      "sourceLabel": "Ficha publicada · versión 1.1",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "05_SINDROME_METABOLICO_AMC.pdf",
-      "kind": "complementary",
-      "title": "Síndrome metabólico: atención multidisciplinaria completada",
-      "population": "Personas de 20 años y más con síndrome metabólico atendidas en modalidad grupal de atención multidisciplinaria, en áreas con Nutrición.",
-      "requiredActions": [
-        "Completar cinco atenciones grupales del programa de síndrome metabólico."
-      ],
-      "timing": [
-        "Atenciones en el período evaluado."
-      ],
-      "recording": [
-        "Registrar cada atención grupal con Z728.",
-        "Registrar Z863 cuando completa las cinco atenciones, según el oficio citado por la ficha."
-      ],
-      "pitfalls": [
-        "Excluir personas con SM atendidas en AMC en los cinco años previos al período.",
-        "No equiparar iniciar el programa con completar cinco atenciones.",
-        "El 7 % consignado en la ficha es línea base, no meta."
-      ],
-      "essentialNotes": [
-        "Gestor del programa: profesional en Nutrición."
-      ],
-      "target": "Sin meta explícita. Línea base: 7 %.",
-      "levels": [
-        "Primer Nivel"
-      ],
-      "cie10": [
-        {
-          "code": "Z728",
-          "label": "Otros problemas relacionados con el estilo de vida",
-          "role": "Selección de población",
-          "criteria": "Identifica las consultas grupales de atención multidisciplinaria por síndrome metabólico."
-        },
-        {
-          "code": "Z863",
-          "label": "Historia personal de enfermedades endocrinas, nutricionales y metabólicas",
-          "role": "Registro requerido",
-          "criteria": "Según el oficio citado en comentarios, se registra cuando se completa el programa con cinco atenciones. No sustituye el registro de cada atención con Z728."
-        }
-      ],
-      "changes": [],
-      "id": "comp-05-sm-amc",
-      "calculation": "Personas con SM que completan AMC ÷ personas con SM atendidas en modalidad multidisciplinaria × 100.",
-      "sourceId": "doc-554f4034e89dbfb2",
-      "categoryId": "05",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
-    },
-    {
-      "sourceMember": "05_SINDROME_METABOLICO_DIAGNOSTICADOS.pdf",
-      "kind": "complementary",
-      "title": "Síndrome metabólico: diagnóstico registrado",
-      "population": "Personas de 20 años y más con atención multidisciplinaria grupal por síndrome metabólico en áreas de salud con Nutrición.",
-      "requiredActions": [
-        "Verificar el cumplimiento de los criterios institucionales para síndrome metabólico y registrar el diagnóstico correspondiente."
-      ],
-      "timing": [
-        "Consultas grupales y registro diagnóstico del período."
-      ],
-      "recording": [
-        "Registrar las atenciones grupales con Z728.",
-        "Registrar E889 cuando el profesional verifica los criterios para síndrome metabólico."
-      ],
-      "pitfalls": [
-        "Participar en el programa con Z728 no sustituye el registro diagnóstico E889.",
-        "E889 y Z728 tienen funciones distintas en esta ficha."
-      ],
+      "pitfalls": [],
       "essentialNotes": [],
-      "target": "Sin meta explícita. Línea base por definir con la evaluación 2024.",
+      "cie10": [
+        {
+          "code": "Z728",
+          "label": "Otros problemas relacionados con el estilo de vida",
+          "role": "Selección de población",
+          "criteria": "Identifica las consultas grupales de atención multidisciplinaria por síndrome metabólico."
+        },
+        {
+          "code": "Z863",
+          "label": "Historia personal de enfermedades endocrinas, nutricionales y metabólicas",
+          "role": "Registro requerido",
+          "criteria": "Según el oficio citado en comentarios, se registra cuando se completa el programa con cinco atenciones. No sustituye el registro de cada atención con Z728."
+        }
+      ],
       "levels": [
         "Primer Nivel"
       ],
+      "target": "43 % quinquenal. Línea base: 34 %.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Se revisan los criterios y registros de la atención multidisciplinaria completa."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "05_04_1.1.pdf",
+      "sourceId": "doc-f934e3e72f452bae",
+      "code": "05-04-1.1"
+    },
+    {
+      "id": "05-05-1.2",
+      "kind": "evaluation",
+      "categoryId": "05",
+      "title": "Reducción de al menos 5 % de peso al completar AMC",
+      "population": "Personas de 20 años y más con síndrome metabólico que completaron la AMC, según las inclusiones de la ficha.",
+      "requiredActions": [
+        "Comparar el peso registrado en kilogramos con un decimal en la primera y la quinta consulta. El criterio es una reducción de al menos 5 %."
+      ],
+      "timing": [],
+      "recording": [
+        "La atención multidisciplinaria completa (AMC) exige al menos cinco atenciones grupales por síndrome metabólico registradas en EDUS con Z728 durante el período."
+      ],
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [
+        {
+          "code": "Z728",
+          "label": "Otros problemas relacionados con el estilo de vida",
+          "role": "Selección de población",
+          "criteria": "Identifica las consultas grupales de atención multidisciplinaria por síndrome metabólico."
+        },
+        {
+          "code": "Z863",
+          "label": "Historia personal de enfermedades endocrinas, nutricionales y metabólicas",
+          "role": "Registro requerido",
+          "criteria": "Según el oficio citado en comentarios, se registra cuando se completa el programa con cinco atenciones. No sustituye el registro de cada atención con Z728."
+        }
+      ],
+      "levels": [
+        "Primer Nivel"
+      ],
+      "target": "6 % quinquenal. Línea base: 4 %.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Se revisan los criterios y registros de la atención multidisciplinaria completa."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "05_05_1.2.pdf",
+      "sourceId": "doc-09c1bb4f114933ff",
+      "code": "05-05-1.2"
+    },
+    {
+      "id": "comp-05-sm-amc",
+      "kind": "complementary",
+      "categoryId": "05",
+      "title": "Síndrome metabólico: atención multidisciplinaria completada",
+      "population": "Personas de 20 años y más que iniciaron la atención multidisciplinaria de síndrome metabólico.",
+      "requiredActions": [
+        "Medir el porcentaje con atención multidisciplinaria completa."
+      ],
+      "timing": [],
+      "recording": [
+        "La atención multidisciplinaria completa (AMC) exige al menos cinco atenciones grupales por síndrome metabólico registradas en EDUS con Z728 durante el período."
+      ],
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [
+        {
+          "code": "Z728",
+          "label": "Otros problemas relacionados con el estilo de vida",
+          "role": "Selección de población",
+          "criteria": "Identifica las consultas grupales de atención multidisciplinaria por síndrome metabólico."
+        },
+        {
+          "code": "Z863",
+          "label": "Historia personal de enfermedades endocrinas, nutricionales y metabólicas",
+          "role": "Registro requerido",
+          "criteria": "Según el oficio citado en comentarios, se registra cuando se completa el programa con cinco atenciones. No sustituye el registro de cada atención con Z728."
+        }
+      ],
+      "levels": [
+        "Primer Nivel"
+      ],
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Ficha 05-45-1C, versión 1.1, para la atención multidisciplinaria completa."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "05_45_1C_SINDROME_METABOLICO_AMC_(V-1.1).pdf",
+      "sourceId": "doc-ae953fa781adfa49",
+      "relatedEvaluationCodes": [
+        "05-04-1.1"
+      ]
+    },
+    {
+      "id": "comp-05-sm-diagnostico",
+      "kind": "complementary",
+      "categoryId": "05",
+      "title": "Síndrome metabólico: diagnóstico registrado",
+      "population": "Personas de 20 años y más que iniciaron la atención multidisciplinaria grupal por síndrome metabólico.",
+      "requiredActions": [
+        "Medir el registro del diagnóstico de síndrome metabólico de acuerdo con la definición de la ficha."
+      ],
+      "timing": [],
+      "recording": [
+        "Registrar las consultas grupales con Z728 y el diagnóstico con E889 cuando el profesional verifica los criterios de la ficha."
+      ],
+      "pitfalls": [],
+      "essentialNotes": [],
       "cie10": [
         {
           "code": "Z728",
@@ -4052,14 +3594,23 @@
           "criteria": "Registro diagnóstico tras verificar los criterios institucionales de síndrome metabólico; integra el numerador del complementario."
         }
       ],
-      "changes": [],
-      "id": "comp-05-sm-diagnostico",
-      "calculation": "Personas en atención multidisciplinaria con diagnóstico de SM registrado ÷ personas con SM en atención multidisciplinaria × 100.",
-      "sourceId": "doc-a6da571ee66cf0c3",
-      "categoryId": "05",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "levels": [
+        "Primer Nivel"
+      ],
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Ficha 05-45-2C, versión 1.1, sobre el registro del diagnóstico."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "05_45_2C_SINDROME_METABOLICO_DIAGNOSTICADOS_(V-1.1).pdf",
+      "sourceId": "doc-886a51b0a28054aa",
+      "relatedEvaluationCodes": [
+        "05-04-1.1"
+      ]
     },
     {
       "sourceMember": "09_01_2_0_COBERTURA_BIENAL_DE_TAMIZAJE_PAP_20_A_29_AÑOS.pdf",
@@ -4168,86 +3719,78 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "09_03_2_0_COBERTURA_BIENAL_TAMIZAJE_MAMOGRAFIA_40_74_AÑOS.pdf",
+      "id": "09-03-3.0",
       "kind": "evaluation",
-      "title": "Mamografía de 40 a 74 años",
-      "population": "Mujeres de 40 a 74 años de la población estimada por la DAE del segundo año del bienio.",
+      "categoryId": "09",
+      "title": "Cobertura bienal de mamografía de 40 a 74 años",
+      "population": "Mujeres de 40 a 74 años. El denominador se toma de la estimación poblacional de la Dirección Actuarial y Económica.",
       "requiredActions": [
-        "Realizar mamografía al menos una vez en los últimos dos años.",
-        "Contabilizar la primera mamografía del período por mujer."
+        "Contabilizar una vez a cada mujer con mamografía realizada en el bienio. La ficha incluye mamografía, mamografía unilateral y tomosíntesis."
       ],
       "timing": [
-        "Ventana de dos años; medición anual."
+        "Cobertura de dos años, con reporte anual."
       ],
       "recording": [
-        "Registrar el procedimiento mamografía, mamografía unilateral o mamografía por tomosíntesis.",
-        "Fuentes: cubo EPSS-Procedimientos, listados manuales y último centro de adscripción en Cubo Adscripción Salud."
+        "Verificar el procedimiento registrado y considerar el listado del mamógrafo móvil según la ficha."
       ],
-      "pitfalls": [
-        "La ficha aclara que el resultado se calcula por RIPSS y la meta corresponde a ese nivel, no a cada área de salud.",
-        "No presentar una meta numérica nacional o de área que esta ficha no establece."
-      ],
+      "pitfalls": [],
       "essentialNotes": [
-        "La ficha dice “mamografía por tomosentesis”; se conserva el nombre del procedimiento en el PDF original."
+        "La meta aplica hasta el nivel de RIPSS. El cálculo por área de salud se usa para monitoreo y análisis complementario."
       ],
-      "target": "Quinquenal: en construcción (para RIPSS).",
+      "cie10": [],
       "levels": [
         "Primer Nivel",
         "Segundo Nivel",
         "Tercer Nivel"
       ],
-      "cie10": [],
+      "target": "Meta institucional al 2028: 40 %. Línea base: 36 %.",
+      "calculation": "Mujeres de 40 a 74 años con mamografía en el bienio ÷ estimación poblacional DAE del grupo de edad × 100.",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
       "changes": [
-        "Se conserva expresamente la aplicabilidad en los tres niveles y la evaluación del resultado por RIPSS."
+        "09-03-3.0 sustituye 09-03-2.0 como indicador en red."
       ],
-      "code": "09-03-2.0",
-      "formula": "Mujeres de 40 a 74 años con mamografía dentro del bienio / población estimada DAE de mujeres de 40 a 74 años del segundo año × 100.",
-      "successCriterion": "Mamografía de una mujer del grupo de edad dentro del bienio; se consolida el resultado a nivel de RIPSS.",
-      "calculation": "Mujeres de 40 a 74 años con mamografía dentro del bienio / población estimada DAE de mujeres de 40 a 74 años del segundo año × 100.",
-      "sourceId": "doc-d556d07e0e292332",
-      "id": "09-03-2.0",
-      "categoryId": "09",
-      "sourceLabel": "Ficha publicada · versión 2.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "09-03-3.0_COBERTURA_BIENAL_TAMIZAJE_MAMOGRAFIA_40_74_AÑOS.pdf",
+      "sourceId": "doc-644441272369d638",
+      "code": "09-03-3.0"
     },
     {
-      "sourceMember": "09_COBERTURA_BIENAL_MAMOGRAFIA_GRUPOS_EDAD_(V_2_0).pdf",
+      "id": "comp-09-mamografia-grupo-edad",
       "kind": "complementary",
+      "categoryId": "09",
       "title": "Mamografía por grupo de edad",
-      "population": "Mujeres de 40 a 74 años, separadas en 40–49, 50–69 y 70–74 años.",
+      "population": "Mujeres de 40 a 49, de 50 a 69 y de 70 a 74 años.",
       "requiredActions": [
-        "Desagregar la cobertura de mamografía según los tres grupos de edad.",
-        "Contabilizar mujeres con al menos una mamografía en los últimos dos años respecto de la población DAE de cada grupo."
+        "Calcular cobertura bienal para cada grupo de edad con su denominador correspondiente. Los códigos son 09-03-2-1C, 09-03-2-2C y 09-03-2-3C."
       ],
-      "timing": [
-        "Cobertura bienal; medición anual."
-      ],
+      "timing": [],
       "recording": [
-        "Identificar la primera mamografía del período: mamografía, mamografía unilateral o mamografía por tomosíntesis.",
-        "Utilizar EPSS-Procedimientos y último centro de adscripción en Cubo Adscripción Salud."
+        "Consultar el cubo de procedimientos EPSS y la adscripción del EDUS, los listados del mamógrafo móvil y la estimación de población de la DAE."
       ],
-      "pitfalls": [
-        "Es complementario: muestra la distribución por edad y no crea una meta independiente en la ficha.",
-        "Contar mujeres, no número total de mamografías repetidas."
-      ],
+      "pitfalls": [],
       "essentialNotes": [],
-      "target": "La ficha no establece meta.",
+      "cie10": [],
       "levels": [
         "Primer Nivel",
         "Segundo Nivel",
         "Tercer Nivel"
       ],
-      "cie10": [],
-      "changes": [],
-      "id": "comp-09-mamografia-grupo-edad",
-      "formula": "Mujeres con mamografía en el período por grupo de edad / población DAE del mismo grupo × 100.",
-      "calculation": "Mujeres con mamografía en el período por grupo de edad / población DAE del mismo grupo × 100.",
-      "sourceId": "doc-81dc7a8dd613f756",
-      "categoryId": "09",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "Mujeres con mamografía en el bienio del grupo de edad ÷ mujeres estimadas por la DAE para ese grupo × 100.",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Se enlaza la versión 1.1 que figura expresamente en el inventario 2027."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "09_03_2_XC_COBERTURA_BIENAL_MAMOGRAFIA_GRUPOS_EDAD_(V-1.1).pdf",
+      "sourceId": "doc-114e664caa9828e1",
+      "relatedEvaluationCodes": [
+        "09-03-3.0"
+      ]
     },
     {
       "sourceMember": "09_TAMIZAJE_BIENAL_PAP_20_29_(V_3_0).pdf",
@@ -4397,108 +3940,81 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "11-01-2.0_COMPORTAMIENTO_GASTO_SUELDOS_CARGOS FIJOS_POR_CONSULTA.pdf",
+      "id": "11-01-3.0",
       "kind": "evaluation",
-      "title": "Gasto en sueldos para cargos fijos por consulta",
-      "population": "Unidades prestadoras a las que corresponda aplicar esta versión; su definición e inclusión mencionan hospitales de segundo y tercer nivel.",
+      "categoryId": "11",
+      "title": "Comportamiento del gasto en sueldos para cargos fijos por consulta",
+      "population": "Áreas de salud internas y unidades prestadoras de segundo y tercer nivel según la ficha.",
       "requiredActions": [
-        "Calcular el gasto medio real por atención del año y dividirlo por el gasto medio real por atención del año anterior.",
-        "Sumar al gasto de sueldos para cargos fijos el 41 % de la posición de salario global Ley 10159.",
-        "Incluir consultas de profesionales médicos y no médicos de los cubos correspondientes."
+        "Comparar el gasto salarial básico por consulta del año evaluado con el del año precedente reexpresado a precios del año evaluado.",
+        "El gasto salarial básico incorpora el gasto en sueldos para cargos fijos y el 41 % del gasto en salario global de la Ley N.º 10159."
       ],
       "timing": [
-        "Comparación interanual; periodicidad anual y monitoreos de marzo, junio y septiembre."
+        "Medición anual y monitoreos trimestrales."
       ],
       "recording": [
-        "Gasto: posiciones E/1111/00101/0010101 (SPCF) y E/1111/00101/0010102 (salario global), del módulo Presupuesto SAP ERP.",
-        "Producción: consultas por profesional de consulta externa y urgencias en EDUS.",
-        "Deflactar el gasto por el Índice de Precios al Consumidor."
+        "Usar Presupuesto SAP ERP y los cubos EDUS de Consulta Externa y Urgencias."
       ],
-      "pitfalls": [
-        "La ficha excluye centros especializados.",
-        "No interpretar el valor como un porcentaje de cobertura: es un cociente de gastos medios entre años."
-      ],
-      "essentialNotes": [
-        "Aplicabilidad pendiente de aclaración para áreas de salud: la definición e inclusión se refieren a hospitales de segundo y tercer nivel, mientras el campo Nivel de atención incluye primero, segundo y tercero. Debe conservarse esa diferencia y contrastarse con el instrumento de evaluación aplicable."
-      ],
-      "target": "Menor o igual a 1.",
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [],
       "levels": [
         "Primer Nivel",
         "Segundo Nivel",
         "Tercer Nivel"
       ],
-      "cie10": [],
+      "target": "Menor o igual a 1.",
+      "calculation": "Gasto salarial básico por consulta del año evaluado ÷ gasto salarial básico por consulta del año anterior, expresado a precios del año evaluado.",
+      "sourceStatus": "design_2027",
+      "sourceLabel": "Diseño EPSS 2024-2028, actualización 2027",
       "changes": [
-        "Incluye el ajuste de 41 % del gasto en salario global.",
-        "La inclusión de unidades y la desagregación por nivel requieren aclaración en esta versión."
+        "El consolidado incorpora la ficha 11-01-3.0, con alcance explícito para los tres niveles."
       ],
-      "code": "11-01-2.0",
-      "areaApplicability": "unclear",
-      "applicabilityNote": "La definición y los criterios de inclusión de la versión 2.0 se refieren a hospitales de segundo y tercer nivel, mientras la desagregación también menciona primer nivel. La aplicación de esta versión a áreas de salud requiere aclaración institucional.",
-      "formula": "[(SPCF + 41 % de salario global) real / consultas del año] / [(SPCF + 41 % de salario global) real / consultas del año anterior].",
-      "calculation": "[(SPCF + 41 % de salario global) real / consultas del año] / [(SPCF + 41 % de salario global) real / consultas del año anterior].",
-      "sourceId": "doc-1831fa70310e4c84",
-      "id": "11-01-2.0",
-      "categoryId": "11",
-      "sourceLabel": "Ficha publicada · versión 2.0",
-      "sourceStatus": "publicada_recibida",
+      "edition": 2027,
       "effectiveFrom": null,
-      "legacyReference": {
-        "code": "11-01-1.0",
-        "title": "Referencia anterior para áreas de salud",
-        "file": "assets/diseno-epss-2024-2028.pdf",
-        "page": 132,
-        "fullText": "FICHA TÉCNICA DE INDICADOR DE EVALUACIÓN 11-01-1.0 \nElemento Descripción \nCódigo  11-01-1.0 \nNombre Comportamiento del Gasto en Sueldos para Cargos Fijos por Consulta \nDefinición \nconceptual \nEs un indicador económico que analiza el comportamiento de la relación existente entre los recursos \nhumanos y la producción de atenciones directas a la población. Este indicador mide la variación del \ngasto medio real1 por atención, respecto al periodo anterior. \nLa subpartida Gasto en Sueldos para Cargos Fijos [SPCF, código (2001)] determina el tamaño de las \nunidades y de su producción, por reflejar de manera directa la cantidad de recurso humano de que \ndispone una unidad. Asimismo, está correlacionada con el gast o total de las unidades, variable \nrespecto a la que muestra un coeficiente de correlación superior a 0,95, indicando que ambas \nvariables se distribuyen de manera similar entre las mismas. \nPor otra parte, al centrarse el indicador en la subpartida SPCF se aíslan gastos no relacionados con \nproducción, como son los pluses salariales, gastos asociados a características o condiciones del \nequipo y/o la infraestructura, entre otros. \nEl indicador incluye la producción de consultas de todos los profesionales de salud (médicos y no \nmédicos) en el periodo evaluado, y  se calcula en el Nivel Institucional, por Red Integrada de \nPrestación de Servicios de Salud (RIPSS) y por Área de salud. \nIncluye: \n• Áreas de Salud de gestión interna. \n• Gasto en colones de la subpartida SPCF (2001) \nExcluye:  \n• Áreas de salud de gestión externa. \nVariables \ninvolucradas en \nla medición \n• Gasto en Sueldos para Cargos Fijos \n• Consultas de los profesionales de salud (médicos y no médicos) \nFórmula de \ncálculo  \nGasto en Sueldos para Cargos Fijos año \nConsultas de los profesionales de salud año \nGasto en Sueldos para Cargos Fijos año anterior \nConsultas de los profesionales de salud año anterior \n \nDesagregación \nNivel de atención Primer y Segundo Nivel \nComponente de la prestación Consulta externa y urgencias  \nComponente de la atención integral Todos los componentes \nTemática Eficiencia productiva \nLínea base Se define con los resultados de la Evaluación del año 2024 \nMeta Menor o igual a uno \nPeriodicidad Anual  \nFuente de \ninformación \n• Sistema Integrado de Información Presupuestaria (SIIP) de la Dirección de Presupuesto de la \nCCSS (DP): Gasto en la subpartida 2001 \n• EDUS (Cubos de Consulta Externa y de Urgencias): cantidad de atenciones por profesional \nClasificación • Indicador de Proceso \nPresentación de \nresultados \n• Reporte de Resultados de la Evaluación de la Prestación de Servicios de Salud del Primer Nivel \nde Atención (anual)\n\n• Informe de Resultados de la Evaluación de la Prestación de Servicios de Salud del Primer Nivel \nde Atención (anual) \nComentarios \ngenerales \n• Con la implementación del salario global la clasificación en las subpartidas de gasto podría \ncambiar, en cuyo caso, la definición conceptual del indicador deberá ser adaptada. No se \nprevén afectaciones significativas, y la única afectación prevista se daría, si el ritmo de cambio \nde una metodología a otra difiriera entre las unidades. \n• La producción de consultas incluye los siguientes grupos profesionales: \nOdontología, Psicología, Trabajo Social, Nutrición, Farmacia, Optometría, Medicina General, \nTerapia física, Medicina Especializada, Odontología Especializada, Profesionales en Enfermería, \nAudiología, Terapia Respiratoria, Terapia de Lenguaje, Terapia Ocupa cional. Incluye \nprofesionales residentes, de servicio social y cualquier otro grupo profesional que reporte \nproducción en el Cubo respectivo.  \n1 Corresponde al Gasto medio deflactado por el Índice de Precios al Consumidor (IPC).",
-        "note": "Referencia del diseño general. No resuelve por sí sola la aplicación de la versión posterior."
-      }
+      "sourceMember": "Diseño EPSS 2024-2028 Actualización 2027.pdf",
+      "sourceId": "doc-9ee544f840cf6617",
+      "code": "11-01-3.0",
+      "sourcePage": 80,
+      "sourceEndPage": 81
     },
     {
-      "sourceMember": "11-02-3.0_COMPORTAMIENTO_GASTO_TIEMPOS_EXTRAORDINARIOS.pdf",
+      "id": "11-02-4.0",
       "kind": "evaluation",
-      "title": "Gasto en tiempos extraordinarios",
-      "population": "Áreas de salud de gestión interna y unidades de segundo y tercer nivel, según la inclusión de la ficha.",
+      "categoryId": "11",
+      "title": "Comportamiento del gasto en tiempos extraordinarios",
+      "population": "Áreas de salud de gestión interna y segundo y tercer nivel de atención, según la ficha.",
       "requiredActions": [
-        "Comparar interanualmente el gasto real por consulta producida en tiempos extraordinarios.",
-        "Identificar producción de profesionales médicos y no médicos entre las 4:00 p. m. y las 6:00 a. m. del día siguiente."
+        "Comparar entre años el gasto en tiempos extraordinarios por consulta producida en ese horario."
       ],
       "timing": [
-        "Comparación interanual; periodicidad anual y monitoreos de marzo, junio y septiembre."
+        "Medición anual y monitoreos trimestrales en marzo, junio y septiembre."
       ],
       "recording": [
-        "Gasto: módulo Presupuesto SAP ERP y las subpartidas de tiempos extraordinarios indicadas en el original.",
-        "Producción: EDUS, Cubo de Consulta Externa, atenciones realizadas de 4:00 p. m. a 6:00 a. m. del día siguiente.",
-        "Deflactar el gasto por el Índice de Precios al Consumidor."
+        "Consultar el Módulo de Presupuesto de SAP ERP y el cubo de Consulta Externa del EDUS conforme a las posiciones y horarios descritos en la ficha."
       ],
-      "pitfalls": [
-        "Se excluyen áreas de salud de gestión externa.",
-        "Se excluyen áreas de salud de gestión interna que no registraron gasto en tiempos extraordinarios o producción en el horario de 4:00 p. m. a 6:00 a. m.",
-        "Se excluye la producción de EBAIS vespertinos.",
-        "El índice compara gasto por consulta entre años; no equivale al gasto total ni a un porcentaje de pacientes."
-      ],
-      "essentialNotes": [
-        "El PDF original está compuesto por imágenes. Los criterios de este resumen se verificaron visualmente en sus dos páginas."
-      ],
-      "target": "Menor o igual a 1.",
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [],
       "levels": [
         "Primer Nivel",
         "Segundo Nivel",
         "Tercer Nivel"
       ],
-      "cie10": [],
+      "target": "Menor o igual a 1.",
+      "calculation": "Gasto en tiempos extraordinarios por consulta de ese horario en el año evaluado ÷ el mismo cociente del año anterior.",
+      "sourceStatus": "design_2027",
+      "sourceLabel": "Diseño EPSS 2024-2028, actualización 2027",
       "changes": [
-        "Versión 3.0: conserva la ventana de 4:00 p. m. a 6:00 a. m. y excluye expresamente producción de EBAIS vespertinos."
+        "El inventario 2027 reemplaza la versión 3.0 por la ficha 11-02-4.0. La presentación de resultados descrita en la ficha corresponde al primer nivel."
       ],
-      "code": "11-02-3.0",
-      "formula": "[Gasto real en tiempos extraordinarios del año / consultas en tiempos extraordinarios del año] / [Gasto real en tiempos extraordinarios del año anterior / consultas en tiempos extraordinarios del año anterior].",
-      "extractionMethod": "Transcripción del PDF de imágenes verificada visualmente en ambas páginas.",
-      "fullText": "CAJA COSTARRICENSE DE SEGURO SOCIAL\nGERENCIA MÉDICA\nDIRECCIÓN COMPRA DE SERVICIOS DE SALUD\n2024 - 2028\nEVALUACIÓN DE LA PRESTACIÓN DE SERVICIOS DE SALUD\nFICHA TÉCNICA DEL INDICADOR\n\nCódigo: 11-02-3.0\nNombre: Comportamiento del Gasto en Tiempos Extraordinarios\n\nDefinición conceptual\nEs un indicador económico que mide el cambio interanual en la relación existente entre el gasto real¹ en el pago de tiempos extraordinarios y la producción de atenciones directas a la población en horarios vespertinos o nocturnos.\nEl indicador cuantifica la producción de consultas de todos los profesionales de salud (médicos y no médicos), en horario de 4:00 p.m. a 6:00 a.m. del día siguiente, en el periodo evaluado a Nivel Institucional, de RIPSS y por Área de Salud.\nLos resultados se analizan a partir de las tasas de crecimiento del gasto promedio en el Nivel Institucional, por Red Integrada de Prestación de Servicios de Salud (RIPSS) y por Área de Salud.\n\nIncluye:\n• Áreas de Salud de gestión interna, segundo y tercer nivel de atención.\n• Gasto en las subpartidas de Tiempos Extraordinarios.\nExcluye:\n• Áreas de Salud de gestión externa.\n• Áreas de Salud de gestión interna que en el período evaluado no registraron Gasto en Tiempos Extraordinarios o producción en horario de 4:00 p.m. a 6:00 a.m.\n• Producción de Ebáis vespertinos.\n\nVariables involucradas en la medición\n• Gasto en posición presupuestaria de Tiempos Extraordinarios.\n• Consultas producidas en Tiempos Extraordinarios.\n\nFórmula de cálculo\n(Gasto en Posiciones Presupuestarias de Tiempos Extraordinarios del año / Consultas producidas en Tiempos Extraordinarios del año) / (Gasto en Posiciones Presupuestarias de Tiempos Extraordinarios del año anterior / Consultas producidas en Tiempos Extraordinarios del año anterior).\n\nDesagregación\nNivel de atención: Primer, Segundo y Tercer Nivel.\n\n¹ Gasto deflactado por el Índice de Precios al Consumidor (IPC).\n\fCAJA COSTARRICENSE DE SEGURO SOCIAL\nGERENCIA MÉDICA\nDIRECCIÓN COMPRA DE SERVICIOS DE SALUD\n2024 - 2028\nEVALUACIÓN DE LA PRESTACIÓN DE SERVICIOS DE SALUD\nFICHA TÉCNICA DEL INDICADOR\n\nCódigo: 11-02-3.0\nNombre: Comportamiento del Gasto en Tiempos Extraordinarios\n\nDesagregación\nComponente de la prestación: Consulta externa. Urgencias/Emergencias.\nComponente de la atención integral: Todos los componentes.\nTemática: Eficiencia productiva.\nLínea base: Se define con el resultado de la evaluación 2024.\nMeta: Menor o igual que uno.\nPeriodicidad: Anual.\n\nFuente de información\n• Módulo de Presupuesto del Sistema SAP ERP.\n• EDUS (Cubo de Consulta Externa): Atenciones realizadas entre las 4:00 p.m. y 6:00 a.m. del día siguiente en el área de salud en el período.\n\nClasificación: Proceso.\n\nPresentación de resultados\n• Monitoreos trimestrales (marzo, junio y septiembre).\n• Reporte de Resultados de la Evaluación de la Prestación de Servicios de Salud del Primer Nivel de Atención (anual).\n• Informe de Resultados de la Evaluación de la Prestación de Servicios de Salud del Primer Nivel de Atención (anual).\n\nComentarios generales\nLas posiciones presupuestarias Tiempos Extraordinarios según la Política Presupuestaria: Tiempo Extraordinario (E/1111/00201/0020102), Recargos nocturnos (E/1111/00201/0020103), Guardias Médicas (E/1111/00201/0020104), Disponibilidad Médica (E/1111/00203/0020302), Guardias Médicas (E/1111/00201/0020106), Extras Corrientes Médicas (E/1111/00201/0020107).\n",
-      "calculation": "[Gasto real en tiempos extraordinarios del año / consultas en tiempos extraordinarios del año] / [Gasto real en tiempos extraordinarios del año anterior / consultas en tiempos extraordinarios del año anterior].",
-      "sourceId": "doc-a9b7cb30dd537511",
-      "id": "11-02-3.0",
-      "categoryId": "11",
-      "sourceLabel": "Ficha publicada · versión 3.0",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "Diseño EPSS 2024-2028 Actualización 2027.pdf",
+      "sourceId": "doc-9ee544f840cf6617",
+      "code": "11-02-4.0",
+      "sourcePage": 82,
+      "sourceEndPage": 82
     },
     {
       "sourceMember": "11_GASTO_PER_CAPITA_EN_AREAS_DE_SALUD_SEGUN_COMPLEJIDAD.pdf",
@@ -4542,43 +4058,40 @@
       "effectiveFrom": null
     },
     {
-      "sourceMember": "11_PORCENTAJE_HORAS_MEDICAS_CONTRATADAS_REQUERIDO_PARA_COB_POBLACION_DM2_Y_HTA 3.0.pdf",
+      "id": "comp-11-horas-medicas-dm2-hta",
       "kind": "complementary",
+      "categoryId": "11",
       "title": "Horas médicas requeridas para cobertura DM2 y HTA",
-      "population": "Atención de primera vez y subsecuente en medicina general a población con DM2 o HTA en el primer nivel.",
+      "population": "Áreas de salud. Incluye las poblaciones de DM2 y HT no diabética conforme a la definición de la ficha.",
       "requiredActions": [
-        "Estimar las horas requeridas para DM2 más las horas requeridas para HTA no diabética, evitando duplicar a quienes tienen ambas condiciones.",
-        "Dividir las horas requeridas entre las horas contratadas para atención integral.",
-        "Calcular horas contratadas a partir del número de EBAIS, horas efectivas del año y 90 % del tiempo destinado a consulta."
+        "Relacionar las horas médicas requeridas para cubrir ambas poblaciones con las horas médicas contratadas."
       ],
-      "timing": [
-        "Periodicidad anual."
-      ],
+      "timing": [],
       "recording": [
-        "CECOIN: cantidad de EBAIS. DCSS: metas de cobertura. Protocolos: concentración. Última encuesta de factores de riesgo cardiovascular: prevalencias."
+        "Consultar CECOIN para la cantidad de EBAIS, EPSS para las metas de cobertura y las fuentes institucionales para concentraciones y prevalencias."
       ],
-      "pitfalls": [
-        "La ficha usa como supuestos Meta DM2 56 %, Meta HTA 34,6 %, cuatro atenciones al año y cuatro atenciones por hora; no son metas clínicas ni reemplazan las fichas de cobertura vigentes.",
-        "La fórmula de HTA descuenta la comorbilidad HTA-DM2.",
-        "El 90 % de tiempo de consulta se atribuye al oficio DRSS-GR-0812-2023/GM-13108-2023 del 8 de septiembre de 2023."
-      ],
-      "essentialNotes": [
-        "La sección de horas para DM2 denomina CONC-HT a la concentración; se conserva el valor literal de cuatro atenciones anuales del original."
-      ],
-      "target": "La ficha no establece meta.",
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [],
       "levels": [
         "Primer Nivel"
       ],
-      "cie10": [],
-      "changes": [],
-      "id": "comp-11-horas-medicas-dm2-hta",
-      "formula": "(Horas requeridas para atender DM2 + horas requeridas para HTA no diabética) / horas médicas contratadas para atención integral × 100.",
-      "calculation": "(Horas requeridas para atender DM2 + horas requeridas para HTA no diabética) / horas médicas contratadas para atención integral × 100.",
-      "sourceId": "doc-39a063b80e00c849",
-      "categoryId": "11",
-      "sourceLabel": "Ficha complementaria publicada",
-      "sourceStatus": "publicada_recibida",
-      "effectiveFrom": null
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "Horas médicas requeridas para atender a la población objetivo ÷ horas médicas contratadas para atención integral en el período × 100.",
+      "sourceStatus": "design_2027",
+      "sourceLabel": "Diseño EPSS 2024-2028, actualización 2027",
+      "changes": [
+        "La actualización 2027 incluye la versión 3.0 del complementario 11-01-2C."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "Diseño EPSS 2024-2028 Actualización 2027.pdf",
+      "sourceId": "doc-9ee544f840cf6617",
+      "relatedEvaluationCodes": [
+        "11-01-3.0"
+      ],
+      "sourcePage": 143,
+      "sourceEndPage": 144
     },
     {
       "sourceMember": "04_01_1_0_COBERTURA_CON_ENFASIS_ADULTO_MAYOR.pdf",
@@ -4655,6 +4168,119 @@
       "sourceLabel": "Ficha publicada · versión 1.0",
       "sourceStatus": "publicada_recibida",
       "effectiveFrom": null
+    },
+    {
+      "id": "02-07-1.0",
+      "kind": "evaluation",
+      "categoryId": "02",
+      "title": "Atenciones con educación preventiva en salud oral",
+      "population": "Atenciones de primera vez y subsecuentes en salud oral durante el período evaluado.",
+      "requiredActions": [
+        "Contabilizar las atenciones en que se brindó educación preventiva en salud oral."
+      ],
+      "timing": [
+        "Medición anual."
+      ],
+      "recording": [
+        "Registrar la educación preventiva con el código CIE-10 Z719."
+      ],
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [
+        {
+          "code": "Z719",
+          "label": "Consejos en salud",
+          "role": "Registro",
+          "criteria": "Identifica la atención con educación preventiva en salud oral según la ficha."
+        }
+      ],
+      "levels": [
+        "Primer Nivel"
+      ],
+      "target": "Meta quinquenal: 95 %.",
+      "calculation": "Atenciones en salud oral con educación preventiva registrada ÷ total de atenciones en salud oral × 100.",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Indicador nuevo que consolida la educación preventiva antes distribuida en cuatro grupos de edad."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "02-07-1.0_ATENCIONES_CON_EDUCACION_BUCODENTAL_PREVENTIVA (15072026).pdf",
+      "sourceId": "doc-3b266f4c52923457",
+      "code": "02-07-1.0"
+    },
+    {
+      "id": "08-04-4C",
+      "kind": "complementary",
+      "categoryId": "08",
+      "title": "Seguimiento renal de alto riesgo: categoría ausente",
+      "population": "Personas de alto riesgo con sospecha de ERC que cumplen las inclusiones de la ficha.",
+      "requiredActions": [
+        "Identificar los casos sin prueba de seguimiento posterior al cierre del período cuando ya se cumplieron 180 días desde el resultado que originó la sospecha."
+      ],
+      "timing": [],
+      "recording": [
+        "Consultar en EDUS y en los sistemas de laboratorio la fecha y el resultado de creatinina sérica, IAC o IPC, según la ficha."
+      ],
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [],
+      "levels": [
+        "Primer Nivel"
+      ],
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "Personas de la categoría en el período ÷ personas de alto riesgo con sospecha de ERC en el mismo período × 100.",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Indicador complementario nuevo para la categoría Ausente."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "08_04_XC_ERC_SIN SEGUIMIENTO_ALTO RIESGO.pdf",
+      "sourceId": "doc-67cf07310550120e",
+      "code": "08-04-4C",
+      "relatedEvaluationCodes": [
+        "08-04-2.0"
+      ]
+    },
+    {
+      "id": "09-03-2-4C",
+      "kind": "complementary",
+      "categoryId": "09",
+      "title": "Mamografía por área de salud de adscripción",
+      "population": "Mujeres de 40 a 74 años agrupadas por área de salud de adscripción.",
+      "requiredActions": [
+        "Medir la cobertura bienal por área de adscripción con la estimación poblacional de la DAE."
+      ],
+      "timing": [],
+      "recording": [
+        "Usar los registros de mamografía y de adscripción del EDUS y el listado del mamógrafo móvil según la ficha."
+      ],
+      "pitfalls": [],
+      "essentialNotes": [],
+      "cie10": [],
+      "levels": [
+        "Primer Nivel",
+        "Segundo Nivel",
+        "Tercer Nivel"
+      ],
+      "target": "Sin meta numérica en esta ficha.",
+      "calculation": "Mujeres de 40 a 74 años con mamografía en el bienio por área de adscripción ÷ mujeres estimadas por la DAE para la misma área y grupo de edad × 100.",
+      "sourceStatus": "individual_2027",
+      "sourceLabel": "Ficha técnica incorporada al diseño 2027",
+      "changes": [
+        "Nuevo complementario 09-03-2-4C para el seguimiento por área de adscripción."
+      ],
+      "edition": 2027,
+      "effectiveFrom": null,
+      "sourceMember": "09_03_2_4C_COBERTURA_BIENAL_MAMOGRAFIA_POR_ÁREA_DE_SALUD_DE_ADSCRIPCIÓN_(V-1.0).pdf",
+      "sourceId": "doc-bd5aeefed6479ab0",
+      "code": "09-03-2-4C",
+      "relatedEvaluationCodes": [
+        "09-03-3.0"
+      ]
     }
   ],
   "documents": {
@@ -5759,6 +5385,248 @@
       "pages": 14,
       "role": "lineamiento",
       "downloadedOn": "2026-10-27"
+    },
+    "doc-9ee544f840cf6617": {
+      "id": "doc-9ee544f840cf6617",
+      "file": "assets/diseno-epss-2027.pdf",
+      "title": "Diseño EPSS 2024-2028, actualización 2027",
+      "originalName": "Diseño EPSS 2024-2028 Actualización 2027.pdf",
+      "sha256": "9ee544f840cf661755037efb97caef972c3e0dc81b8c576e2aa307a956cdb32c",
+      "pages": 193,
+      "role": "diseno_2027",
+      "downloadedOn": "2026-12-12",
+      "referenceNote": "Dirección Compra de Servicios de Salud de la CCSS. El apartado 7 enlaza las fichas individuales en el sitio institucional.",
+      "showOriginalName": false
+    },
+    "doc-9ea828ac6d14815c": {
+      "id": "doc-9ea828ac6d14815c",
+      "file": "assets/fichas/9ea828ac6d14815cbae0.pdf",
+      "title": "Cobertura de salud oral: 65 años y más",
+      "originalName": "02-01-2.0_02-02-2.0_COBERTURA_ATENCION_BUCODENTAL (23112026).pdf",
+      "sha256": "9ea828ac6d14815cbae03132ea6239c256e4aff9af407408e6f19538430f864d",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-3b266f4c52923457": {
+      "id": "doc-3b266f4c52923457",
+      "file": "assets/fichas/3b266f4c52923457074f.pdf",
+      "title": "Atenciones con educación preventiva en salud oral",
+      "originalName": "02-07-1.0_ATENCIONES_CON_EDUCACION_BUCODENTAL_PREVENTIVA (15072026).pdf",
+      "sha256": "3b266f4c52923457074f92103c95bcff3d9e6d7adc6b5811ec263d0d39d26647",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-f934e3e72f452bae": {
+      "id": "doc-f934e3e72f452bae",
+      "file": "assets/fichas/f934e3e72f452bae23af.pdf",
+      "title": "Triglicéridos normales al completar la atención de SM",
+      "originalName": "05_04_1.1.pdf",
+      "sha256": "f934e3e72f452bae23af8bfd326bee368d2021058bb2bee00eb58e6a47ba3c54",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-09c1bb4f114933ff": {
+      "id": "doc-09c1bb4f114933ff",
+      "file": "assets/fichas/09c1bb4f114933ffb6ba.pdf",
+      "title": "Reducción de al menos 5 % de peso al completar AMC",
+      "originalName": "05_05_1.2.pdf",
+      "sha256": "09c1bb4f114933ffb6baa6b73a2d23d051bb26fce0db1abdfcf346b7eb7b1313",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-ae953fa781adfa49": {
+      "id": "doc-ae953fa781adfa49",
+      "file": "assets/fichas/ae953fa781adfa4911b7.pdf",
+      "title": "Síndrome metabólico: atención multidisciplinaria completada",
+      "originalName": "05_45_1C_SINDROME_METABOLICO_AMC_(V-1.1).pdf",
+      "sha256": "ae953fa781adfa4911b70ed88613170b1a8020107182591d1728d6ed893b8752",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-886a51b0a28054aa": {
+      "id": "doc-886a51b0a28054aa",
+      "file": "assets/fichas/886a51b0a28054aa7ad4.pdf",
+      "title": "Síndrome metabólico: diagnóstico registrado",
+      "originalName": "05_45_2C_SINDROME_METABOLICO_DIAGNOSTICADOS_(V-1.1).pdf",
+      "sha256": "886a51b0a28054aa7ad465594cf6f786902e2e4cc581fa714c6fa7e53f38d6e0",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-e890e2f3134ba03b": {
+      "id": "doc-e890e2f3134ba03b",
+      "file": "assets/fichas/e890e2f3134ba03b2c96.pdf",
+      "title": "Cobertura de atención de DM2",
+      "originalName": "06-01-2.1_COBERTURA_DE_ATENCION_DM2.pdf",
+      "sha256": "e890e2f3134ba03b2c96331cbc4cb912c6b0ce2ab2e5cd0e493f07061b678eb5",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-2fc954b559a56cd9": {
+      "id": "doc-2fc954b559a56cd9",
+      "file": "assets/fichas/2fc954b559a56cd9156b.pdf",
+      "title": "Cobertura de atención de hipertensión",
+      "originalName": "07-01-2.1_COBERTURA_HT.pdf",
+      "sha256": "2fc954b559a56cd9156ba466fb8df3d03c4c0bc4b77dda33cef7e6cfac34c422",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-399f352f392f177d": {
+      "id": "doc-399f352f392f177d",
+      "file": "assets/fichas/399f352f392f177da18d.pdf",
+      "title": "Cobertura de DM2 por edad y sexo",
+      "originalName": "06_06_1C_a_06_11_1C_DM2_COBERTURA_SEGÚN_PREVALENCIA_POR_GRUPO.V1.1.pdf",
+      "sha256": "399f352f392f177da18db131cba7f52c23236fae60b32df64fdfa5d3b9b5a7c0",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-7557f627dea9dbb9": {
+      "id": "doc-7557f627dea9dbb9",
+      "file": "assets/fichas/7557f627dea9dbb914d9.pdf",
+      "title": "Cobertura de HTA por edad y sexo",
+      "originalName": "07_01_1C_a_07_01_8C_COBERTURA_HT_SEGUN_GRUPO_EDAD_SEXO.pdf",
+      "sha256": "7557f627dea9dbb914d991fc86d00cc0e13c004902d79f732a277b6eb1b255d1",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-81273f3be1b06598": {
+      "id": "doc-81273f3be1b06598",
+      "file": "assets/fichas/81273f3be1b065986cd2.pdf",
+      "title": "Cobertura poblacional de HTA con control óptimo",
+      "originalName": "07_01_9C_a_07_01_16C_COBERTURA_CON_CONTROL_OPTIMO_HT.pdf",
+      "sha256": "81273f3be1b065986cd2ee54794ba5e950edd2f9922b682f734ddcfbfd1f379b",
+      "pages": 3,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-1d7e23d59ddf050c": {
+      "id": "doc-1d7e23d59ddf050c",
+      "file": "assets/fichas/1d7e23d59ddf050c19f1.pdf",
+      "title": "Condiciones asociadas en personas con DM2",
+      "originalName": "06_38_1C_a_06_45_1C_DM2_PORCENTAJE_CON_SOBREPESO_OBESIDAD_HT_DISLIPIDEMIA_DEPRESIÓN_ECV_ERC.pdf",
+      "sha256": "1d7e23d59ddf050c19f106c49c6ea750c0fb2a202991c65f90ab8ecce534b371",
+      "pages": 3,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-75afd0844835c45b": {
+      "id": "doc-75afd0844835c45b",
+      "file": "assets/fichas/75afd0844835c45be572.pdf",
+      "title": "Registro de PA en la visita domiciliar",
+      "originalName": "07_01_17C_REGISTRO_PRESION_ARTERIAL_DOMICILIAR_HT.pdf",
+      "sha256": "75afd0844835c45be572c60973d19af1348403de8f8c12567be097145ec13e65",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-e1ae30885d0de2d1": {
+      "id": "doc-e1ae30885d0de2d1",
+      "file": "assets/fichas/e1ae30885d0de2d15c3d.pdf",
+      "title": "Tamizaje domiciliar de personas no conocidas con HTA",
+      "originalName": "07_01_18C_TAMIZAJE_DOMICILIAR_NO_HT.pdf",
+      "sha256": "e1ae30885d0de2d15c3d149bdcd57bfcafe777de8fbed0ddae3f25c8695b0805",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-d1e95bcd35e14c1e": {
+      "id": "doc-d1e95bcd35e14c1e",
+      "file": "assets/fichas/d1e95bcd35e14c1ef01d.pdf",
+      "title": "Estratificación de riesgo cardiovascular en HTA",
+      "originalName": "07_02_14C_REGISTRO_RIESGO_CARDIOVASCULAR_HT.pdf",
+      "sha256": "d1e95bcd35e14c1ef01df70d034775dfa6582725334ef3c855c93c34980ad161",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-c3f9fcd5c881033c": {
+      "id": "doc-c3f9fcd5c881033c",
+      "file": "assets/fichas/c3f9fcd5c881033cc6f9.pdf",
+      "title": "Inercia terapéutica en el control glicémico de DM2",
+      "originalName": "06_46_1C_DM2_INERCIA_TERAPEUTICA_CONTROL_GLICÉMICO-V2.0.pdf",
+      "sha256": "c3f9fcd5c881033cc6f92a80e9268ea90f501709f1b1ae4af00bbb9092d8ecb9",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-7e1a70460aeffb71": {
+      "id": "doc-7e1a70460aeffb71",
+      "file": "assets/fichas/7e1a70460aeffb71ab11.pdf",
+      "title": "Inercia terapéutica en el control lipídico de DM2",
+      "originalName": "06_47_1C_DM2_INERCIA_TERAPEUTICA_CONTROL_LIPÍDICO-V2.0.pdf",
+      "sha256": "7e1a70460aeffb71ab113baf92775ce11359672d25a86b167cd9b2aa5d3da71d",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-7bbafa3dda58301d": {
+      "id": "doc-7bbafa3dda58301d",
+      "file": "assets/fichas/7bbafa3dda58301d14fd.pdf",
+      "title": "Inercia terapéutica en hipertensión",
+      "originalName": "07_02_13C_INERCIA_TERAPEUTICA_CONTROL_HT.pdf",
+      "sha256": "7bbafa3dda58301d14fd995108a781909957fc528ef07f599c4a92134da617a8",
+      "pages": 3,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-e261e44fd986e4de": {
+      "id": "doc-e261e44fd986e4de",
+      "file": "assets/fichas/e261e44fd986e4dea09f.pdf",
+      "title": "Tamizaje renal incompleto: solo creatinina",
+      "originalName": "08_03_1C_ERC_TAMIZAJE BIOQUIMICO_ALTO RIESGO.pdf",
+      "sha256": "e261e44fd986e4dea09fcb5d7d22fbc58e6d807e0141f1ce752b928c46109e5d",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-67cf07310550120e": {
+      "id": "doc-67cf07310550120e",
+      "file": "assets/fichas/67cf07310550120e1495.pdf",
+      "title": "Seguimiento renal de alto riesgo: categoría ausente",
+      "originalName": "08_04_XC_ERC_SIN SEGUIMIENTO_ALTO RIESGO.pdf",
+      "sha256": "67cf07310550120e149517944685c9243cb4281623b262117de52d3e87eb5024",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-644441272369d638": {
+      "id": "doc-644441272369d638",
+      "file": "assets/fichas/644441272369d6389ca5.pdf",
+      "title": "Cobertura bienal de mamografía de 40 a 74 años",
+      "originalName": "09-03-3.0_COBERTURA_BIENAL_TAMIZAJE_MAMOGRAFIA_40_74_AÑOS.pdf",
+      "sha256": "644441272369d6389ca5e1a8937349705ceb73e33c6a0f6d155f0236c770b460",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-114e664caa9828e1": {
+      "id": "doc-114e664caa9828e1",
+      "file": "assets/fichas/114e664caa9828e1f236.pdf",
+      "title": "Mamografía por grupo de edad",
+      "originalName": "09_03_2_XC_COBERTURA_BIENAL_MAMOGRAFIA_GRUPOS_EDAD_(V-1.1).pdf",
+      "sha256": "114e664caa9828e1f2369a967eac0eb056c537553014b24b21d33645e8aba981",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
+    },
+    "doc-bd5aeefed6479ab0": {
+      "id": "doc-bd5aeefed6479ab0",
+      "file": "assets/fichas/bd5aeefed6479ab08b35.pdf",
+      "title": "Mamografía por área de salud de adscripción",
+      "originalName": "09_03_2_4C_COBERTURA_BIENAL_MAMOGRAFIA_POR_ÁREA_DE_SALUD_DE_ADSCRIPCIÓN_(V-1.0).pdf",
+      "sha256": "bd5aeefed6479ab08b3510513d94d68484ae38746e009498e4bda38f004f972c",
+      "pages": 2,
+      "role": "ficha",
+      "downloadedOn": "2026-12-12"
     }
   },
   "references": [
@@ -5787,5 +5655,846 @@
     "La fecha de descarga identifica la recopilación, no una fecha de vigencia normativa.",
     "Las fichas hospitalarias exclusivas se reservan para una aplicación posterior.",
     "La Medida Resumen se clasifica por período y evidencia; una ficha de evaluación no acredita por sí sola su pertenencia a MR."
+  ],
+  "archivedItems": [
+    {
+      "sourceMember": "02_01_1_0_02-01-1_0_COBERTURA_ATENCION_BUCODENTAL.pdf",
+      "kind": "evaluation",
+      "title": "Cobertura de salud oral: 20 a 64 años",
+      "population": "Personas de 20 a 64 años de la estructura poblacional del período.",
+      "requiredActions": [
+        "Brindar atención en salud oral de primera vez en los servicios de odontología general durante el período."
+      ],
+      "timing": [
+        "Período anual de evaluación."
+      ],
+      "recording": [
+        "Registrar la atención de primera vez en EDUS, Cubo Atenciones. El denominador procede de la población estimada DAE/INEC del mismo grupo de edad."
+      ],
+      "pitfalls": [
+        "El cálculo usa personas con atención de primera vez, no todas las consultas ni las subsecuentes.",
+        "El denominador es la población estimada del grupo de edad, no únicamente quienes acudieron al servicio."
+      ],
+      "essentialNotes": [
+        "La ficha oficial comparte criterios para 02-01 y 02-02, pero los resultados se calculan por grupo de edad.",
+        "La ficha no establece un CIE-10 específico para esta cobertura."
+      ],
+      "target": "Quinquenal: 11 %.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [],
+      "changes": [],
+      "code": "02-01-1.0",
+      "calculation": "Personas del grupo de edad con atención en salud oral de primera vez ÷ población estimada del mismo grupo × 100.",
+      "sourceId": "doc-ddc734073266d52b",
+      "id": "02-01-1.0",
+      "categoryId": "02",
+      "sourceLabel": "Ficha publicada · versión 1.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "02-01-2.0"
+    },
+    {
+      "sourceMember": "02_01_1_0_02-01-1_0_COBERTURA_ATENCION_BUCODENTAL.pdf",
+      "kind": "evaluation",
+      "title": "Cobertura de salud oral: 65 años y más",
+      "population": "Personas de 65 años y más de la estructura poblacional del período.",
+      "requiredActions": [
+        "Brindar atención en salud oral de primera vez en los servicios de odontología general durante el período."
+      ],
+      "timing": [
+        "Período anual de evaluación."
+      ],
+      "recording": [
+        "Registrar la atención de primera vez en EDUS, Cubo Atenciones. El denominador procede de la población estimada DAE/INEC del mismo grupo de edad."
+      ],
+      "pitfalls": [
+        "El cálculo usa personas con atención de primera vez, no todas las consultas ni las subsecuentes.",
+        "El denominador es la población estimada del grupo de edad, no únicamente quienes acudieron al servicio."
+      ],
+      "essentialNotes": [
+        "La ficha oficial comparte criterios para 02-01 y 02-02, pero los resultados se calculan por grupo de edad.",
+        "La ficha no establece un CIE-10 específico para esta cobertura."
+      ],
+      "target": "Quinquenal: 11 %.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [],
+      "changes": [],
+      "code": "02-02-1.0",
+      "calculation": "Personas del grupo de edad con atención en salud oral de primera vez ÷ población estimada del mismo grupo × 100.",
+      "sourceId": "doc-ddc734073266d52b",
+      "id": "02-02-1.0",
+      "categoryId": "02",
+      "sourceLabel": "Ficha publicada · versión 1.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "02-02-2.0"
+    },
+    {
+      "sourceMember": "02_03_1_0_AL_02_06_1_0_ATENCIONES_CON_EDUCACION_BUCODENTAL_PREVENTIVA.pdf",
+      "kind": "evaluation",
+      "title": "Educación en salud oral: 0 a 9 años",
+      "population": "Atenciones de primera vez y subsecuentes de odontología general en personas de 0 a 9 años.",
+      "requiredActions": [
+        "Brindar educación preventiva en salud oral durante la atención."
+      ],
+      "timing": [
+        "Registrar la educación brindada en las atenciones del período anual."
+      ],
+      "recording": [
+        "Registrar Z719 (Consejos en salud) cuando se brinda la educación. La fuente es EDUS, Cubo de Atenciones."
+      ],
+      "pitfalls": [
+        "Se cuentan atenciones, incluidas primeras y subsecuentes, no personas únicas.",
+        "El código aislado no reemplaza la educación efectivamente brindada.",
+        "El grupo de edad determina la meta; no aplicar la meta de otro grupo."
+      ],
+      "essentialNotes": [
+        "La ficha agrupa los cuatro códigos 02-03 a 02-06; cada uno conserva su resultado y meta por edad."
+      ],
+      "target": "Quinquenal: 80 %.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [
+        {
+          "code": "Z719",
+          "label": "Consejos en salud",
+          "role": "Registro requerido",
+          "criteria": "Registro de la educación preventiva brindada en la atención odontológica; forma parte del numerador de este indicador."
+        }
+      ],
+      "changes": [],
+      "code": "02-03-1.0",
+      "calculation": "Atenciones del grupo de edad con educación preventiva registrada ÷ total de atenciones en salud oral del grupo × 100.",
+      "sourceId": "doc-b0b5a73266cf2177",
+      "id": "02-03-1.0",
+      "categoryId": "02",
+      "sourceLabel": "Ficha publicada · versión 1.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "02-07-1.0"
+    },
+    {
+      "sourceMember": "02_03_1_0_AL_02_06_1_0_ATENCIONES_CON_EDUCACION_BUCODENTAL_PREVENTIVA.pdf",
+      "kind": "evaluation",
+      "title": "Educación en salud oral: 10 a 19 años",
+      "population": "Atenciones de primera vez y subsecuentes de odontología general en personas de 10 a 19 años.",
+      "requiredActions": [
+        "Brindar educación preventiva en salud oral durante la atención."
+      ],
+      "timing": [
+        "Registrar la educación brindada en las atenciones del período anual."
+      ],
+      "recording": [
+        "Registrar Z719 (Consejos en salud) cuando se brinda la educación. La fuente es EDUS, Cubo de Atenciones."
+      ],
+      "pitfalls": [
+        "Se cuentan atenciones, incluidas primeras y subsecuentes, no personas únicas.",
+        "El código aislado no reemplaza la educación efectivamente brindada.",
+        "El grupo de edad determina la meta; no aplicar la meta de otro grupo."
+      ],
+      "essentialNotes": [
+        "La ficha agrupa los cuatro códigos 02-03 a 02-06; cada uno conserva su resultado y meta por edad."
+      ],
+      "target": "Quinquenal: 80 %.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [
+        {
+          "code": "Z719",
+          "label": "Consejos en salud",
+          "role": "Registro requerido",
+          "criteria": "Registro de la educación preventiva brindada en la atención odontológica; forma parte del numerador de este indicador."
+        }
+      ],
+      "changes": [],
+      "code": "02-04-1.0",
+      "calculation": "Atenciones del grupo de edad con educación preventiva registrada ÷ total de atenciones en salud oral del grupo × 100.",
+      "sourceId": "doc-b0b5a73266cf2177",
+      "id": "02-04-1.0",
+      "categoryId": "02",
+      "sourceLabel": "Ficha publicada · versión 1.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "02-07-1.0"
+    },
+    {
+      "sourceMember": "02_03_1_0_AL_02_06_1_0_ATENCIONES_CON_EDUCACION_BUCODENTAL_PREVENTIVA.pdf",
+      "kind": "evaluation",
+      "title": "Educación en salud oral: 20 a 64 años",
+      "population": "Atenciones de primera vez y subsecuentes de odontología general en personas de 20 a 64 años.",
+      "requiredActions": [
+        "Brindar educación preventiva en salud oral durante la atención."
+      ],
+      "timing": [
+        "Registrar la educación brindada en las atenciones del período anual."
+      ],
+      "recording": [
+        "Registrar Z719 (Consejos en salud) cuando se brinda la educación. La fuente es EDUS, Cubo de Atenciones."
+      ],
+      "pitfalls": [
+        "Se cuentan atenciones, incluidas primeras y subsecuentes, no personas únicas.",
+        "El código aislado no reemplaza la educación efectivamente brindada.",
+        "El grupo de edad determina la meta; no aplicar la meta de otro grupo."
+      ],
+      "essentialNotes": [
+        "La ficha agrupa los cuatro códigos 02-03 a 02-06; cada uno conserva su resultado y meta por edad."
+      ],
+      "target": "Quinquenal: 75 %.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [
+        {
+          "code": "Z719",
+          "label": "Consejos en salud",
+          "role": "Registro requerido",
+          "criteria": "Registro de la educación preventiva brindada en la atención odontológica; forma parte del numerador de este indicador."
+        }
+      ],
+      "changes": [],
+      "code": "02-05-1.0",
+      "calculation": "Atenciones del grupo de edad con educación preventiva registrada ÷ total de atenciones en salud oral del grupo × 100.",
+      "sourceId": "doc-b0b5a73266cf2177",
+      "id": "02-05-1.0",
+      "categoryId": "02",
+      "sourceLabel": "Ficha publicada · versión 1.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "02-07-1.0"
+    },
+    {
+      "sourceMember": "02_03_1_0_AL_02_06_1_0_ATENCIONES_CON_EDUCACION_BUCODENTAL_PREVENTIVA.pdf",
+      "kind": "evaluation",
+      "title": "Educación en salud oral: 65 años y más",
+      "population": "Atenciones de primera vez y subsecuentes de odontología general en personas de 65 años y más.",
+      "requiredActions": [
+        "Brindar educación preventiva en salud oral durante la atención."
+      ],
+      "timing": [
+        "Registrar la educación brindada en las atenciones del período anual."
+      ],
+      "recording": [
+        "Registrar Z719 (Consejos en salud) cuando se brinda la educación. La fuente es EDUS, Cubo de Atenciones."
+      ],
+      "pitfalls": [
+        "Se cuentan atenciones, incluidas primeras y subsecuentes, no personas únicas.",
+        "El código aislado no reemplaza la educación efectivamente brindada.",
+        "El grupo de edad determina la meta; no aplicar la meta de otro grupo."
+      ],
+      "essentialNotes": [
+        "La ficha agrupa los cuatro códigos 02-03 a 02-06; cada uno conserva su resultado y meta por edad."
+      ],
+      "target": "Quinquenal: 73 %.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [
+        {
+          "code": "Z719",
+          "label": "Consejos en salud",
+          "role": "Registro requerido",
+          "criteria": "Registro de la educación preventiva brindada en la atención odontológica; forma parte del numerador de este indicador."
+        }
+      ],
+      "changes": [],
+      "code": "02-06-1.0",
+      "calculation": "Atenciones del grupo de edad con educación preventiva registrada ÷ total de atenciones en salud oral del grupo × 100.",
+      "sourceId": "doc-b0b5a73266cf2177",
+      "id": "02-06-1.0",
+      "categoryId": "02",
+      "sourceLabel": "Ficha publicada · versión 1.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "02-07-1.0"
+    },
+    {
+      "sourceMember": "05_04_1_0_SINDROME_METABOLICO_TG_NL.pdf",
+      "kind": "evaluation",
+      "title": "Triglicéridos normales al completar la atención de SM",
+      "population": "Personas de 20 años y más con síndrome metabólico y al menos cinco atenciones grupales de atención multidisciplinaria completa (AMC), en áreas con Nutrición.",
+      "requiredActions": [
+        "Completar cinco atenciones grupales de síndrome metabólico.",
+        "Contar con triglicéridos <150 mg/dL disponibles a partir de la quinta consulta."
+      ],
+      "timing": [
+        "La prueba de triglicéridos debe realizarse después de la fecha de la cuarta atención de AMC.",
+        "El resultado normal debe estar disponible a partir de la quinta consulta."
+      ],
+      "recording": [
+        "Registrar cada atención grupal con Z728.",
+        "Registrar el resultado de triglicéridos en la fuente institucional de laboratorio/énfasis correspondiente.",
+        "La ficha cita registrar Z863 al completar cinco atenciones."
+      ],
+      "pitfalls": [
+        "Excluir personas con SM atendidas en AMC en los cinco años previos al período.",
+        "El resultado debe ser <150 mg/dL; 150 mg/dL no cumple el umbral indicado.",
+        "Tener cinco atenciones y tener triglicéridos normales son condiciones distintas; ambas deben verificarse."
+      ],
+      "essentialNotes": [
+        "La fuente cuenta con apoyo de los complementarios de AMC completada y registro del diagnóstico E889.",
+        "El denominador son las personas con SM y AMC, no todas las personas que iniciaron el programa."
+      ],
+      "target": "Quinquenal: 43 %.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [
+        {
+          "code": "Z728",
+          "label": "Otros problemas relacionados con el estilo de vida",
+          "role": "Selección de población",
+          "criteria": "Identifica las consultas grupales de atención multidisciplinaria por síndrome metabólico."
+        },
+        {
+          "code": "Z863",
+          "label": "Historia personal de enfermedades endocrinas, nutricionales y metabólicas",
+          "role": "Registro requerido",
+          "criteria": "Según el oficio citado en comentarios, se registra cuando se completa el programa con cinco atenciones. No sustituye el registro de cada atención con Z728."
+        }
+      ],
+      "changes": [],
+      "code": "05-04-1.0",
+      "calculation": "Personas con síndrome metabólico, AMC y triglicéridos normales ÷ personas con síndrome metabólico y AMC × 100.",
+      "sourceId": "doc-022b7d9493550c02",
+      "id": "05-04-1.0",
+      "categoryId": "05",
+      "sourceLabel": "Ficha publicada · versión 1.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "05-04-1.1"
+    },
+    {
+      "sourceMember": "05_05_1.1_Porcentaje_personas_20_años_mas_con_SM_con_AMC_que_reducen_5porc_peso_corporal.pdf",
+      "kind": "evaluation",
+      "title": "Reducción de al menos 5 % de peso al completar AMC",
+      "population": "Personas de 20 años y más con síndrome metabólico y al menos cinco atenciones grupales de AMC del período, en áreas con Nutrición.",
+      "requiredActions": [
+        "Completar cinco atenciones grupales de síndrome metabólico.",
+        "Registrar los pesos de la primera y quinta consulta y verificar una reducción de al menos 5 %."
+      ],
+      "timing": [
+        "Se comparan la primera y quinta consulta de la AMC del período."
+      ],
+      "recording": [
+        "Registrar ambas consultas con Z728.",
+        "Consignar los pesos en kilogramos con un decimal.",
+        "La ficha cita registrar Z863 al completar cinco atenciones."
+      ],
+      "pitfalls": [
+        "Excluir personas con SM atendidas en AMC en los cinco años previos al período.",
+        "Usar el peso de la primera y de la quinta consulta, no cualquier par de mediciones.",
+        "La meta institucional de 6 % y el criterio individual de pérdida de al menos 5 % son medidas diferentes."
+      ],
+      "essentialNotes": [
+        "Pérdida individual de peso (%) = (peso de primera consulta − peso de quinta consulta) ÷ peso de primera consulta × 100.",
+        "Línea base: 4 %."
+      ],
+      "target": "Quinquenal: 6 %.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [
+        {
+          "code": "Z728",
+          "label": "Otros problemas relacionados con el estilo de vida",
+          "role": "Selección de población",
+          "criteria": "Identifica las consultas grupales de atención multidisciplinaria por síndrome metabólico."
+        },
+        {
+          "code": "Z863",
+          "label": "Historia personal de enfermedades endocrinas, nutricionales y metabólicas",
+          "role": "Registro requerido",
+          "criteria": "Según el oficio citado en comentarios, se registra cuando se completa el programa con cinco atenciones. No sustituye el registro de cada atención con Z728."
+        }
+      ],
+      "changes": [
+        "La descarga publica el código 05-05-1.1; la comparación del peso utiliza primera y quinta consulta de la AMC del período."
+      ],
+      "code": "05-05-1.1",
+      "calculation": "Personas con SM y AMC que reducen al menos 5 % de peso ÷ personas con SM y AMC × 100.",
+      "sourceId": "doc-7d97ec04d631b1ca",
+      "id": "05-05-1.1",
+      "categoryId": "05",
+      "sourceLabel": "Ficha publicada · versión 1.1",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "05-05-1.2"
+    },
+    {
+      "sourceMember": "06-01-2.0_COBERTURA_DE_ATENCIÓN_DM2.pdf",
+      "categoryId": "06",
+      "kind": "evaluation",
+      "title": "Cobertura de atención de DM2",
+      "population": "Personas de 20 años y más con DM2 que consultan por primera vez en el año.",
+      "requiredActions": [
+        "Brindar y registrar la consulta de primera vez en el año por DM2."
+      ],
+      "timing": [
+        "Período anual; se identifica la primera consulta del año."
+      ],
+      "recording": [
+        "Registrar el diagnóstico E11 y la atención en EDUS. Se utiliza el Cubo DCSS EPSS Cardiovascular DM2."
+      ],
+      "pitfalls": [
+        "La cobertura se calcula contra la población con DM2 estimada y ajustada del área, no contra todas las personas que consultaron.",
+        "La atención se asigna al área donde se realizó la primera consulta del año."
+      ],
+      "essentialNotes": [
+        "El denominador utiliza estructura poblacional por edad y sexo, prevalencias nacionales y tendencia interanual. La ficha menciona población de 20 años y más en la definición, aunque una variable usa la expresión mayores de 20. Se conserva la redacción original en Completa.",
+        "El Manual GM_DCSS_MA01 (versión 01, 2026) modifica la estimación de población blanco: incorpora evolución interanual de prevalencia y estratificación por edad y sexo. Consulte el manual para el denominador; no use una prevalencia fija general como sustituto."
+      ],
+      "target": "Quinquenal: 56 %.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [
+        {
+          "code": "E11",
+          "label": "Diabetes mellitus tipo 2",
+          "role": "Selección de población",
+          "criteria": "Diagnóstico utilizado para identificar la población con DM2; no sustituye los demás criterios de cada indicador.",
+          "clarification": {
+            "title": "La insulina no cambia el tipo de diabetes",
+            "text": "La diabetes tipo 2 sigue siendo tipo 2 aunque requiera insulina. El uso de insulina, por sí solo, no justifica cambiar el registro a E10, correspondiente a diabetes tipo 1.",
+            "historicalNote": "«No insulinodependiente» es una denominación histórica de la diabetes tipo 2; no significa que la persona nunca vaya a necesitar insulina.",
+            "subcategoryNote": "E11 es una categoría. Seleccione la subcategoría que corresponda al diagnóstico y sus complicaciones, según la documentación clínica.",
+            "sources": [
+              {
+                "label": "OMS · Diabetes",
+                "url": "https://www.who.int/es/news-room/fact-sheets/detail/diabetes"
+              },
+              {
+                "label": "OMS · CIE-10: E10 y E11",
+                "url": "https://icd.who.int/browse10/2019/en#/E11"
+              }
+            ]
+          }
+        }
+      ],
+      "changes": [
+        "Versión 2.0: estimación de población ajustada por estructura de edad y sexo y tendencia interanual."
+      ],
+      "calculation": "Consultas de primera vez en el año de personas de 20 años y más con DM2 ÷ población con DM2 estimada y ajustada para el área y año ×100.",
+      "evaluationRefs": [],
+      "code": "06-01-2.0",
+      "sourceId": "doc-237d6594542de495",
+      "id": "06-01-2.0",
+      "sourceLabel": "Ficha publicada · versión 2.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "supportingSources": [
+        "doc-38a72400ad49481f"
+      ],
+      "historical": true,
+      "replacedBy": "06-01-2.1"
+    },
+    {
+      "sourceMember": "07-01-2.0_COBERTURA_HT.pdf",
+      "categoryId": "07",
+      "kind": "evaluation",
+      "title": "Cobertura de atención de hipertensión",
+      "population": "Personas de 20 años y más con diagnóstico de hipertensión atendidas de primera vez en el período.",
+      "requiredActions": [
+        "Registrar la atención de primera vez del período con diagnóstico de HT."
+      ],
+      "timing": [
+        "Período anual."
+      ],
+      "recording": [
+        "Registrar el diagnóstico de HT y la atención en EDUS, Reporte de HT o Cubo Cardiovascular."
+      ],
+      "pitfalls": [
+        "El denominador es la población con HT estimada mediante ajuste por área, edad, sexo y tendencia interanual; no es el total de personas que consultaron."
+      ],
+      "essentialNotes": [
+        "El Manual GM_DCSS_MA01 (versión 01, 2026) modifica la estimación de población blanco: incorpora evolución interanual de prevalencia y estratificación por edad y sexo. Consulte el manual para el denominador; no use una prevalencia fija general como sustituto."
+      ],
+      "target": "52 %.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [
+        {
+          "code": "I10",
+          "label": "Hipertensión esencial (primaria)",
+          "role": "Selección de población",
+          "criteria": "La ficha expresa I10x o I10X para identificar la familia diagnóstica de hipertensión esencial."
+        }
+      ],
+      "changes": [
+        "Versión 2.0: ajusta la prevalencia por estructura poblacional y tendencia interanual."
+      ],
+      "calculation": "Personas de 20 años y más atendidas por HT ÷ población estimada con HT ajustada al área y año ×100.",
+      "evaluationRefs": [],
+      "code": "07-01-2.0",
+      "sourceId": "doc-d4eb7fac02d652ea",
+      "id": "07-01-2.0",
+      "sourceLabel": "Ficha publicada · versión 2.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "supportingSources": [
+        "doc-38a72400ad49481f"
+      ],
+      "historical": true,
+      "replacedBy": "07-01-2.1"
+    },
+    {
+      "sourceMember": "08-04-1.0 ERC_Confirmación Cronicidad HT-DM.pdf",
+      "categoryId": "08",
+      "kind": "evaluation",
+      "title": "Confirmación de cronicidad renal en HTA o DM2",
+      "population": "Personas de 20 años y más con HT, DM2 o ambas, con sospecha de ERC en la ventana de selección.",
+      "requiredActions": [
+        "Contar con prueba bioquímica de seguimiento oportuno para confirmar o descartar cronicidad.",
+        "La sospecha contempla TFGe <60 ml/min/1,73 m², RAC ≥30 mg/g, IPC ≥150 mg/g u otras alteraciones renales descritas en la ficha."
+      ],
+      "timing": [
+        "Seguimiento oportuno: prueba entre 90 y 119 días, previa o posterior al resultado inicial alterado.",
+        "La sospecha debe ocurrir entre los 118 días previos al inicio del período y los 119 días anteriores a su finalización; la prueba de seguimiento debe corresponder al período evaluado."
+      ],
+      "recording": [
+        "Registrar fecha de toma de muestra y resultado de creatinina sérica, IAC/RAC o IPC en los sistemas de laboratorio o el énfasis correspondiente de EDUS."
+      ],
+      "pitfalls": [
+        "Excluir a quienes tengan ERC (rango N18.0–N19 de la ficha) registrada en el año anterior.",
+        "Un control a <90 días o ≥120 días no cumple la ventana de seguimiento oportuno."
+      ],
+      "essentialNotes": [
+        "La evaluación utiliza las pruebas bioquímicas fundamentales; no incorpora sedimento urinario, histología ni imagen en su cálculo.",
+        "La TFGe se calcula mediante CKD-EPI 2021 sin ajuste racial.",
+        "Meta quinquenal en construcción; línea base a definir con el análisis 2026."
+      ],
+      "target": "Quinquenal: en construcción.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [
+        {
+          "code": "N18.0–N19",
+          "label": "Enfermedad/insuficiencia renal",
+          "role": "Exclusión",
+          "criteria": "Rango utilizado en la ficha para excluir diagnóstico registrado en el año anterior. Es un rango de selección, no un diagnóstico único para registrar."
+        }
+      ],
+      "changes": [],
+      "calculation": "Personas de alto riesgo con sospecha de ERC y prueba de seguimiento oportuno ÷ personas de alto riesgo con sospecha de ERC seleccionadas ×100.",
+      "evaluationRefs": [],
+      "code": "08-04-1.0",
+      "sourceId": "doc-910d2caf85efedcb",
+      "id": "08-04-1.0",
+      "sourceLabel": "Ficha publicada · versión 1.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "08-04-2.0"
+    },
+    {
+      "sourceMember": "08-05-1.0 ERC_Confirmación Cronicidad ERCnt.pdf",
+      "categoryId": "08",
+      "kind": "evaluation",
+      "title": "Confirmación de cronicidad en sospecha de ERCnt",
+      "population": "Personas de 10 a 60 años con sospecha de ERC no tradicional, sin enfermedad asociada reconocida ni lesión/enfermedad renal aguda al diagnóstico.",
+      "requiredActions": [
+        "Contar con prueba bioquímica de seguimiento oportuno para confirmar o descartar cronicidad.",
+        "La sospecha contempla TFGe <60 ml/min/1,73 m², IAC ≥30 mg/g, IPC ≥150 mg/g o alteraciones renales descritas en la ficha."
+      ],
+      "timing": [
+        "Seguimiento oportuno: prueba entre 90 y 119 días, previa o posterior al resultado inicial alterado.",
+        "La sospecha debe ocurrir entre los 118 días previos al inicio del período y los 119 días anteriores a su finalización; la prueba de seguimiento debe corresponder al período evaluado."
+      ],
+      "recording": [
+        "Registrar fecha de toma de muestra y resultado de creatinina sérica, IAC/RAC o IPC en los sistemas de laboratorio o el énfasis correspondiente de EDUS."
+      ],
+      "pitfalls": [
+        "Excluir diabetes E10–E14, enfermedades hipertensivas I10–I15, nefropatía hereditaria N07, enfermedades autoinmunes M30–M36, uropatía obstructiva N13, malformaciones Q60–Q64, trastornos falciformes D57 y mieloma C90.",
+        "Excluir ERC N18.0–N19 registrada en el año anterior.",
+        "No clasificar como ERCnt cuando existe lesión renal aguda o enfermedad renal aguda al diagnóstico.",
+        "Seguimiento a <90 o ≥120 días no cumple la ventana de oportunidad."
+      ],
+      "essentialNotes": [
+        "La evaluación utiliza las pruebas bioquímicas fundamentales; no incorpora sedimento urinario, histología ni imagen en su cálculo.",
+        "La solicitud inicial de pruebas se realiza según criterio clínico; la ficha evalúa el seguimiento de los casos con sospecha.",
+        "Meta quinquenal en construcción; línea base a definir con el análisis 2026."
+      ],
+      "target": "Quinquenal: en construcción.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [
+        {
+          "code": "E10–E14",
+          "label": "Diabetes mellitus",
+          "role": "Exclusión",
+          "criteria": "Rango diagnóstico excluido de la población con sospecha de ERC no tradicional."
+        },
+        {
+          "code": "I10–I15",
+          "label": "Enfermedades hipertensivas",
+          "role": "Exclusión",
+          "criteria": "Rango diagnóstico excluido de la población con sospecha de ERC no tradicional."
+        },
+        {
+          "code": "N07",
+          "label": "Nefropatía hereditaria no clasificada en otra parte",
+          "role": "Exclusión",
+          "criteria": "Exclusión explícita de la ficha de ERCnt."
+        },
+        {
+          "code": "M30–M36",
+          "label": "Enfermedades autoinmunes sistémicas del tejido conjuntivo",
+          "role": "Exclusión",
+          "criteria": "Rango de exclusión; incluye enfermedades asociadas reconocidas como lupus."
+        },
+        {
+          "code": "N13",
+          "label": "Uropatía obstructiva y por reflujo",
+          "role": "Exclusión",
+          "criteria": "Exclusión explícita de la ficha de ERCnt."
+        },
+        {
+          "code": "Q60–Q64",
+          "label": "Malformaciones congénitas del sistema urinario",
+          "role": "Exclusión",
+          "criteria": "Rango de exclusión; no es un código único para registrar."
+        },
+        {
+          "code": "D57",
+          "label": "Trastornos falciformes",
+          "role": "Exclusión",
+          "criteria": "Exclusión explícita de la ficha de ERCnt."
+        },
+        {
+          "code": "C90",
+          "label": "Mieloma múltiple y tumores malignos de células plasmáticas",
+          "role": "Exclusión",
+          "criteria": "Exclusión explícita de la ficha de ERCnt."
+        },
+        {
+          "code": "N18.0–N19",
+          "label": "Enfermedad/insuficiencia renal",
+          "role": "Exclusión",
+          "criteria": "Rango utilizado en la ficha para excluir diagnóstico registrado en el año anterior. Es un rango de selección, no un diagnóstico único para registrar."
+        }
+      ],
+      "changes": [],
+      "calculation": "Personas de 10 a 60 años con sospecha de ERCnt y seguimiento oportuno ÷ personas de 10 a 60 años con sospecha de ERCnt seleccionadas ×100.",
+      "evaluationRefs": [],
+      "code": "08-05-1.0",
+      "sourceId": "doc-b44a8fb050bdcf8d",
+      "id": "08-05-1.0",
+      "sourceLabel": "Ficha publicada · versión 1.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true
+    },
+    {
+      "sourceMember": "03_ERC_SIN SEGUIMIENTO_ERCnt.pdf",
+      "categoryId": "08",
+      "kind": "complementary",
+      "title": "Sospecha de ERCnt sin seguimiento oportuno",
+      "population": "Personas de 10 a 60 años con sospecha de ERC no tradicional, sin enfermedad asociada reconocida ni lesión/enfermedad renal aguda al diagnóstico. Se aplican la selección y exclusiones de 08-05-1.0.",
+      "requiredActions": [
+        "Clasificar ausencia de seguimiento, seguimiento tardío (≥120 días) o prematuro (<90 días), según la distancia respecto del resultado alterado."
+      ],
+      "timing": [
+        "La sospecha debe ocurrir entre los 118 días previos al inicio del período y los 119 días anteriores a su finalización; la prueba de seguimiento debe corresponder al período evaluado.",
+        "La ventana oportuna del indicador principal es de 90 a 119 días, previa o posterior al resultado inicial alterado."
+      ],
+      "recording": [
+        "Registrar fecha de toma de muestra y resultado de creatinina sérica, IAC/RAC o IPC en los sistemas de laboratorio o el énfasis correspondiente de EDUS."
+      ],
+      "pitfalls": [
+        "Aplicar las exclusiones del indicador principal correspondiente, incluido diagnóstico de ERC en el año anterior.",
+        "Calcular cada categoría respecto del total de personas con sospecha seleccionadas, no únicamente respecto de las personas que tuvieron control."
+      ],
+      "essentialNotes": [
+        "La evaluación utiliza las pruebas bioquímicas fundamentales; no incorpora sedimento urinario, histología ni imagen en su cálculo.",
+        "Línea base a definir con análisis 2026; sin meta porcentual declarada."
+      ],
+      "target": "Sin meta declarada en esta ficha complementaria.",
+      "levels": [
+        "Primer Nivel"
+      ],
+      "cie10": [],
+      "changes": [],
+      "calculation": "Personas en cada categoría de seguimiento no oportuno ÷ total de personas con sospecha del mismo grupo ×100.",
+      "evaluationRefs": [
+        "08-05"
+      ],
+      "id": "comp-08-sin-seguimiento-ercnt",
+      "sourceId": "doc-f96527d480e18b12",
+      "sourceLabel": "Ficha complementaria publicada",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true
+    },
+    {
+      "sourceMember": "09_03_2_0_COBERTURA_BIENAL_TAMIZAJE_MAMOGRAFIA_40_74_AÑOS.pdf",
+      "kind": "evaluation",
+      "title": "Mamografía de 40 a 74 años",
+      "population": "Mujeres de 40 a 74 años de la población estimada por la DAE del segundo año del bienio.",
+      "requiredActions": [
+        "Realizar mamografía al menos una vez en los últimos dos años.",
+        "Contabilizar la primera mamografía del período por mujer."
+      ],
+      "timing": [
+        "Ventana de dos años; medición anual."
+      ],
+      "recording": [
+        "Registrar el procedimiento mamografía, mamografía unilateral o mamografía por tomosíntesis.",
+        "Fuentes: cubo EPSS-Procedimientos, listados manuales y último centro de adscripción en Cubo Adscripción Salud."
+      ],
+      "pitfalls": [
+        "La ficha aclara que el resultado se calcula por RIPSS y la meta corresponde a ese nivel, no a cada área de salud.",
+        "No presentar una meta numérica nacional o de área que esta ficha no establece."
+      ],
+      "essentialNotes": [
+        "La ficha dice “mamografía por tomosentesis”; se conserva el nombre del procedimiento en el PDF original."
+      ],
+      "target": "Quinquenal: en construcción (para RIPSS).",
+      "levels": [
+        "Primer Nivel",
+        "Segundo Nivel",
+        "Tercer Nivel"
+      ],
+      "cie10": [],
+      "changes": [
+        "Se conserva expresamente la aplicabilidad en los tres niveles y la evaluación del resultado por RIPSS."
+      ],
+      "code": "09-03-2.0",
+      "formula": "Mujeres de 40 a 74 años con mamografía dentro del bienio / población estimada DAE de mujeres de 40 a 74 años del segundo año × 100.",
+      "successCriterion": "Mamografía de una mujer del grupo de edad dentro del bienio; se consolida el resultado a nivel de RIPSS.",
+      "calculation": "Mujeres de 40 a 74 años con mamografía dentro del bienio / población estimada DAE de mujeres de 40 a 74 años del segundo año × 100.",
+      "sourceId": "doc-d556d07e0e292332",
+      "id": "09-03-2.0",
+      "categoryId": "09",
+      "sourceLabel": "Ficha publicada · versión 2.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "09-03-3.0"
+    },
+    {
+      "sourceMember": "11-01-2.0_COMPORTAMIENTO_GASTO_SUELDOS_CARGOS FIJOS_POR_CONSULTA.pdf",
+      "kind": "evaluation",
+      "title": "Gasto en sueldos para cargos fijos por consulta",
+      "population": "Unidades prestadoras a las que corresponda aplicar esta versión; su definición e inclusión mencionan hospitales de segundo y tercer nivel.",
+      "requiredActions": [
+        "Calcular el gasto medio real por atención del año y dividirlo por el gasto medio real por atención del año anterior.",
+        "Sumar al gasto de sueldos para cargos fijos el 41 % de la posición de salario global Ley 10159.",
+        "Incluir consultas de profesionales médicos y no médicos de los cubos correspondientes."
+      ],
+      "timing": [
+        "Comparación interanual; periodicidad anual y monitoreos de marzo, junio y septiembre."
+      ],
+      "recording": [
+        "Gasto: posiciones E/1111/00101/0010101 (SPCF) y E/1111/00101/0010102 (salario global), del módulo Presupuesto SAP ERP.",
+        "Producción: consultas por profesional de consulta externa y urgencias en EDUS.",
+        "Deflactar el gasto por el Índice de Precios al Consumidor."
+      ],
+      "pitfalls": [
+        "La ficha excluye centros especializados.",
+        "No interpretar el valor como un porcentaje de cobertura: es un cociente de gastos medios entre años."
+      ],
+      "essentialNotes": [
+        "Aplicabilidad pendiente de aclaración para áreas de salud: la definición e inclusión se refieren a hospitales de segundo y tercer nivel, mientras el campo Nivel de atención incluye primero, segundo y tercero. Debe conservarse esa diferencia y contrastarse con el instrumento de evaluación aplicable."
+      ],
+      "target": "Menor o igual a 1.",
+      "levels": [
+        "Primer Nivel",
+        "Segundo Nivel",
+        "Tercer Nivel"
+      ],
+      "cie10": [],
+      "changes": [
+        "Incluye el ajuste de 41 % del gasto en salario global.",
+        "La inclusión de unidades y la desagregación por nivel requieren aclaración en esta versión."
+      ],
+      "code": "11-01-2.0",
+      "areaApplicability": "unclear",
+      "applicabilityNote": "La definición y los criterios de inclusión de la versión 2.0 se refieren a hospitales de segundo y tercer nivel, mientras la desagregación también menciona primer nivel. La aplicación de esta versión a áreas de salud requiere aclaración institucional.",
+      "formula": "[(SPCF + 41 % de salario global) real / consultas del año] / [(SPCF + 41 % de salario global) real / consultas del año anterior].",
+      "calculation": "[(SPCF + 41 % de salario global) real / consultas del año] / [(SPCF + 41 % de salario global) real / consultas del año anterior].",
+      "sourceId": "doc-1831fa70310e4c84",
+      "id": "11-01-2.0",
+      "categoryId": "11",
+      "sourceLabel": "Ficha publicada · versión 2.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "legacyReference": {
+        "code": "11-01-1.0",
+        "title": "Referencia anterior para áreas de salud",
+        "file": "assets/diseno-epss-2024-2028.pdf",
+        "page": 132,
+        "fullText": "FICHA TÉCNICA DE INDICADOR DE EVALUACIÓN 11-01-1.0 \nElemento Descripción \nCódigo  11-01-1.0 \nNombre Comportamiento del Gasto en Sueldos para Cargos Fijos por Consulta \nDefinición \nconceptual \nEs un indicador económico que analiza el comportamiento de la relación existente entre los recursos \nhumanos y la producción de atenciones directas a la población. Este indicador mide la variación del \ngasto medio real1 por atención, respecto al periodo anterior. \nLa subpartida Gasto en Sueldos para Cargos Fijos [SPCF, código (2001)] determina el tamaño de las \nunidades y de su producción, por reflejar de manera directa la cantidad de recurso humano de que \ndispone una unidad. Asimismo, está correlacionada con el gast o total de las unidades, variable \nrespecto a la que muestra un coeficiente de correlación superior a 0,95, indicando que ambas \nvariables se distribuyen de manera similar entre las mismas. \nPor otra parte, al centrarse el indicador en la subpartida SPCF se aíslan gastos no relacionados con \nproducción, como son los pluses salariales, gastos asociados a características o condiciones del \nequipo y/o la infraestructura, entre otros. \nEl indicador incluye la producción de consultas de todos los profesionales de salud (médicos y no \nmédicos) en el periodo evaluado, y  se calcula en el Nivel Institucional, por Red Integrada de \nPrestación de Servicios de Salud (RIPSS) y por Área de salud. \nIncluye: \n• Áreas de Salud de gestión interna. \n• Gasto en colones de la subpartida SPCF (2001) \nExcluye:  \n• Áreas de salud de gestión externa. \nVariables \ninvolucradas en \nla medición \n• Gasto en Sueldos para Cargos Fijos \n• Consultas de los profesionales de salud (médicos y no médicos) \nFórmula de \ncálculo  \nGasto en Sueldos para Cargos Fijos año \nConsultas de los profesionales de salud año \nGasto en Sueldos para Cargos Fijos año anterior \nConsultas de los profesionales de salud año anterior \n \nDesagregación \nNivel de atención Primer y Segundo Nivel \nComponente de la prestación Consulta externa y urgencias  \nComponente de la atención integral Todos los componentes \nTemática Eficiencia productiva \nLínea base Se define con los resultados de la Evaluación del año 2024 \nMeta Menor o igual a uno \nPeriodicidad Anual  \nFuente de \ninformación \n• Sistema Integrado de Información Presupuestaria (SIIP) de la Dirección de Presupuesto de la \nCCSS (DP): Gasto en la subpartida 2001 \n• EDUS (Cubos de Consulta Externa y de Urgencias): cantidad de atenciones por profesional \nClasificación • Indicador de Proceso \nPresentación de \nresultados \n• Reporte de Resultados de la Evaluación de la Prestación de Servicios de Salud del Primer Nivel \nde Atención (anual)\n\n• Informe de Resultados de la Evaluación de la Prestación de Servicios de Salud del Primer Nivel \nde Atención (anual) \nComentarios \ngenerales \n• Con la implementación del salario global la clasificación en las subpartidas de gasto podría \ncambiar, en cuyo caso, la definición conceptual del indicador deberá ser adaptada. No se \nprevén afectaciones significativas, y la única afectación prevista se daría, si el ritmo de cambio \nde una metodología a otra difiriera entre las unidades. \n• La producción de consultas incluye los siguientes grupos profesionales: \nOdontología, Psicología, Trabajo Social, Nutrición, Farmacia, Optometría, Medicina General, \nTerapia física, Medicina Especializada, Odontología Especializada, Profesionales en Enfermería, \nAudiología, Terapia Respiratoria, Terapia de Lenguaje, Terapia Ocupa cional. Incluye \nprofesionales residentes, de servicio social y cualquier otro grupo profesional que reporte \nproducción en el Cubo respectivo.  \n1 Corresponde al Gasto medio deflactado por el Índice de Precios al Consumidor (IPC).",
+        "note": "Referencia del diseño general. No resuelve por sí sola la aplicación de la versión posterior."
+      },
+      "historical": true,
+      "replacedBy": "11-01-3.0"
+    },
+    {
+      "sourceMember": "11-02-3.0_COMPORTAMIENTO_GASTO_TIEMPOS_EXTRAORDINARIOS.pdf",
+      "kind": "evaluation",
+      "title": "Gasto en tiempos extraordinarios",
+      "population": "Áreas de salud de gestión interna y unidades de segundo y tercer nivel, según la inclusión de la ficha.",
+      "requiredActions": [
+        "Comparar interanualmente el gasto real por consulta producida en tiempos extraordinarios.",
+        "Identificar producción de profesionales médicos y no médicos entre las 4:00 p. m. y las 6:00 a. m. del día siguiente."
+      ],
+      "timing": [
+        "Comparación interanual; periodicidad anual y monitoreos de marzo, junio y septiembre."
+      ],
+      "recording": [
+        "Gasto: módulo Presupuesto SAP ERP y las subpartidas de tiempos extraordinarios indicadas en el original.",
+        "Producción: EDUS, Cubo de Consulta Externa, atenciones realizadas de 4:00 p. m. a 6:00 a. m. del día siguiente.",
+        "Deflactar el gasto por el Índice de Precios al Consumidor."
+      ],
+      "pitfalls": [
+        "Se excluyen áreas de salud de gestión externa.",
+        "Se excluyen áreas de salud de gestión interna que no registraron gasto en tiempos extraordinarios o producción en el horario de 4:00 p. m. a 6:00 a. m.",
+        "Se excluye la producción de EBAIS vespertinos.",
+        "El índice compara gasto por consulta entre años; no equivale al gasto total ni a un porcentaje de pacientes."
+      ],
+      "essentialNotes": [
+        "El PDF original está compuesto por imágenes. Los criterios de este resumen se verificaron visualmente en sus dos páginas."
+      ],
+      "target": "Menor o igual a 1.",
+      "levels": [
+        "Primer Nivel",
+        "Segundo Nivel",
+        "Tercer Nivel"
+      ],
+      "cie10": [],
+      "changes": [
+        "Versión 3.0: conserva la ventana de 4:00 p. m. a 6:00 a. m. y excluye expresamente producción de EBAIS vespertinos."
+      ],
+      "code": "11-02-3.0",
+      "formula": "[Gasto real en tiempos extraordinarios del año / consultas en tiempos extraordinarios del año] / [Gasto real en tiempos extraordinarios del año anterior / consultas en tiempos extraordinarios del año anterior].",
+      "extractionMethod": "Transcripción del PDF de imágenes verificada visualmente en ambas páginas.",
+      "fullText": "CAJA COSTARRICENSE DE SEGURO SOCIAL\nGERENCIA MÉDICA\nDIRECCIÓN COMPRA DE SERVICIOS DE SALUD\n2024 - 2028\nEVALUACIÓN DE LA PRESTACIÓN DE SERVICIOS DE SALUD\nFICHA TÉCNICA DEL INDICADOR\n\nCódigo: 11-02-3.0\nNombre: Comportamiento del Gasto en Tiempos Extraordinarios\n\nDefinición conceptual\nEs un indicador económico que mide el cambio interanual en la relación existente entre el gasto real¹ en el pago de tiempos extraordinarios y la producción de atenciones directas a la población en horarios vespertinos o nocturnos.\nEl indicador cuantifica la producción de consultas de todos los profesionales de salud (médicos y no médicos), en horario de 4:00 p.m. a 6:00 a.m. del día siguiente, en el periodo evaluado a Nivel Institucional, de RIPSS y por Área de Salud.\nLos resultados se analizan a partir de las tasas de crecimiento del gasto promedio en el Nivel Institucional, por Red Integrada de Prestación de Servicios de Salud (RIPSS) y por Área de Salud.\n\nIncluye:\n• Áreas de Salud de gestión interna, segundo y tercer nivel de atención.\n• Gasto en las subpartidas de Tiempos Extraordinarios.\nExcluye:\n• Áreas de Salud de gestión externa.\n• Áreas de Salud de gestión interna que en el período evaluado no registraron Gasto en Tiempos Extraordinarios o producción en horario de 4:00 p.m. a 6:00 a.m.\n• Producción de Ebáis vespertinos.\n\nVariables involucradas en la medición\n• Gasto en posición presupuestaria de Tiempos Extraordinarios.\n• Consultas producidas en Tiempos Extraordinarios.\n\nFórmula de cálculo\n(Gasto en Posiciones Presupuestarias de Tiempos Extraordinarios del año / Consultas producidas en Tiempos Extraordinarios del año) / (Gasto en Posiciones Presupuestarias de Tiempos Extraordinarios del año anterior / Consultas producidas en Tiempos Extraordinarios del año anterior).\n\nDesagregación\nNivel de atención: Primer, Segundo y Tercer Nivel.\n\n¹ Gasto deflactado por el Índice de Precios al Consumidor (IPC).\n\fCAJA COSTARRICENSE DE SEGURO SOCIAL\nGERENCIA MÉDICA\nDIRECCIÓN COMPRA DE SERVICIOS DE SALUD\n2024 - 2028\nEVALUACIÓN DE LA PRESTACIÓN DE SERVICIOS DE SALUD\nFICHA TÉCNICA DEL INDICADOR\n\nCódigo: 11-02-3.0\nNombre: Comportamiento del Gasto en Tiempos Extraordinarios\n\nDesagregación\nComponente de la prestación: Consulta externa. Urgencias/Emergencias.\nComponente de la atención integral: Todos los componentes.\nTemática: Eficiencia productiva.\nLínea base: Se define con el resultado de la evaluación 2024.\nMeta: Menor o igual que uno.\nPeriodicidad: Anual.\n\nFuente de información\n• Módulo de Presupuesto del Sistema SAP ERP.\n• EDUS (Cubo de Consulta Externa): Atenciones realizadas entre las 4:00 p.m. y 6:00 a.m. del día siguiente en el área de salud en el período.\n\nClasificación: Proceso.\n\nPresentación de resultados\n• Monitoreos trimestrales (marzo, junio y septiembre).\n• Reporte de Resultados de la Evaluación de la Prestación de Servicios de Salud del Primer Nivel de Atención (anual).\n• Informe de Resultados de la Evaluación de la Prestación de Servicios de Salud del Primer Nivel de Atención (anual).\n\nComentarios generales\nLas posiciones presupuestarias Tiempos Extraordinarios según la Política Presupuestaria: Tiempo Extraordinario (E/1111/00201/0020102), Recargos nocturnos (E/1111/00201/0020103), Guardias Médicas (E/1111/00201/0020104), Disponibilidad Médica (E/1111/00203/0020302), Guardias Médicas (E/1111/00201/0020106), Extras Corrientes Médicas (E/1111/00201/0020107).\n",
+      "calculation": "[Gasto real en tiempos extraordinarios del año / consultas en tiempos extraordinarios del año] / [Gasto real en tiempos extraordinarios del año anterior / consultas en tiempos extraordinarios del año anterior].",
+      "sourceId": "doc-a9b7cb30dd537511",
+      "id": "11-02-3.0",
+      "categoryId": "11",
+      "sourceLabel": "Ficha publicada · versión 3.0",
+      "sourceStatus": "publicada_recibida",
+      "effectiveFrom": null,
+      "historical": true,
+      "replacedBy": "11-02-4.0"
+    }
   ]
 }
