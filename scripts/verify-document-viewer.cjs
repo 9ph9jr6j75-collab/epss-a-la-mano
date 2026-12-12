@@ -20,7 +20,11 @@ for(const width of [320,390,768,1440])for(const zoom of [.75,1,2,3]){
   assert.ok(Math.abs(p.cssWidth/p.cssHeight-612/792)<1e-9,'La página debe conservar sus proporciones');
 }
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'dist/assets/catalogo.json'),'utf8'));
-for(const item of catalog.items)assert.ok(pdfRequest(item.sourceFile+'#page=1',base),item.id+': el PDF debe pasar por el visor');
+for(const item of [...catalog.items,...catalog.archivedItems]){
+  const page=item.sourcePage||1,request=pdfRequest(item.sourceFile+'#page='+page,base);
+  assert.ok(request,item.id+': el PDF debe pasar por el visor');
+  assert.equal(request.page,page,item.id+': la ficha debe abrir su página de origen');
+}
 for(const doc of catalog.documents)assert.ok(pdfRequest(doc.file,base),doc.id+': el documento debe pasar por el visor');
 const assetManifest=JSON.parse(fs.readFileSync(path.join(root,'dist/assets/pdfjs/asset-manifest.json'),'utf8'));
 assert.equal(assetManifest.version,'5.6.205');
@@ -116,7 +120,8 @@ async function main(){
   let ordinary;swHandlers.fetch({request:{url:base+'assets/config.json?v=unexpected',method:'GET',mode:'cors'},respondWith:promise=>{ordinary=promise;}});assert.equal((await ordinary).type,'error');assert.equal(matches.at(-1).options.ignoreSearch,false,'La excepción no debe mezclar consultas de otros recursos');
   swHandlers.message({data:{type:'CACHE_DOCUMENTS',files:catalog.documents.map(doc=>doc.file)},ports:[{postMessage:message=>messages.push(message)}],waitUntil:promise=>{task=promise;}});await task;
   assert.deepEqual(added.slice(0,assetManifest.files.length),assetManifest.files,'Guardar sin conexión debe preparar el visor antes de los PDF');
-  assert.equal(messages[0].stage,'viewer');assert.equal(messages.at(-1).ok,true);assert.equal(messages.at(-1).count,100);assert.equal(messages.filter(message=>message.progress).length,100,'El progreso cuenta documentos, sin sumar las bibliotecas');
+  const documentCount=new Set(catalog.documents.map(document=>document.file)).size;
+  assert.equal(messages[0].stage,'viewer');assert.equal(messages.at(-1).ok,true);assert.equal(messages.at(-1).count,documentCount);assert.equal(messages.filter(message=>message.progress).length,documentCount,'El progreso cuenta documentos, sin sumar las bibliotecas');
   console.log('Visor PDF verificado: rutas internas, memoria acotada, cierre con error/carga pendiente, foco e historial conservados y compartir sin navegación cruda en iOS.');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

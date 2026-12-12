@@ -300,10 +300,10 @@ def apply_formula_exceptions(pages, item_id):
                 block['equation'] = True
 
 
-def extract_full_reading_pages(raw_text, layout_text, item_id=''):
+def extract_full_reading_pages(raw_text, layout_text, item_id='', source_page=1):
     safe_raw = bool(raw_text.strip()) and Counter(compact(raw_text)) == Counter(compact(layout_text))
     source = raw_text if safe_raw else layout_text
-    if item_id == 'comp-11-horas-medicas-dm2-hta' and safe_raw:
+    if item_id == 'comp-11-horas-medicas-dm2-hta' and source_page == 1 and safe_raw:
         # The PDF stores this two-box addition drawing after the prose although
         # visually it follows the equal sign. Move its exact source characters
         # to that position, preserving the verified source reading relationship.
@@ -314,7 +314,7 @@ def extract_full_reading_pages(raw_text, layout_text, item_id=''):
         source = source.replace(diagram, '')
         source = source.replace('Horas requeridas =', 'Horas requeridas =\n' + diagram)
     pages = []
-    for number, page in enumerate(source.split('\f'), start=1):
+    for number, page in enumerate(source.split('\f'), start=source_page):
         blocks = []
         current = []
         current_identity = None
@@ -345,7 +345,7 @@ def build():
     documents = curated['documents']
     result = []
     raw_by_pdf = {}
-    for record in curated['items']:
+    for record in curated['items'] + curated.get('archivedItems', []):
         item = dict(record)
         doc = documents[item['sourceId']]
         pdf = ROOT / 'dist' / doc['file']
@@ -353,21 +353,25 @@ def build():
             raise ValueError(f'Falta PDF fuente: {doc["file"]}')
         if hashlib.sha256(pdf.read_bytes()).hexdigest() != doc['sha256']:
             raise ValueError(f'Cambió PDF fuente: {doc["file"]}')
+        first = item.get('sourcePage', 1)
+        last = item.get('sourceEndPage', doc['pages'])
+        page_args = ['-f', str(first), '-l', str(last)] if item.get('sourcePage') else []
         if not item.get('fullText'):
-            process = subprocess.run(['pdftotext', '-layout', str(pdf), '-'], capture_output=True, text=True, check=True)
+            process = subprocess.run(['pdftotext', *page_args, '-layout', str(pdf), '-'], capture_output=True, text=True, check=True)
             item['fullText'] = process.stdout.strip()
         if len(item['fullText'].strip()) < 150:
             raise ValueError(f'Texto completo insuficiente: {item["id"]}')
-        if pdf not in raw_by_pdf:
-            process = subprocess.run(['pdftotext', '-raw', str(pdf), '-'], capture_output=True, text=True, check=True)
-            raw_by_pdf[pdf] = process.stdout.strip()
-        item['fullMetadata'] = extract_full_metadata(raw_by_pdf[pdf], item['fullText'])
-        item['fullReadingPages'] = extract_full_reading_pages(raw_by_pdf[pdf], item['fullText'], item['id'])
+        key = (pdf, first, last)
+        if key not in raw_by_pdf:
+            process = subprocess.run(['pdftotext', *page_args, '-raw', str(pdf), '-'], capture_output=True, text=True, check=True)
+            raw_by_pdf[key] = process.stdout.strip()
+        item['fullMetadata'] = extract_full_metadata(raw_by_pdf[key], item['fullText'])
+        item['fullReadingPages'] = extract_full_reading_pages(raw_by_pdf[key], item['fullText'], item['id'], source_page=first)
         item['sourceFile'] = doc['file']
         item['sourceTitle'] = doc['title']
         item['sourceOriginalName'] = doc['originalName']
         item['sourceDriveUrl'] = doc.get('driveUrl', '')
-        item['sourcePages'] = doc['pages']
+        item['sourcePages'] = last - first + 1
         item['category'] = curated['categories'][item['categoryId']]
         item['family'] = item.get('code', '')[:5] if item.get('code') else ''
         item['searchText'] = ' '.join(str(item.get(key, '')) for key in ['code', 'id', 'title', 'population', 'requiredActions', 'recording', 'cie10', 'fullText'])
@@ -377,13 +381,14 @@ def build():
         raise ValueError('Identificadores duplicados')
     catalog = {
         'schemaVersion': 2,
-        'reviewedOn': '2026-10-27',
+        'reviewedOn': '2026-12-12',
         'title': 'Fichas técnicas EPSS 2024-2028',
         'scope': 'Áreas de salud',
-        'scopeNote': 'Fichas publicadas descargadas el 27 de octubre de 2026. La versión documental no acredita por sí sola su fecha de entrada en vigor. La pertenencia a MR se documenta por período.',
+        'scopeNote': 'Catálogo del primer nivel con el corte documental 2027. Las versiones anteriores sustituidas se identifican como históricas. La pertenencia a MR se documenta por período.',
         'categories': curated['categories'],
         'documents': list(documents.values()),
-        'items': result,
+        'items': [item for item in result if not item.get('historical')],
+        'archivedItems': [item for item in result if item.get('historical')],
         'notes': curated.get('notes', []),
         'references': curated.get('references', []),
     }
