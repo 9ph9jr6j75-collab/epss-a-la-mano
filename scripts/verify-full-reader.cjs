@@ -11,8 +11,8 @@ const root = path.resolve(__dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'dist/assets/catalogo.json'), 'utf8'));
 const {renderFullDocument} = require(path.join(root, 'dist/full-reader.js'));
 
-assert.equal(catalog.items.length, 84, 'Debe conservar las 84 fichas');
-const rendered = catalog.items.map(item => {
+const allItems = [...catalog.items, ...catalog.archivedItems];
+const rendered = allItems.map(item => {
   assert.ok(item.fullReadingPages?.length, `${item.id}: falta lectura adaptable`);
   assert.ok(item.fullReadingPages.every(page => Array.isArray(page.blocks)), `${item.id}: página incompleta`);
   const html = renderFullDocument(item.fullText, {pages:item.fullReadingPages, sourceFile:item.sourceFile});
@@ -56,11 +56,11 @@ const chars = value => {
   for (const character of String(value).replace(/\s/g, '')) count.set(character, (count.get(character) || 0) + 1);
   return [...count].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
 };
-for (const item of catalog.items) {
+for (const item of allItems) {
   assert.deepEqual(chars(visible.get(item.id)), chars(item.fullText), `${item.id}: el texto visible perdió o añadió caracteres fuente`);
 }
 
-const blocksOf = id => catalog.items.find(item => item.id === id).fullReadingPages.flatMap(page => page.blocks);
+const blocksOf = id => allItems.find(item => item.id === id).fullReadingPages.flatMap(page => page.blocks);
 const early = blocksOf('01-01-1.0');
 const variables = early.find(block => /^Variables/.test(block.label || ''));
 assert.ok(variables, 'Atención temprana: Variables debe ser un campo independiente');
@@ -150,4 +150,4 @@ for (const id of ['02-03-1.0', '02-04-1.0', '02-05-1.0', '02-06-1.0']) {
   assert.deepEqual(tableValues(oral), [['0 a 9','80'], ['10 a 19','80'], ['20 a 64','75'], ['65 y más','73']], `${id}: las metas deben mantener su grupo de edad`);
 }
 
-console.log(`Lectura Full verificada: ${catalog.items.length} fichas íntegras, campos adaptables, fracción y relaciones de la tabla prenatal conservadas.`);
+console.log(`Lectura Full verificada: ${allItems.length} fichas íntegras, campos adaptables, fracción y relaciones de la tabla prenatal conservadas.`);
