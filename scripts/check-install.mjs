@@ -11,6 +11,14 @@ assert.match(source, /\ninit\(\);\s*$/);
 assert.match(html, /id="native-install"[^>]*disabled/);
 assert.match(html, /id="install-status"[^>]*role="status"/);
 assert.match(html, /id="install-btn"[^>]*><span data-icon="phone"><\/span><span id="install-btn-label">/);
+const tools=fs.readFileSync(new URL('../dist/ficha-tools.js',import.meta.url),'utf8');
+const utility=html.match(/<div class="utility-links">([\s\S]*?)<\/div>/)[1];
+assert.match(utility,/data-view="fuentes"/);
+assert.doesNotMatch(utility,/créditos/i);
+assert.doesNotMatch(source+tools,/Antes de aplicar esta ficha|Compruebe el período de aplicación|item\.documentWarning|class="ficha-initiative"/);
+assert.match(source,/Fuentes de la ficha/);
+assert.match(source,/class="feedback-inline"><a data-feedback/);
+assert.doesNotMatch(source,/class="feedback-inline">[^\n]*<span>msolanoc@/);
 const topbar=html.match(/<header class="topbar">([\s\S]*?)<\/header>/)[1];
 const credits=html.match(/<section id="view-fuentes"[^>]*>([\s\S]*?)<\/section>/)[1];
 assert.match(topbar,/id="install-btn"[^>]*\bhidden\b[^>]*\bdisabled\b/, 'El control debe iniciar oculto antes de detectar el modo');
@@ -69,7 +77,7 @@ function app({standalone = false, iosStandalone = false, legacyMedia = false} = 
   const guide = element('#install-btn'), modal = element('#install-modal', {}, true);
   guide.hidden = guide.disabled = true;
   element('#install-btn-label').textContent = 'Instalar app';
-  const help = element('#install-help-btn'), credits = element('.utility-links .credits-access');
+  const help = element('#install-help-btn'), credits = element('.utility-links [data-view="fuentes"]');
   const native = element('#native-install', {}, true);
   native.disabled = true;
   document.activeElement = guide;
@@ -201,7 +209,7 @@ checkOutcome(doubleClick);
 for (const options of [{standalone: true}, {iosStandalone: true}, {standalone: true, legacyMedia: true}]) {
   const installed = app(options);
   checkHeader(installed, true);
-  assert.equal(installed.document.activeElement, installed.credits, 'A hidden header must yield focus to the visible credits link');
+  assert.equal(installed.document.activeElement, installed.credits, 'A hidden header must yield focus to the sources link');
   await installed.click('#install-btn');
   assert.ok(installed.modal.classList.contains('hidden'), 'The disabled installed control must not open the guide');
   await installed.checkGuide();
@@ -218,7 +226,7 @@ for (const options of [{standalone: true}, {iosStandalone: true}, {standalone: t
   checkHeader(installed, false);
   assert.ok(installed.native.disabled, 'Leaving standalone must not revive an ignored prompt');
   await installed.click('#close-install');
-  assert.equal(installed.document.activeElement, installed.help, 'The help opener remains visible in the credits when changing modes');
+  assert.equal(installed.document.activeElement, installed.help, 'The help opener remains visible in sources when changing modes');
   await installed.checkGuide();
 }
 
