@@ -11,7 +11,12 @@ assert.match(source, /\ninit\(\);\s*$/);
 assert.match(html, /id="native-install"[^>]*disabled/);
 assert.match(html, /id="install-status"[^>]*role="status"/);
 assert.match(html, /id="install-btn"[^>]*><span data-icon="phone"><\/span><span id="install-btn-label">/);
-assert.match(html, /class="install-guide-btn hidden" id="install-help-btn">Cómo instalar/);
+const topbar=html.match(/<header class="topbar">([\s\S]*?)<\/header>/)[1];
+const credits=html.match(/<section id="view-fuentes"[^>]*>([\s\S]*?)<\/section>/)[1];
+assert.match(topbar,/id="install-btn"[^>]*\bhidden\b[^>]*\bdisabled\b/, 'El control debe iniciar oculto antes de detectar el modo');
+assert.doesNotMatch(topbar,/App instalada|Cómo instalar|install-help-btn/);
+assert.match(credits,/id="install-help-btn"[^>]*aria-controls="install-modal">Cómo instalar en otro dispositivo/);
+assert.equal((html.match(/id="install-help-btn"/g)||[]).length,1);
 const scriptUrl = html.match(/src="(app-v2\.js\?v=[^"]+)"/)[1];
 assert.ok(worker.includes(`'${scriptUrl}'`), 'The current script must be precached for offline use');
 
@@ -38,7 +43,7 @@ function app({standalone = false, iosStandalone = false, legacyMedia = false} = 
         listeners.get(type).push(fn);
       },
       async click() {
-        for (const fn of listeners.get('click') || []) await fn({target: el});
+        for (const fn of listeners.get('click') || []) await fn({target: el, currentTarget: el});
       },
       focus() { document.activeElement = el; },
       setAttribute(name, value) { this[name] = value; },
@@ -62,7 +67,9 @@ function app({standalone = false, iosStandalone = false, legacyMedia = false} = 
     }
   };
   const guide = element('#install-btn'), modal = element('#install-modal', {}, true);
-  const help = element('#install-help-btn', {}, true);
+  guide.hidden = guide.disabled = true;
+  element('#install-btn-label').textContent = 'Instalar app';
+  const help = element('#install-help-btn'), credits = element('.utility-links .credits-access');
   const native = element('#native-install', {}, true);
   native.disabled = true;
   document.activeElement = guide;
@@ -84,7 +91,7 @@ function app({standalone = false, iosStandalone = false, legacyMedia = false} = 
   });
   vm.runInContext(source.replace(/\ninit\(\);\s*$/, ''), context);
   return {
-    native, modal, guide, help, document, storageWrites,
+    native, modal, guide, help, credits, document, storageWrites,
     label: () => element('#install-btn-label').textContent,
     status: () => element('#install-status').textContent,
     click: (selector) => element(selector).click(),
@@ -98,9 +105,11 @@ function app({standalone = false, iosStandalone = false, legacyMedia = false} = 
     setIOS(value) { navigator.standalone = value; },
     async checkGuide() {
       const opener = guide.disabled ? help : guide;
-      await element('#close-install').click();
-      assert.ok(modal.classList.contains('hidden'));
-      assert.equal(document.activeElement, opener);
+      if (!modal.classList.contains('hidden')) {
+        await element('#close-install').click();
+        assert.ok(modal.classList.contains('hidden'));
+        assert.ok(document.activeElement === opener || document.activeElement === credits);
+      }
       opener.focus();
       await opener.click();
       assert.ok(!modal.classList.contains('hidden'), 'Manual instructions must remain accessible');
@@ -123,8 +132,9 @@ function checkOutcome(site) {
 
 function checkHeader(site, installed) {
   assert.equal(site.guide.disabled, installed);
-  assert.equal(site.label(), installed ? 'App instalada' : 'Instalar app');
-  assert.equal(site.help.classList.contains('hidden'), !installed);
+  assert.equal(site.guide.hidden, installed);
+  assert.equal(site.label(), 'Instalar app');
+  assert.equal(site.help.classList.contains('hidden'), false);
   assert.equal(site.storageWrites.length, 0, 'Display mode must not create a persistent installation flag');
   if (installed) {
     assert.ok(site.native.disabled);
@@ -191,7 +201,7 @@ checkOutcome(doubleClick);
 for (const options of [{standalone: true}, {iosStandalone: true}, {standalone: true, legacyMedia: true}]) {
   const installed = app(options);
   checkHeader(installed, true);
-  assert.equal(installed.document.activeElement, installed.help, 'A disabled header must yield focus to the help button');
+  assert.equal(installed.document.activeElement, installed.credits, 'A hidden header must yield focus to the visible credits link');
   await installed.click('#install-btn');
   assert.ok(installed.modal.classList.contains('hidden'), 'The disabled installed control must not open the guide');
   await installed.checkGuide();
@@ -208,7 +218,7 @@ for (const options of [{standalone: true}, {iosStandalone: true}, {standalone: t
   checkHeader(installed, false);
   assert.ok(installed.native.disabled, 'Leaving standalone must not revive an ignored prompt');
   await installed.click('#close-install');
-  assert.equal(installed.document.activeElement, installed.guide, 'A hidden help opener must yield focus to the browser control');
+  assert.equal(installed.document.activeElement, installed.help, 'The help opener remains visible in the credits when changing modes');
   await installed.checkGuide();
 }
 
@@ -222,11 +232,19 @@ checkHeader(changes, true);
 await changes.click('#native-install');
 assert.equal(staleOffer.calls, 0, 'A mode change must block even a previously available prompt');
 await changes.click('#close-install');
-assert.equal(changes.document.activeElement, changes.help, 'Closing after a mode change must avoid the disabled opener');
+assert.equal(changes.document.activeElement, changes.credits, 'Closing after a mode change must avoid the disabled opener');
 changes.setMode(false, false);
 changes.dispatchDocument('visibilitychange');
 checkHeader(changes, false);
-assert.equal(changes.document.activeElement, changes.guide);
+assert.equal(changes.document.activeElement, changes.credits);
+await changes.click('#install-help-btn');
+assert.ok(!changes.modal.classList.contains('hidden'));
+await changes.click('#close-install');
+assert.equal(changes.document.activeElement, changes.help, 'Safari can open help without focusing the button');
+changes.guide.focus();
+changes.setMode(true);
+assert.equal(changes.document.activeElement, changes.credits);
+changes.setMode(false);
 
 for (const appinstalledFirst of [false, true]) {
   const browser = app();
