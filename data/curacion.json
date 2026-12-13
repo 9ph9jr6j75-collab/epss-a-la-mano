@@ -56,7 +56,6 @@
         "01-01-1.0"
       ],
       "designPage": 47,
-      "documentWarning": "La inclusión indica primera consulta del año y la fuente de datos menciona primera consulta en la vida por edad. Confirme qué registro se utiliza para el indicador.",
       "sourceWarningPages": [
         1
       ]
@@ -470,7 +469,6 @@
         "01-04-2.1"
       ],
       "designPage": 50,
-      "documentWarning": "La tabla inicia el primer grupo en la semana 1 y el comentario lo describe de 7 a 19 semanas. Confirme el intervalo antes de clasificar el cumplimiento.",
       "sourceWarningPages": [
         1,
         3
@@ -1060,7 +1058,6 @@
         "01-04-5C"
       ],
       "designPage": 93,
-      "documentWarning": "La definición indica de 41 a 42 semanas y las variables indican 41 semanas o más. La ficha remite tanto a 02-04-2.0 como a 01-04-2.0. Confirme la referencia y el corte aplicables.",
       "sourceWarningPages": [
         1,
         2
@@ -1462,7 +1459,6 @@
         "03-02-1C"
       ],
       "designPage": 101,
-      "documentWarning": "El encabezado trata la resolución de anemia de 6 a menos de 24 meses. En las inclusiones y exclusiones se cita 03-01-2.0, correspondiente al tamizaje. Confirme el criterio de selección.",
       "sourceWarningPages": [
         1
       ]
@@ -1737,7 +1733,13 @@
         "03-45-2C"
       ],
       "designPage": 105,
-      "documentWarning": "El detalle del Diseño EPSS 2027 (p. 105) incluye 03-45-1C en esta ficha. El listado (pp. 83 y 84) lo asocia con riesgo lipídico según estado nutricional de 9 a 11 años. Confirme la correspondencia con la Dirección Compra de Servicios de Salud antes de reportar por código."
+      "sourceWarningPages": [
+        1
+      ],
+      "inventoryPages": [
+        83,
+        84
+      ]
     },
     {
       "sourceMember": "03_TAM_DISLI_LPRIESGO_V2_1.pdf",
@@ -1820,7 +1822,13 @@
         "03-45-4C"
       ],
       "designPage": 106,
-      "documentWarning": "El detalle del Diseño EPSS 2027 (p. 106) incluye 03-45-3C en esta ficha. El listado (pp. 83 y 84) lo asocia con riesgo lipídico según estado nutricional de 9 a 11 años. Confirme la correspondencia con la Dirección Compra de Servicios de Salud antes de reportar por código."
+      "sourceWarningPages": [
+        1
+      ],
+      "inventoryPages": [
+        83,
+        84
+      ]
     },
     {
       "sourceMember": "03_TAM_DISLI_RIESGO_EN.pdf",
@@ -1862,7 +1870,13 @@
         "03-04-2C"
       ],
       "designPage": 104,
-      "documentWarning": "El detalle del Diseño EPSS 2027 (p. 104) incluye 03-04-1C en esta ficha. El listado (pp. 83 y 84) lo asocia con componentes del perfil lipídico en alto riesgo de 2 a 19 años. Confirme la correspondencia con la Dirección Compra de Servicios de Salud antes de reportar por código."
+      "sourceWarningPages": [
+        1
+      ],
+      "inventoryPages": [
+        83,
+        84
+      ]
     },
     {
       "id": "06-01-2.1",
@@ -2463,7 +2477,9 @@
         "06-46-1C"
       ],
       "designPage": 119,
-      "documentWarning": "La ficha individual v. 2.0 mide anualmente el control no óptimo del período y multiplica por 100. La v. 1.0 del Diseño EPSS 2027 indica medición semestral, usa como denominador a las personas atendidas por DM2 con una prueba no óptima de A1c en el año y multiplica por 100 000. Confirme la versión aplicable con la Dirección Compra de Servicios de Salud antes de calcular el indicador."
+      "sourceWarningPages": [
+        1
+      ]
     },
     {
       "id": "comp-06-inercia-lipidico",
@@ -2509,7 +2525,9 @@
         "06-47-1C"
       ],
       "designPage": 121,
-      "documentWarning": "La ficha individual v. 2.0 mide anualmente el control no óptimo del período y multiplica por 100. La v. 1.0 del Diseño EPSS 2027 indica medición semestral, usa como denominador a las personas atendidas por DM2 con una prueba no óptima de colesterol LDL en el año y multiplica por 100. Confirme la versión aplicable con la Dirección Compra de Servicios de Salud antes de calcular el indicador."
+      "sourceWarningPages": [
+        1
+      ]
     },
     {
       "sourceMember": "06_DM2_PORCENTAJE_CON_METAS_ALCANZADAS_DE_MANERA_INTEGRAL.pdf",
@@ -2522,7 +2540,7 @@
         "A1c <7 %; en mayores de 80 años, <8 %. PA <130/80 mmHg. LDL <100 mg/dL y TG <400 mg/dL."
       ],
       "timing": [
-        "Usar últimas A1c de cada semestre y el último perfil lipídico del año; última PA registrada."
+        "El apartado de inclusiones considera la última A1c de cada semestre. Para el perfil lipídico se toma la última medición del año y para la presión arterial, el último registro del período."
       ],
       "recording": [
         "Registrar fecha y resultado de A1c, PAS/PAD y perfil lipídico completo con sus componentes en la misma fecha."
@@ -2566,7 +2584,6 @@
         "06-03-1.1",
         "06-04-1.0"
       ],
-      "documentWarning": "La definición señala del 1 al 30 de junio para la primera fase. El apartado de inclusiones señala del 1 de enero al 30 de junio. Confirme el período antes de calcular el control integral.",
       "sourceWarningPages": [
         1,
         2
@@ -2672,7 +2689,9 @@
         "06-45-1C"
       ],
       "designPage": 117,
-      "documentWarning": "El Diseño EPSS 2027 incluye el código 06-37-1C en este grupo. La ficha individual inicia su lista en 06-38-1C. Confirme el código antes de reportar por condición."
+      "sourceWarningPages": [
+        1
+      ]
     },
     {
       "sourceMember": "06_DM2_PORCENTAJE_REALIZACION_A1C_POR_SEMESTRE.pdf",
@@ -2718,7 +2737,6 @@
       "relatedEvaluationCodes": [
         "06-02-1.0"
       ],
-      "documentWarning": "El indicador mide la realización de A1c por semestre. El apartado de fuentes también menciona componentes del perfil lipídico. Confirme las variables que se deben extraer.",
       "sourceWarningPages": [
         1,
         2
@@ -2838,7 +2856,9 @@
         "07-01-15C": "Hombres de 20 años o más",
         "07-01-16C": "Mujeres de 20 años o más"
       },
-      "documentWarning": "La ficha individual corresponde a la versión 2.1, con población estimada según las prevalencias proyectadas. El Diseño EPSS 2027 presenta la versión 2.0. Confirme el método de estimación antes de comparar períodos."
+      "sourceWarningPages": [
+        1
+      ]
     },
     {
       "id": "comp-07-cobertura-edad-sexo",
@@ -2857,7 +2877,7 @@
       ],
       "pitfalls": [],
       "essentialNotes": [
-        "El listado del Diseño EPSS 2027 (p. 86) indica la versión 2.0. El detalle y la ficha individual indican la versión 2.1."
+        "La ficha individual y el detalle del Diseño 2027 (pág. 123) corresponden a la versión 2.1."
       ],
       "cie10": [
         {
@@ -2905,7 +2925,9 @@
         "07-01-7C": "Hombres de 20 años o más",
         "07-01-8C": "Mujeres de 20 años o más"
       },
-      "documentWarning": "La fórmula usa la población estimada con hipertensión. La ficha individual menciona la prevalencia de DM2 en los apartados de variables y fuentes. Confirme con la Dirección Compra de Servicios de Salud qué prevalencia corresponde antes de calcular la cobertura."
+      "sourceWarningPages": [
+        1
+      ]
     },
     {
       "sourceMember": "07_CONTROL_OPTIMO_ HT_POR_GRUPO_DE_EDAD.pdf",
@@ -3060,7 +3082,9 @@
         "07-02-13C"
       ],
       "designPage": 131,
-      "documentWarning": "La ficha individual también imprime la secuencia «0100 A 0109, 013X.0150» en la exclusión por gestación. Se conserva en el PDF sin reinterpretar sus caracteres. Confirme su codificación antes de extraer los registros."
+      "sourceWarningPages": [
+        1
+      ]
     },
     {
       "sourceMember": "07_PRESION_ARTERIAL_ELEVADA_REFERIDA_EBAIS.pdf",
@@ -3350,7 +3374,9 @@
         "08-04-2C": "Posterior",
         "08-04-3C": "Pendiente"
       },
-      "documentWarning": "La ficha complementaria remite a 08-04-1.0 para las inclusiones y exclusiones. El inventario 2027 identifica el indicador de evaluación como 08-04-2.0. Confirme qué versión corresponde al período evaluado."
+      "sourceWarningPages": [
+        1
+      ]
     },
     {
       "id": "02-01-2.0",
@@ -3523,7 +3549,6 @@
         "02-02-2.0",
         "02-07-1.0"
       ],
-      "documentWarning": "Las variables incluyen la prevalencia de apiñamiento dental. La fórmula impresa no la menciona expresamente. Confirme la composición del índice antes de calcularlo.",
       "sourceWarningPages": [
         1,
         2
@@ -3656,7 +3681,6 @@
       "relatedEvaluationCodes": [
         "04-01-1.0"
       ],
-      "documentWarning": "La definición y la fórmula se refieren a personas de 65 años o más. La fuente de información menciona población de 64 años. Confirme con la Dirección Compra de Servicios de Salud qué edad corresponde al denominador.",
       "sourceWarningPages": [
         1
       ]
@@ -4348,7 +4372,7 @@
         "Segundo Nivel",
         "Tercer Nivel"
       ],
-      "target": "Ficha individual 09-03-3.0. Meta institucional para 2028 del 40 %, con línea base del 36 %. Pendiente de conciliación documental.",
+      "target": "Meta institucional para 2028 del 40 %, con línea base del 36 %. El resultado por área de salud es informativo.",
       "calculation": "Mujeres de 40 a 74 años con mamografía en el bienio ÷ estimación poblacional DAE del grupo de edad × 100.",
       "sourceStatus": "individual_2027",
       "sourceLabel": "Ficha técnica incorporada al diseño 2027",
@@ -4364,7 +4388,9 @@
         "09-03-3.0"
       ],
       "designPage": 79,
-      "documentWarning": "La ficha individual 09-03-3.0 indica una meta institucional de 40 % para 2028 y una línea base de 36 %. El Diseño EPSS 2027 indica una meta en construcción. Confirme la meta aplicable con la Dirección Compra de Servicios de Salud antes de evaluar el cumplimiento."
+      "sourceWarningPages": [
+        1
+      ]
     },
     {
       "id": "comp-09-mamografia-grupo-edad",
@@ -4471,7 +4497,6 @@
       "relatedEvaluationCodes": [
         "09-01-2.0"
       ],
-      "documentWarning": "La ficha menciona 09-02-1.0 para los procedimientos. El indicador de evaluación de 20 a 29 años es 09-01-2.0. Confirme la referencia antes de extraer los registros.",
       "sourceWarningPages": [
         1
       ]
@@ -4533,7 +4558,6 @@
       "relatedEvaluationCodes": [
         "09-02-3.0"
       ],
-      "documentWarning": "La fórmula y el título corresponden a mujeres de 30 a 64 años. La fuente de información menciona citología en mujeres de 20 a 29 años. Confirme el grupo antes de extraer los registros.",
       "sourceWarningPages": [
         1
       ]
@@ -4795,7 +4819,7 @@
         "La ficha excluye Clínica La Reforma."
       ],
       "essentialNotes": [
-        "La fuente de información menciona población de 64 años, mientras la definición y la fórmula dicen 65 años y más. Se conserva la discrepancia para verificación institucional.",
+        "La definición y la fórmula del indicador corresponden a personas de 65 años o más.",
         "Su publicación como indicador no confirma su pertenencia a la MR del período."
       ],
       "target": "Quinquenal: 33 %.",
@@ -4945,7 +4969,9 @@
         "08-04-4C"
       ],
       "designPage": 134,
-      "documentWarning": "La ficha complementaria remite a 08-04-1.0 para las inclusiones y exclusiones. El inventario 2027 identifica el indicador de evaluación como 08-04-2.0. Confirme qué versión corresponde al período evaluado."
+      "sourceWarningPages": [
+        1
+      ]
     },
     {
       "id": "09-03-2-4C",
