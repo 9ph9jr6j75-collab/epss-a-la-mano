@@ -17,23 +17,23 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=20261213-r5">
+  <link rel="stylesheet" href="styles.css?v=20261213-r6">
   <link rel="stylesheet" href="document-viewer.css">
   <link rel="stylesheet" href="search-enhancements.css">
-  <link rel="stylesheet" href="ficha-tools.css?v=20261213-r5">
+  <link rel="stylesheet" href="ficha-tools.css?v=20261213-r6">
   <link rel="stylesheet" href="mobile.css">
-  <link rel="stylesheet" href="theme.css?v=20261213-r5">
+  <link rel="stylesheet" href="theme.css?v=20261213-r6">
   <script src="theme.js"></script>
-  <script defer src="local-documents.js?v=20261213-r5"></script>
-  <script defer src="ficha-tools.js?v=20261213-r5"></script>
+  <script defer src="local-documents.js?v=20261213-r6"></script>
+  <script defer src="ficha-tools.js?v=20261213-r6"></script>
   <script defer src="full-reader.js"></script>
   <script defer src="document-viewer.js"></script>
-  <script defer src="app-v2.js?v=20261213-r5"></script>
+  <script defer src="app-v2.js?v=20261213-r6"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Ir al contenido</a>
   <aside class="sidebar" aria-label="Navegación principal">
-    <a class="brand" href="#mr" aria-label="EPSS a la mano, Medida Resumen"><span class="brand-mark"><img src="assets/icon-192.png" width="38" height="38" alt=""></span><span>EPSS <b>a la mano</b><small>Fichas técnicas</small></span></a>
+    <a class="brand" href="#mr"><span class="brand-mark"><img src="assets/icon-192.png" width="38" height="38" alt=""></span><span>EPSS <b>a la mano</b><small>Fichas técnicas</small></span></a>
     <div class="sidebar-label">CONSULTA DE INDICADORES</div>
     <nav class="side-nav">
       <button data-view="mr" class="active" aria-current="page"><span data-icon="shield"></span>Medida Resumen <span class="nav-mr-label">MR</span></button>
@@ -56,11 +56,11 @@
       <div class="regional-identity"><span class="initiative-label">Iniciativa de la <strong>DRIPSSHA</strong> · Huetar Atlántica</span><span class="regional-name sr-only">Dirección de Red Integrada de Prestación de Servicios de Salud <b>Huetar Atlántica</b></span><span class="scope-line">Primer nivel de atención · Áreas de salud</span></div>
       <div class="topbar-actions"><span class="scope-badge">Áreas de salud</span><button type="button" class="install-guide-btn" id="install-btn" hidden disabled aria-haspopup="dialog" aria-controls="install-modal" aria-label="Instalar app en el teléfono o la computadora"><span data-icon="phone"></span><span id="install-btn-label">Instalar app</span></button></div>
     </header>
-    <div class="utility-bar"><div class="utility-product"><span class="utility-brand">EPSS <b>a la mano</b></span><small class="product-subtitle">Fichas técnicas</small></div><div class="utility-links"><button class="utility-link" data-view="cambios"><span data-icon="refresh"></span>Cambios</button><button class="utility-link codes-access" data-view="codigos"><span data-icon="codes"></span>Códigos CIE-10</button><button class="utility-link" data-view="fuentes"><span data-icon="file"></span>Fuentes</button></div><div class="app-release-info"><span>Versión actualizada: <time datetime="2026-12-13T13:13-06:00">13 de diciembre de 2026, 13:13</time></span></div></div>
+    <div class="utility-bar"><div class="utility-product"><span class="utility-brand">EPSS <b>a la mano</b></span><small class="product-subtitle">Fichas técnicas</small></div><div class="utility-links"><button class="utility-link" data-view="cambios"><span data-icon="refresh"></span>Cambios</button><button class="utility-link codes-access" data-view="codigos"><span data-icon="codes"></span>Códigos CIE-10</button><button class="utility-link" data-view="fuentes"><span data-icon="file"></span>Fuentes</button></div><div class="app-release-info"><span>App actualizada el <time datetime="2026-12-13T19:40-06:00">13/12/2026, 19:40</time></span></div></div>
     <nav class="front-tabs" aria-label="Prioridad de consulta">
       <button data-view="mr" class="active" aria-current="page"><span class="tab-icon" data-icon="shield"></span><span><b>Medida Resumen</b><small>Indicadores que integran la MR</small></span><em id="count-mr">…</em></button>
       <button data-view="evaluacion"><span class="tab-icon" data-icon="grid"></span><span><b>Evaluación</b><small>Todos los indicadores aplicables</small></span><em id="count-evaluation">…</em></button>
-      <button data-view="complementarios" aria-label="Indicadores complementarios"><span class="tab-icon" data-icon="file"></span><span><b><span class="tab-label-full">Complementarios</span><span class="tab-label-short">Complement.</span></b><small>Apoyo al análisis y seguimiento</small></span><em id="count-complementary">…</em></button>
+      <button data-view="complementarios"><span class="tab-icon" data-icon="file"></span><span><b><span class="tab-label-full">Complementarios</span><span class="tab-label-short">Complement.</span></b><small>Apoyo al análisis y seguimiento</small></span><em id="count-complementary">…</em></button>
     </nav>
     <main id="main" tabindex="-1">
       <aside id="edition-strip" class="edition-strip" aria-label="Actualización del Diseño EPSS">
@@ -70,9 +70,9 @@
       <noscript><div class="notice">Active JavaScript para buscar y abrir las fichas.</div></noscript>
       <section id="view-explorar" class="view">
         <div class="catalog-hero"><div class="catalog-hero-copy"><div class="eyebrow" id="catalog-eyebrow">ENFOQUE SU CONSULTA</div><h1 id="catalog-title">Medida Resumen</h1><p id="catalog-intro">Identifique los indicadores que integran la MR y consulte lo indispensable para cumplirlos.</p></div><div class="catalog-scope"><span class="scope-label">BASE DOCUMENTAL</span><button data-view="fuentes">Fichas técnicas<br><strong>EPSS 2024-2028</strong><span aria-hidden="true">↗</span></button></div></div>
-        <div class="searchbox"><span data-icon="search"></span><input id="search" type="search" autocomplete="off" placeholder="Tema, indicador o código CIE-10…" aria-label="Buscar fichas técnicas"><kbd>/</kbd></div>
+        <div class="searchbox"><span data-icon="search"></span><input id="search" type="search" autocomplete="off" placeholder="Tema, indicador o CIE-10" aria-label="Buscar fichas técnicas"><kbd>/</kbd></div>
         <div class="search-examples"><span class="example-label">Ejemplos</span> <button data-search="hipertensión">hipertensión</button><span>·</span><button data-search="anemia">anemia</button><span>·</span><button data-search="E11">E11</button><button class="search-codes-link" data-view="codigos">Abrir CIE-10 <span aria-hidden="true">↗</span></button></div>
-        <div class="mr-context" id="mr-context"><span class="mr-period-label">Referencia MR</span><strong class="mr-period-value" id="mr-period">I y II trimestre 2026</strong><p id="mr-period-context">Dirección Compra de Servicios de Salud</p></div>
+
         <div class="catalog-status notice" id="catalog-status" role="status" aria-live="polite"><span data-icon="info"></span><div>Comprobando el respaldo documental del período seleccionado…</div></div>
         <details class="mr-explanation" id="mr-explanation"><summary><span data-icon="info"></span>Cómo se construye la Medida Resumen <span class="details-arrow" aria-hidden="true">⌄</span></summary><div class="mr-explanation-body"><p>La MR combina los resultados de los indicadores con la proporción de metas alcanzadas. El informe anual 2025 describe su metodología general.</p><div class="mr-formula"><span>MR</span><span aria-hidden="true">=</span><span>Suma de resultados</span><span aria-hidden="true">×</span><span class="fraction"><span>Metas alcanzadas</span><span>Total de metas evaluadas</span></span></div><p class="small-text">Referencia de consulta: informe del I y II trimestre de 2026 de la Dirección Compra de Servicios de Salud.</p></div></details>
         <div class="filter-row" id="topic-chips" aria-label="Filtrar por tema"></div>
@@ -82,7 +82,7 @@
       <section id="view-codigos" class="view hidden">
         <div class="section-heading"><div class="eyebrow">REGISTRO EN LA ATENCIÓN</div><h1>Códigos CIE-10</h1><p>Encuentre el diagnóstico y compruebe qué función tiene en cada indicador.</p></div>
         <div class="notice"><span data-icon="info"></span><div><b>El uso depende de la ficha.</b><p>Un código puede seleccionar población, excluirla o documentar una atención. El registro debe corresponder a la valoración clínica y cumplir los demás criterios del indicador.</p></div></div>
-        <div class="searchbox"><span data-icon="search"></span><input id="code-search" type="search" autocomplete="off" placeholder="Busque HTA, diabetes, anemia o un código…" aria-label="Buscar códigos CIE-10"></div>
+        <div class="searchbox"><span data-icon="search"></span><input id="code-search" type="search" autocomplete="off" placeholder="Código o diagnóstico" aria-label="Buscar códigos CIE-10"></div>
         <div class="code-search-actions"><button class="text-link" data-code-clear>Limpiar búsqueda</button><button class="text-link" data-code-topic="all">Ver todos los temas</button></div><h2 class="code-topic-label" id="code-topic-label">Elija un tema</h2><div id="code-topics" class="code-topic-picker" aria-label="Temas de códigos CIE-10"></div><div class="code-toolbar"><p id="code-count" aria-live="polite">Cargando códigos…</p><span>Los rangos de códigos se identifican por separado.</span></div>
         <div id="code-groups" class="code-groups" aria-live="polite"></div>
       </section>
@@ -147,11 +147,11 @@
       <section id="view-fuentes" class="view hidden">
         <div class="section-heading"><div class="eyebrow">RESPALDO DE LA CONSULTA</div><h1>Fuentes y ayuda</h1><p>Fichas técnicas EPSS 2024-2028, con su código y versión identificados.</p></div>
         <button type="button" class="install-guide-btn" id="install-help-btn" aria-haspopup="dialog" aria-controls="install-modal">Cómo instalar en otro dispositivo</button>
-        <article class="source-card source-wide feedback-card"><span class="source-badge accent">OBSERVACIONES Y MEJORAS</span><h2>Reportar un error o sugerir una mejora</h2><p>Si detecta un error o tiene una observación sobre la herramienta, escriba a <a data-feedback href="mailto:msolanoc@ccss.sa.cr?subject=EPSS%20a%20la%20mano%3A%20observaci%C3%B3n%20o%20mejora">msolanoc@ccss.sa.cr</a>. Indique la ficha o el indicador y describa lo observado.</p><p class="small-text">Los reportes permiten revisar el contenido y preparar las correcciones de la herramienta.</p></article>
+        <article class="source-card source-wide feedback-card"><span class="source-badge accent">OBSERVACIONES Y MEJORAS</span><h2>Reportar un error o sugerir una mejora</h2><p>Si detecta un error o tiene una observación sobre la herramienta, escriba a <a data-feedback href="mailto:msolanoc@ccss.sa.cr?subject=EPSS%20a%20la%20mano%3A%20observaci%C3%B3n%20o%20mejora">msolanoc@ccss.sa.cr</a>. Indique la ficha o el indicador y describa lo observado.</p><p class="small-text">No incluya datos de pacientes en el correo.</p></article>
         <div class="sources-grid" id="source-documents"></div>
         <div id="source-notes"></div>
 
-        <article class="source-card source-wide"><h2>Consulta en su dispositivo</h2><p>Los favoritos se guardan en este navegador. La aplicación no solicita información de pacientes.</p><button class="btn ghost" id="offline-btn"><span data-icon="download"></span>Guardar documentos para uso sin conexión</button><p class="small-text" id="offline-status" aria-live="polite">Abra las fuentes para comprobar su contenido y versión.</p></article>
+        <article class="source-card source-wide"><h2>Consulta en su dispositivo</h2><p>La estrella guarda la ficha en Favoritas. Para leer los PDF sin conexión, guárdelos desde la ficha o descargue la colección completa aquí. Evite ingresar datos de pacientes.</p><p>La aplicación utiliza Google Analytics para medir el uso y las aperturas de fichas. No envía a Analytics el texto de sus búsquedas.</p><button class="btn ghost" id="offline-btn"><span data-icon="download"></span>Guardar documentos para uso sin conexión</button><p class="small-text" id="offline-status" aria-live="polite">Abra las fuentes para comprobar su contenido y versión.</p></article>
         <details class="source-card source-wide"><summary>Créditos institucionales</summary>
           <p><strong>Fichas técnicas oficiales</strong><br>Dirección Compra de Servicios de Salud de la CCSS.</p>
           <p><strong>Aplicativo y resúmenes de consulta</strong><br>Dirección de Red Integrada de Prestación de Servicios de Salud Huetar Atlántica (DRIPSSHA).</p>
@@ -164,6 +164,38 @@
   <div class="modal-backdrop hidden" id="detail-modal"><section class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title" tabindex="-1"><header class="detail-header"><span id="detail-category"></span><button class="close-btn" id="close-detail" aria-label="Cerrar ficha" data-icon="close"></button></header><div class="detail-body" id="detail-body"></div></section></div>
   <div class="modal-backdrop hidden" id="install-modal"><section class="detail-panel install-panel" role="dialog" aria-modal="true" aria-labelledby="install-title" tabindex="-1"><header class="detail-header"><span>EPSS a la mano · Fichas técnicas</span><button class="close-btn" id="close-install" aria-label="Cerrar instrucciones de instalación" data-icon="close"></button></header><div class="detail-body"><div class="eyebrow">ACCESO EN SU DISPOSITIVO</div><div class="install-app-heading"><img src="assets/icon-192.png" width="64" height="64" alt="Fichas técnicas EPSS, primer nivel"><h2 id="install-title">Agregar al inicio o al escritorio</h2></div><p class="install-intro">Deje el icono de EPSS a la mano junto a sus otras apps y abra las fichas desde ahí.</p><div class="install-browser-note"><strong>Si abrió el enlace desde WhatsApp o un correo</strong><p>Ábralo en Safari (iPhone) o Chrome (Android). En computadora, use Chrome, Edge o Safari.</p><button class="btn ghost" data-copy-app-link>Copiar enlace de la app</button></div><div class="install-device-tabs" role="group" aria-label="Tipo de dispositivo"><button data-install-device="iphone" class="active" aria-pressed="true">iPhone</button><button data-install-device="android" aria-pressed="false">Android</button><button data-install-device="computer" aria-pressed="false">Computadora</button></div><button class="btn primary hidden" id="native-install" disabled>Instalar en este dispositivo</button><p class="small-text" id="install-status" role="status" aria-live="polite"></p><section class="install-device-panel" data-install-panel="iphone"><h3>En iPhone</h3><ol class="install-steps"><li>Abra <strong>EPSS a la mano</strong> en <strong>Safari</strong>.</li><li>Toque <strong>Compartir</strong>, el cuadro con una flecha hacia arriba. Según su versión, primero debe abrir el menú de la página.</li><li>Busque <strong>Agregar a Inicio</strong> o <strong>Añadir a pantalla de inicio</strong>.</li><li>Si aparece <strong>Abrir como app web</strong>, déjelo activado.</li><li>Toque <strong>Agregar</strong>. El icono quedará en su pantalla de inicio.</li></ol><p class="install-tip">Si no encuentra la opción, baje hasta <strong>Editar acciones</strong> en el menú de compartir y agréguela.</p><a class="install-help-link" href="https://support.apple.com/es-lamr/guide/iphone/iphea86e5236/27/ios/27" target="_blank" rel="noopener">Ver la guía de Apple ↗</a></section><section class="install-device-panel hidden" data-install-panel="android"><h3>En Android</h3><ol class="install-steps"><li>Abra <strong>EPSS a la mano</strong> en <strong>Google Chrome</strong>.</li><li>Toque el menú de <strong>tres puntos (⋮)</strong>, junto a la barra de direcciones.</li><li>Entre en <strong>Instalar y crear acceso directo</strong> y elija <strong>Instalar</strong>. En otras versiones puede aparecer <strong>Instalar app</strong> o <strong>Agregar a la pantalla principal</strong>.</li><li>Confirme la acción. Después, abra las fichas desde el nuevo icono.</li></ol><a class="install-help-link" href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&amp;hl=es-419" target="_blank" rel="noopener">Ver la guía de Google Chrome ↗</a></section><section class="install-device-panel hidden" data-install-panel="computer"><h3>En Windows · Chrome o Edge</h3><ol class="install-steps"><li>Abra <strong>EPSS a la mano</strong> en <strong>Google Chrome</strong> o <strong>Microsoft Edge</strong>.</li><li>En <strong>Chrome</strong>, abra el menú ⋮ y elija <strong>Transmitir, guardar y compartir</strong> y luego <strong>Instalar página como app</strong>. En <strong>Edge</strong>, abra el menú … y busque <strong>Aplicaciones</strong> y <strong>Instalar este sitio como una aplicación</strong>.</li><li>Confirme el nombre <strong>EPSS a la mano</strong> y la instalación.</li><li>Para tenerla en la barra de tareas, abra la app, haga clic derecho sobre su icono y elija <strong>Anclar a la barra de tareas</strong>.</li></ol><p class="install-tip"><strong>Para crear el icono en el escritorio desde Chrome:</strong> escriba <strong>chrome://apps</strong> en la barra de direcciones, haga clic derecho sobre EPSS a la mano, elija <strong>Crear acceso directo</strong>, marque <strong>Escritorio</strong> y confirme.</p><a class="install-help-link" href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DDesktop&amp;hl=es-419" target="_blank" rel="noopener">Ver la guía de Chrome para computadora ↗</a><h3>En Mac · Safari</h3><ol class="install-steps"><li>Abra este enlace en <strong>Safari</strong>.</li><li>En el menú <strong>Archivo</strong>, elija <strong>Agregar al Dock</strong>. También puede encontrarlo en <strong>Compartir</strong>.</li><li>Deje el nombre <strong>EPSS a la mano</strong>.</li><li>Confirme con <strong>Agregar</strong>. Después podrá abrirla desde el Dock.</li></ol><p class="install-tip">Esta opción de Safari está disponible desde macOS Sonoma 14.</p><a class="install-help-link" href="https://support.apple.com/es-la/104996" target="_blank" rel="noopener">Ver la guía de Apple para Mac ↗</a></section><p class="small-text">No necesita buscarla en App Store ni Google Play. Para consultar los documentos sin conexión, use la opción de guardado en Fuentes.</p></div></section></div>
   <div class="toast hidden" id="toast" role="status"></div>
+  <button type="button" id="back-to-start" aria-label="Volver al inicio de la página" title="Volver arriba" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l7-7 7 7M12 5v15"/></svg>
+  </button>
+  <script>
+    (() => {
+      const button = document.getElementById('back-to-start');
+      const navigation = document.querySelector('.mobile-nav');
+      let previous = 0;
+      function refresh() {
+        const y = window.scrollY;
+        const end = y + innerHeight >= document.documentElement.scrollHeight - 6;
+        if (y < Math.max(innerHeight, 450)) button.hidden = true;
+        else if (end || y < previous - 8) button.hidden = false;
+        else if (y > previous + 8 && !button.matches(':focus-visible')) button.hidden = true;
+        if (Math.abs(y - previous) > 8) previous = y;
+      }
+      function position() {
+        button.style.bottom = (navigation.offsetHeight + 14) + 'px';
+        refresh();
+      }
+      button.addEventListener('click', () => {
+        document.querySelector('.skip-link').focus({preventScroll:true});
+        window.scrollTo({top:0,behavior:'instant'});
+        button.hidden = true;
+      });
+      window.addEventListener('scroll', refresh, {passive:true});
+      window.addEventListener('resize', position);
+      window.addEventListener('pageshow', position);
+      if (window.ResizeObserver) new ResizeObserver(position).observe(navigation);
+      position();
+    })();
+  </script>
 </body>
 </html>
 
