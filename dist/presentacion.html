@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres apps a la mano</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+/* Archivo. Copyright 2020 The Archivo Project Authors. SIL Open Font License 1.1 */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(presentacion/fuentes/archivo.woff2) format("woff2")}
+</style>
+<style>
+:root{ /* Sala a oscuras en azul Caribe: el papel y las pantallas reales ponen la luz. Texto a la izquierda, objeto 3D a la derecha. Todo mide en --u, 1/100 del ancho de una lámina 16:9. */
+  --mar:#07202f; --mar-2:#0d3149; --linea:#255372; --espuma:#eef6fb; --bruma:#a9c5d9; --celeste:#61b5e5; --sol:#ffc94a; --papel:#fbfdff; --tinta:#123650;
+  --f:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif; color-scheme:dark }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--mar);color:var(--espuma);font-family:var(--f);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--sol);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:16px;padding:10px clamp(14px,2.4vw,34px) 6px;font-size:clamp(12px,.95vw,15px);min-width:0}
+.marca{font-weight:800;font-stretch:114%;letter-spacing:-.01em;white-space:nowrap}
+.bar nav{display:flex;gap:2px;margin-left:auto;min-width:0}
+.bar nav button{padding:8px 11px;border-radius:99px;color:var(--bruma);white-space:nowrap;font-weight:500}
+.bar nav button:hover{color:var(--espuma)}
+.bar nav button[aria-current="true"]{background:var(--mar-2);color:var(--espuma);box-shadow:inset 0 0 0 1px var(--linea)}
+@media (max-width:860px){
+  .bar nav button{width:30px;height:32px;padding:0;font-size:0;position:relative}
+  .bar nav button::after{content:"";position:absolute;inset:12px 11px;border-radius:50%;background:var(--linea)}
+  .bar nav button[aria-current="true"]{background:none;box-shadow:none}
+  .bar nav button[aria-current="true"]::after{background:var(--celeste);inset:10px 9px}
+}
+</style>
+<header class="bar">
+  <span class="marca">Tres apps a la mano</span>
+  <nav aria-label="Escenas">
+    <button type="button" data-ir="0" aria-current="true">Portada</button>
+    <button type="button" data-ir="1" aria-current="false">EPSS Áreas</button>
+    <button type="button" data-ir="2" aria-current="false">EPSS Hospitales</button>
+    <button type="button" data-ir="3" aria-current="false">Criterios</button>
+    <button type="button" data-ir="4" aria-current="false">En común</button>
+    <button type="button" data-ir="5" aria-current="false">Abrir</button>
+  </nav>
+</header>
+
+<style>
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:0}
+.deck::-webkit-scrollbar{display:none}
+.scene{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;container:scene/size;overflow:hidden auto;display:grid;--app:var(--celeste);--turn:0}
+.fit{--u:min(1cqw,2.0833cqh);width:calc(var(--u)*100);height:calc(var(--u)*48);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 calc(var(--u)*4.5);position:relative;isolation:isolate}
+.fit::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(calc(var(--u)*36) calc(var(--u)*30) at 74% 52%,color-mix(in srgb,var(--app) 26%,transparent),transparent 72%)}
+.txt{display:grid;gap:calc(var(--u)*1.25);align-content:center;max-width:calc(var(--u)*43.5)}
+.txt h1,.txt h2{font-weight:800;font-stretch:114%;letter-spacing:-.028em;line-height:1;text-wrap:balance}
+.txt h1{font-size:calc(var(--u)*5.9);white-space:nowrap}
+.txt h2{font-size:calc(var(--u)*4.5)}
+.sub{font-size:calc(var(--u)*1.62);font-weight:650;font-stretch:106%;color:var(--app);margin-top:calc(var(--u)*-.5)}
+.lead{font-size:calc(var(--u)*1.7);line-height:1.38;text-wrap:pretty}
+.datos{display:grid;gap:calc(var(--u)*.55);margin-top:calc(var(--u)*.3)}
+.datos div{display:grid;grid-template-columns:calc(var(--u)*10.4) 1fr;align-items:baseline;column-gap:calc(var(--u)*1.2);border-top:1px solid var(--linea);padding-top:calc(var(--u)*.55)}
+.datos dt{font-size:calc(var(--u)*3);font-weight:800;font-stretch:114%;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.datos dd{font-size:calc(var(--u)*1.36);color:var(--bruma);line-height:1.3}
+.nota{font-size:calc(var(--u)*1.24);color:var(--bruma);line-height:1.42;text-wrap:pretty}
+.novedad{border-left:calc(var(--u)*.42) solid var(--sol);padding:calc(var(--u)*.15) 0 calc(var(--u)*.15) calc(var(--u)*1.1);display:grid;gap:calc(var(--u)*.3)}
+.novedad b{font-size:calc(var(--u)*1.55);font-weight:780;font-stretch:106%;color:var(--sol);line-height:1.15}
+.novedad span{font-size:calc(var(--u)*1.26);line-height:1.4;text-wrap:pretty}
+.firma{font-size:calc(var(--u)*1.16);color:var(--bruma);line-height:1.45;margin-top:calc(var(--u)*.3)}
+.firma b{color:var(--espuma);font-weight:650}
+.esc{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3.2);height:100%;perspective:calc(var(--u)*125)}
+.pose{position:relative;flex:none;transform-style:preserve-3d}
+.scene.on .pose{animation:flota 7s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(calc(var(--u)*-.7))}}
+.pose::after{content:"";position:absolute;left:-22%;right:-22%;bottom:calc(var(--u)*-2.5);height:calc(var(--u)*4.2);background:radial-gradient(closest-side,rgba(1,9,15,.6),transparent);transform:translateZ(calc(var(--u)*-6));pointer-events:none}
+.tel{--pw:calc(var(--u)*19.2);width:var(--pw);aspect-ratio:1/2.198;position:relative;transform-style:preserve-3d;transform:rotateX(calc(4deg - var(--my,0)*4deg)) rotateY(calc(var(--turn)*1deg - 15deg + var(--mx,0)*6deg));transition:transform .28s ease-out}
+.tel.toca{cursor:pointer}
+.tel>i{position:absolute;inset:0;border-radius:calc(var(--pw)*.15);background:#0a141c;transform:translateZ(calc(var(--pw)*var(--k)*-.0056))}
+.tel>i:first-of-type{background:#0d1a24;box-shadow:inset 0 0 0 calc(var(--pw)*.006) #31475a}
+.vid{position:absolute;inset:calc(var(--pw)*.028);border-radius:calc(var(--pw)*.125);overflow:hidden;background:#04090d;transform:translateZ(.6px);display:grid;grid-template-rows:calc(var(--pw)*.099) minmax(0,1fr)}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.14),rgba(255,255,255,0) 30%);pointer-events:none}
+.est{background:var(--barra,#61b5e5);display:grid;place-items:center}
+.isla{width:29%;height:54%;border-radius:99px;background:#04090d}
+.caps{position:relative;background:#fff}
+.caps>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:translateX(5%);transition:opacity .42s ease,transform .42s ease}
+.caps>img.on{opacity:1;transform:none}
+.lado{display:grid;align-content:space-between;gap:calc(var(--u)*2);width:calc(var(--u)*15.4);height:calc(var(--u)*42)}
+.pasos{list-style:none;display:grid;gap:calc(var(--u)*.25);counter-reset:p}
+.pasos button{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*.85);align-items:center;width:100%;text-align:left;padding:calc(var(--u)*.42) 0;font-size:calc(var(--u)*1.3);color:var(--bruma);position:relative}
+.pasos button::before{counter-increment:p;content:counter(p);font-size:.82em;width:1.75em;height:1.75em;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--linea);font-variant-numeric:tabular-nums}
+.pasos button:hover{color:var(--espuma)}
+.pasos button.on{color:var(--espuma);font-weight:650}
+.pasos button.on::before{background:var(--app);color:var(--mar);box-shadow:none;font-weight:800}
+.pasos button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--app)}
+.pasos button.run::after{animation:llena 3.4s linear forwards}
+@keyframes llena{to{width:100%}}
+.qr{display:grid;gap:calc(var(--u)*.6);justify-items:start}
+.qr button{background:#fff;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*.35);width:calc(var(--u)*13.4);display:block}
+.qr svg{display:block;width:100%;height:auto}
+.qr p{font-size:calc(var(--u)*1.12);color:var(--bruma);line-height:1.3}
+.qr a{font-size:calc(var(--u)*1.02);font-weight:600;color:var(--app);text-underline-offset:.22em;overflow-wrap:anywhere;line-height:1.35}
+.qr .v{display:none}
+@container scene (max-aspect-ratio: 4/3){
+  .fit{--u:min(2.3cqw,9.6px);width:min(100%,calc(var(--u)*70));height:auto;grid-template-columns:minmax(0,1fr);row-gap:calc(var(--u)*3.6);padding:calc(var(--u)*3.2) calc(var(--u)*3.2) calc(var(--u)*5);align-items:start}
+  .fit::before{background:radial-gradient(calc(var(--u)*40) calc(var(--u)*34) at 50% 62%,color-mix(in srgb,var(--app) 22%,transparent),transparent 72%)}
+  .txt{max-width:none;gap:calc(var(--u)*1.7)}
+  .txt h1{font-size:calc(var(--u)*4.9)}
+  .txt h2{font-size:calc(var(--u)*4.3)}
+  .sub{font-size:max(15px,calc(var(--u)*1.8))}
+  .lead{font-size:max(16px,calc(var(--u)*1.85))}
+  .datos div{grid-template-columns:calc(var(--u)*12) 1fr}
+  .datos dt{font-size:calc(var(--u)*3.3)}
+  .datos dd,.nota,.novedad span{font-size:max(14px,calc(var(--u)*1.5))}
+  .novedad b{font-size:max(16px,calc(var(--u)*1.8))}
+  .firma{font-size:max(13px,calc(var(--u)*1.4))}
+  .esc{flex-direction:column;height:auto;gap:calc(var(--u)*3);perspective:calc(var(--u)*150)}
+  .tel{--pw:calc(var(--u)*23)}
+  .lado{width:100%;height:auto;gap:calc(var(--u)*2.4);justify-items:center}
+  .pasos{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*.9)}
+  .pasos button{width:auto;display:block;font-size:max(13px,calc(var(--u)*1.45));padding:calc(var(--u)*.8) calc(var(--u)*1.4);border-radius:99px;box-shadow:inset 0 0 0 1px var(--linea);overflow:hidden}
+  .pasos button::before{display:none}
+  .pasos button.on{background:var(--app);color:var(--mar);box-shadow:none}
+  .pasos button::after{background:var(--mar);opacity:.35;height:100%}
+  .qr{justify-items:center}
+  .qr button,.qr p,.qr .u{display:none}
+  .qr .v{display:inline}
+  .qr a{display:inline-block;background:var(--sol);color:#102536;font-size:max(15px,calc(var(--u)*1.7));font-weight:750;padding:calc(var(--u)*1.2) calc(var(--u)*2.6);border-radius:99px;text-decoration:none}
+}
+</style>
+<main class="deck" id="deck" tabindex="0" aria-label="Presentación en seis escenas. Avance con las flechas del teclado o deslizando.">
+
+<style>
+.acc{display:flex;align-items:center;gap:calc(var(--u)*1.6);flex-wrap:wrap;margin-top:calc(var(--u)*.4)}
+.cta{background:var(--sol);color:#102536;font-size:calc(var(--u)*1.55);font-weight:780;font-stretch:108%;padding:calc(var(--u)*1.05) calc(var(--u)*2.3);border-radius:99px;box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.6) rgba(255,201,74,.22)}
+.cta:hover{filter:brightness(1.06)}
+.sec{font-size:calc(var(--u)*1.25);color:var(--bruma);text-decoration:underline;text-underline-offset:.25em}
+.portal{position:relative;display:block;width:calc(var(--u)*45.5);height:calc(var(--u)*47);justify-self:center;perspective:calc(var(--u)*130);perspective-origin:50% 46%}
+.suelo{position:absolute;left:0;right:0;top:calc(var(--u)*33.4);height:calc(var(--u)*8.6);background:radial-gradient(closest-side,rgba(1,9,15,.62),transparent)}
+.pila{--W:calc(var(--u)*16.8);--H:calc(var(--u)*22.2);--D:calc(var(--u)*21.8);position:absolute;left:calc(var(--u)*7.1);top:calc(var(--u)*13.3);width:var(--W);height:var(--H);transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(-12deg) rotateY(-32deg) scaleY(1);transition:transform 1.25s cubic-bezier(.6,0,.8,.35)}
+.pila>div{position:absolute;backface-visibility:hidden;transition:opacity .3s linear}
+.cf,.cl{background:repeating-linear-gradient(0deg,transparent 0 calc(var(--u)*3.82),rgba(18,54,80,.55) calc(var(--u)*3.82) calc(var(--u)*3.9)),repeating-linear-gradient(180deg,#fdfeff 0 calc(var(--u)*.11),#ccd9e5 calc(var(--u)*.11) calc(var(--u)*.17))}
+.cf{inset:0;transform:translateZ(calc(var(--D)/2))}
+.cl{width:var(--D);height:var(--H);left:calc((var(--W) - var(--D))/2);top:0;transform:rotateY(90deg) translateZ(calc(var(--W)/2))}
+.cl::after{content:"";position:absolute;inset:0;background:rgba(7,32,47,.24)}
+.ct{width:var(--W);height:var(--D);left:0;top:calc((var(--H) - var(--D))/2);transform:rotateX(90deg) translateZ(calc(var(--H)/2));background:#fff;overflow:hidden}
+.ct img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.portal.baja .pila{transform:rotateX(-12deg) rotateY(-32deg) scaleY(.012)}
+.portal.baja .pila>div{opacity:0;transition-delay:1.05s}
+.cota{position:absolute;width:1px;background:var(--bruma);transition:opacity .3s}
+.cota::before,.cota::after{content:"";position:absolute;left:calc(var(--u)*-.5);width:calc(var(--u)*1 + 1px);height:1px;background:var(--bruma)}
+.cota::before{top:0}
+.cota::after{bottom:0}
+.cota span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:calc(var(--u)*.5);font-size:calc(var(--u)*1.3);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.c1{left:calc(var(--u)*.7);top:calc(var(--u)*14.5);height:calc(var(--u)*21.7)}
+.c2{left:calc(var(--u)*41.4);top:calc(var(--u)*27.1);height:calc(var(--u)*11.4)}
+.portal.baja .cota{opacity:0}
+.scene .portal .pose{position:absolute;left:calc(var(--u)*13.15);top:calc(var(--u)*.6);animation:none}
+.scene.on .portal.heroe .pose{animation:flota 7s ease-in-out infinite}
+.portal .pose::after{opacity:0;transition:opacity .6s}
+.portal.heroe .pose::after{opacity:1}
+.tel.cover{transform-origin:50% 100%;transform:translate(calc(var(--u)*13.85),calc(var(--u)*-4.3)) rotateX(-12deg) rotateY(-32deg) scale(.2773);transition:transform 1.15s cubic-bezier(.2,.75,.2,1)}
+.portal.heroe .tel.cover{transform:rotateX(calc(4deg - var(--my,0)*4deg)) rotateY(calc(var(--turn)*1deg - 15deg + var(--mx,0)*6deg)) scale(1)}
+.tel.cover .est{background:#04090d;transition:background .5s}
+.tel.cover .caps{background:#04090d}
+.portal.viva .tel.cover .est{background:#86cdf2}
+.inicio{position:absolute;inset:0;background:linear-gradient(168deg,#86cdf2,#2b7fb5 52%,#0c3a59);opacity:0;transition:opacity .5s;display:grid;align-content:space-between;padding:20% 9% 9%}
+.portal.viva .inicio{opacity:1}
+.iconos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--pw)*.11) calc(var(--pw)*.05)}
+.iconos button{display:grid;justify-items:center;gap:calc(var(--pw)*.035);width:100%;visibility:hidden;opacity:0;transform:scale(.55)}
+.portal.lista .iconos button{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--n)*90ms)}
+.iconos img{display:block;width:calc(var(--pw)*.32);height:auto;aspect-ratio:1;border-radius:23%;box-shadow:0 calc(var(--pw)*.02) calc(var(--pw)*.06) rgba(4,20,32,.4)}
+.iconos span{font-size:calc(var(--pw)*.05);font-weight:600;color:#fff;line-height:1.15;text-align:center;white-space:nowrap;text-shadow:0 1px 2px rgba(4,20,32,.45)}
+.pista{font-size:calc(var(--pw)*.056);font-weight:550;color:#fff;text-align:center;line-height:1.3;opacity:0;transition:opacity .4s .5s}
+.portal.lista .pista{opacity:.92}
+.escala{position:absolute;left:0;right:0;top:calc(var(--u)*44.3);text-align:center;font-size:calc(var(--u)*1.12);color:var(--bruma);line-height:1.4}
+.escala .b{display:none}
+.portal.heroe .escala .a{display:none}
+.portal.heroe .escala .b{display:inline}
+.hoja{position:absolute;left:0;top:0;width:calc(var(--u)*3.1);height:calc(var(--u)*4);border-radius:calc(var(--u)*.12);background:linear-gradient(#123650,#123650) 16% 16%/68% 7% no-repeat,linear-gradient(#cfdbe6,#cfdbe6) 16% 34%/68% 4% no-repeat,linear-gradient(#cfdbe6,#cfdbe6) 16% 46%/68% 4% no-repeat,linear-gradient(#cfdbe6,#cfdbe6) 16% 58%/68% 4% no-repeat,linear-gradient(#cfdbe6,#cfdbe6) 16% 70%/44% 4% no-repeat,#fff;box-shadow:0 calc(var(--u)*.2) calc(var(--u)*.7) rgba(1,9,15,.35);pointer-events:none;will-change:transform,opacity}
+@container scene (max-aspect-ratio: 4/3){
+  .cta{font-size:max(16px,calc(var(--u)*1.8));padding:calc(var(--u)*1.3) calc(var(--u)*2.8)}
+  .sec{font-size:max(13px,calc(var(--u)*1.4))}
+  .portal{--u:min(1.85cqw,7.6px)}
+  .escala{font-size:max(12px,calc(var(--u)*1.5))}
+}
+</style>
+<section class="scene on" id="e-portada" data-hash="portada" aria-label="Portada">
+  <div class="fit">
+    <div class="txt">
+      <h1>Tres apps<br>a la mano</h1>
+      <p class="lead">Las fichas técnicas de la EPSS, ya con la actualización 2027, y los criterios de referencia se consultan desde el teléfono.</p>
+      <dl class="datos">
+        <div><dt>203</dt><dd>documentos PDF guardados en las tres apps</dd></div>
+        <div><dt>2&#8239;845</dt><dd>páginas en total</dd></div>
+        <div><dt>28 cm</dt><dd>de papel, si se imprimen a una cara</dd></div>
+      </dl>
+      <p class="acc"><button type="button" class="cta" id="pasar">Pasarlas al teléfono</button><button type="button" class="sec" id="repetir" hidden>Repetir</button></p>
+      <p class="firma"><b>Iniciativa de la DRIPSSHA</b><br>Dirección de Red Integrada de Prestación de Servicios de Salud Huetar Atlántica</p>
+    </div>
+    <div class="esc portal" id="portal" role="group" aria-label="Una pila de papel de 28 centímetros junto a un teléfono de 15, dibujados a escala">
+      <div class="suelo" aria-hidden="true"></div>
+      <div class="pila" aria-hidden="true">
+        <div class="cf"></div><div class="cl"></div>
+        <div class="ct"><img src="presentacion/img/ficha-papel.webp" alt="" width="760" height="1075"></div>
+      </div>
+      <p class="cota c1" aria-hidden="true"><span>28 cm</span></p>
+      <p class="cota c2" aria-hidden="true"><span>15 cm</span></p>
+      <div class="pose"><div class="tel cover">
+        <div class="vid"><div class="est"><span class="isla"></span></div>
+          <div class="caps"><div class="inicio">
+            <ul class="iconos">
+              <li><button type="button" data-ir="1" style="--n:0"><img src="presentacion/img/icon-areas.webp" alt="" width="192" height="192"><span>EPSS a la mano</span></button></li>
+              <li><button type="button" data-ir="2" style="--n:1"><img src="presentacion/img/icon-hosp.webp" alt="" width="192" height="192"><span>EPSS Hospitales</span></button></li>
+              <li><button type="button" data-ir="3" style="--n:2"><img src="presentacion/img/icon-crit.webp" alt="" width="192" height="192"><span>Criterios</span></button></li>
+            </ul>
+            <p class="pista">Toque un ícono para verla.</p>
+          </div></div>
+        </div>
+      </div></div>
+      <p class="escala"><span class="a">A escala: 2&#8239;845 hojas de papel bond hacen 28 cm. Cada franja es una resma.<br>Arriba, la ficha 07-02-1.0 del Diseño EPSS 2024-2028.</span><span class="b">Las 2&#8239;845 páginas quedan en tres apps.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="e-areas" data-hash="epss-areas" aria-label="EPSS a la mano, áreas de salud">
+  <div class="fit">
+    <div class="txt">
+      <h2>EPSS a la mano</h2>
+      <p class="sub">Áreas de salud, primer nivel de atención</p>
+      <p class="novedad"><b>Actualización 2027 incluida</b><span>Cambios en salud bucodental, síndrome metabólico, diabetes tipo 2, hipertensión, enfermedad renal crónica, cáncer de mama y eficiencia productiva.</span></p>
+      <p class="lead">Cada indicador dice qué debe hacerse, en qué plazo y cómo debe quedar registrado, con sus códigos CIE-10 y el PDF original.</p>
+      <dl class="datos">
+        <div><dt>24</dt><dd>indicadores en la Medida Resumen, I y II trimestre de 2026</dd></div>
+        <div><dt>33</dt><dd>indicadores de evaluación</dd></div>
+        <div><dt>48</dt><dd>indicadores complementarios</dd></div>
+      </dl>
+    </div>
+    <div class="esc">
+      <div class="pose"><div class="tel" style="--barra:#61b5e5">
+        <div class="vid"><div class="est"><span class="isla"></span></div><div class="caps">
+          <img class="on" src="presentacion/img/areas-1.webp" width="780" height="1688" alt="Inicio de EPSS a la mano: Medida Resumen 24, Evaluación 33, Complementarios 48">
+          <img src="presentacion/img/areas-2.webp" width="780" height="1688" alt="Apartado Actualización 2027, con los cambios del Diseño EPSS por tema">
+          <img src="presentacion/img/areas-3.webp" width="780" height="1688" alt="Resultados de buscar hipertensión: 17 indicadores">
+          <img src="presentacion/img/areas-4.webp" width="780" height="1688" alt="Ficha 07-02-2.0, Control óptimo de presión arterial en HTA">
+          <img src="presentacion/img/areas-5.webp" width="780" height="1688" alt="Apartado Qué debe hacerse de la ficha de HTA, con las metas de presión arterial">
+          <img src="presentacion/img/areas-6.webp" width="780" height="1688" alt="Código CIE-10 I10X, hipertensión esencial, y su función en la ficha">
+        </div></div>
+      </div></div>
+      <div class="lado">
+        <ol class="pasos" aria-label="Pantallas de la app">
+          <li><button type="button" class="on" aria-pressed="true">Inicio</button></li>
+          <li><button type="button" aria-pressed="false">Actualización 2027</button></li>
+          <li><button type="button" aria-pressed="false">Búsqueda</button></li>
+          <li><button type="button" aria-pressed="false">Ficha</button></li>
+          <li><button type="button" aria-pressed="false">Requisitos</button></li>
+          <li><button type="button" aria-pressed="false">CIE-10</button></li>
+        </ol>
+        <div class="qr">
+          <button type="button" data-qr="areas" data-nombre="EPSS a la mano, áreas de salud" data-url="epss-area-salud-dripssha.web.app" aria-label="Ampliar el código QR de EPSS a la mano"><svg viewBox="-3 -3 39 39" aria-hidden="true"><use href="#qr-areas"/></svg></button>
+          <p>Toque el código para ampliarlo.</p>
+          <a href="https://epss-area-salud-dripssha.web.app/" target="_blank" rel="noopener"><span class="u">epss-area-salud-<wbr>dripssha.web.app</span><span class="v">Abrir la app</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="e-hosp" data-hash="epss-hospitales" aria-label="EPSS Hospitales">
+  <div class="fit">
+    <div class="txt">
+      <h2>EPSS Hospitales</h2>
+      <p class="sub">Segundo y tercer nivel de atención</p>
+      <p class="novedad"><b>Actualización 2027 incluida</b><span>Mamografía como indicador en red (09-03-3.0), versiones nuevas de eficiencia productiva (11-01-3.0 y 11-02-4.0) y la ficha de IAAS 15-04-1.0 como ficha de apoyo.</span></p>
+      <p class="lead">La misma consulta para hospitales. Cada ficha precisa el nivel y los servicios a los que aplica, y qué debe quedar registrado para evaluar el indicador.</p>
+      <dl class="datos">
+        <div><dt>19</dt><dd>indicadores de evaluación</dd></div>
+        <div><dt>29</dt><dd>indicadores complementarios, más una ficha de apoyo</dd></div>
+        <div><dt>17</dt><dd>servicios en el filtro: Urgencias, Hemodinamia, UCI y 14 más</dd></div>
+      </dl>
+    </div>
+    <div class="esc">
+      <div class="pose"><div class="tel" style="--barra:#61b5e5">
+        <div class="vid"><div class="est"><span class="isla"></span></div><div class="caps">
+          <img class="on" src="presentacion/img/hosp-1.webp" width="780" height="1688" alt="Inicio de EPSS Hospitales: Evaluación 19, Complementarios 29 más 1 de apoyo">
+          <img src="presentacion/img/hosp-2.webp" width="780" height="1688" alt="Apartado Actualización 2027 para segundo y tercer nivel, con mamografía como indicador en red">
+          <img src="presentacion/img/hosp-3.webp" width="780" height="1688" alt="Resultados de buscar IAM: 5 indicadores de evaluación">
+          <img src="presentacion/img/hosp-4.webp" width="780" height="1688" alt="Ficha 10-01-1.1, IAMCEST: tiempo puerta-aguja de 30 minutos o menos">
+          <img src="presentacion/img/hosp-5.webp" width="780" height="1688" alt="Apartado Qué debe quedar registrado para evaluar este indicador">
+        </div></div>
+      </div></div>
+      <div class="lado">
+        <ol class="pasos" aria-label="Pantallas de la app">
+          <li><button type="button" class="on" aria-pressed="true">Inicio</button></li>
+          <li><button type="button" aria-pressed="false">Actualización 2027</button></li>
+          <li><button type="button" aria-pressed="false">Búsqueda</button></li>
+          <li><button type="button" aria-pressed="false">Ficha</button></li>
+          <li><button type="button" aria-pressed="false">Registro</button></li>
+        </ol>
+        <div class="qr">
+          <button type="button" data-qr="hosp" data-nombre="EPSS Hospitales" data-url="epss-hospitales-dripssha.web.app" aria-label="Ampliar el código QR de EPSS Hospitales"><svg viewBox="-3 -3 39 39" aria-hidden="true"><use href="#qr-hosp"/></svg></button>
+          <p>Toque el código para ampliarlo.</p>
+          <a href="https://epss-hospitales-dripssha.web.app/" target="_blank" rel="noopener"><span class="u">epss-hospitales-<wbr>dripssha.web.app</span><span class="v">Abrir la app</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="e-crit" data-hash="criterios" aria-label="Criterios de referencia" style="--app:#6cb6f5">
+  <div class="fit">
+    <div class="txt">
+      <h2>Criterios de referencia</h2>
+      <p class="sub">Qué debe llevar una referencia antes de enviarla</p>
+      <p class="lead">Se busca la patología y la app muestra lo que pide cada documento: el nacional, la guía regional o el servicio del Hospital Tony Facio. Cada ficha trae su lista de revisión y la página original de respaldo.</p>
+      <dl class="datos">
+        <div><dt>618</dt><dd>temas en el buscador</dd></div>
+        <div><dt>784</dt><dd>fichas activas</dd></div>
+        <div><dt>40</dt><dd>documentos fuente registrados</dd></div>
+      </dl>
+      <p class="nota">Auditoría del 28 de octubre de 2026: 808 apartados cotejados con su documento, 108 fichas corregidas o reclasificadas y 78 apartados retirados del catálogo.</p>
+    </div>
+    <div class="esc">
+      <div class="pose"><div class="tel" style="--barra:#245477">
+        <div class="vid"><div class="est"><span class="isla"></span></div><div class="caps">
+          <img class="on" src="presentacion/img/crit-1.webp" width="780" height="1688" alt="Inicio de Criterios de referencia, con 618 temas disponibles">
+          <img src="presentacion/img/crit-2.webp" width="780" height="1688" alt="Resultado de buscar catarata: un tema con tres documentos">
+          <img src="presentacion/img/crit-3.webp" width="780" height="1688" alt="Elección entre tres documentos: lineamiento nacional, guía regional Huetar Atlántica y Oftalmología del Hospital Tony Facio">
+          <img src="presentacion/img/crit-4.webp" width="780" height="1688" alt="Lista de revisión con los criterios para referir y una casilla marcada">
+          <img src="presentacion/img/crit-5.webp" width="780" height="1688" alt="Página 7 del lineamiento nacional de catarata en el visor de documentos">
+        </div></div>
+      </div></div>
+      <div class="lado">
+        <ol class="pasos" aria-label="Pantallas de la app">
+          <li><button type="button" class="on" aria-pressed="true">Inicio</button></li>
+          <li><button type="button" aria-pressed="false">Búsqueda</button></li>
+          <li><button type="button" aria-pressed="false">Documentos</button></li>
+          <li><button type="button" aria-pressed="false">Lista de revisión</button></li>
+          <li><button type="button" aria-pressed="false">Página original</button></li>
+        </ol>
+        <div class="qr">
+          <button type="button" data-qr="crit" data-nombre="Criterios de referencia" data-url="criterios-referencia-dripssha.web.app" aria-label="Ampliar el código QR de Criterios de referencia"><svg viewBox="-3 -3 39 39" aria-hidden="true"><use href="#qr-crit"/></svg></button>
+          <p>Toque el código para ampliarlo.</p>
+          <a href="https://criterios-referencia-dripssha.web.app/" target="_blank" rel="noopener"><span class="u">criterios-referencia-<wbr>dripssha.web.app</span><span class="v">Abrir la app</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fit.dos{grid-template-columns:54fr 46fr}
+.dos .txt{max-width:calc(var(--u)*47);gap:calc(var(--u)*1.8)}
+.dos .txt h2{font-size:calc(var(--u)*4.1)}
+.comun{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.3) calc(var(--u)*2.4)}
+.comun li{border-top:1px solid var(--linea);padding-top:calc(var(--u)*.7);display:grid;gap:calc(var(--u)*.3);align-content:start}
+.comun b{font-size:calc(var(--u)*1.52);font-weight:720;line-height:1.2}
+.comun span{font-size:calc(var(--u)*1.16);color:var(--bruma);line-height:1.36}
+.abanico{display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;transform:rotateY(calc(var(--turn)*.7deg + var(--mx,0)*5deg))}
+.abanico .tel{--pw:calc(var(--u)*12.8);flex:none}
+.abanico .tel:nth-child(1){transform:translateX(calc(var(--u)*3.6)) rotateY(26deg) translateZ(calc(var(--u)*-5))}
+.abanico .tel:nth-child(2){transform:translateZ(calc(var(--u)*3))}
+.abanico .tel:nth-child(3){transform:translateX(calc(var(--u)*-3.6)) rotateY(-26deg) translateZ(calc(var(--u)*-5))}
+@container scene (max-aspect-ratio: 4/3){
+  .fit.dos{grid-template-columns:minmax(0,1fr)}
+  .dos .txt{max-width:none}
+  .dos .txt h2{font-size:calc(var(--u)*4.4)}
+  .comun{grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*1.6)}
+  .comun b{font-size:max(16px,calc(var(--u)*1.8))}
+  .comun span{font-size:max(14px,calc(var(--u)*1.5))}
+  .abanico .tel{--pw:calc(var(--u)*13.5)}
+}
+</style>
+<section class="scene" id="e-comun" data-hash="en-comun" aria-label="Lo que comparten las tres apps">
+  <div class="fit dos">
+    <div class="txt">
+      <h2>Lo que comparten las tres apps</h2>
+      <ul class="comun">
+        <li><b>No registran datos de pacientes.</b><span>Las estadísticas de uso cuentan fichas abiertas y no envían lo que se escribe en el buscador.</span></li>
+        <li><b>Cada ficha lleva a su documento de origen.</b><span>Las apps EPSS conservan el PDF sin modificar. Criterios cita la página de cada criterio.</span></li>
+        <li><b>Se instalan como app.</b><span>En iPhone, Android o computadora, desde el botón Instalar app.</span></li>
+        <li><b>El catálogo abre sin conexión.</b><span>Los PDF se descargan cuando se piden.</span></li>
+        <li><b>Los errores se reportan desde la ficha.</b><span>Cada reporte se revisa antes de publicar una corrección.</span></li>
+        <li><b>Son iniciativa de la DRIPSSHA.</b><span>Las fichas técnicas oficiales pertenecen a la Dirección Compra de Servicios de Salud de la CCSS.</span></li>
+      </ul>
+    </div>
+    <div class="esc">
+      <div class="abanico">
+        <div class="tel" style="--barra:#61b5e5"><div class="vid"><div class="est"><span class="isla"></span></div><div class="caps"><img class="on" src="presentacion/img/hosp-1.webp" width="780" height="1688" alt="EPSS Hospitales"></div></div></div>
+        <div class="tel" style="--barra:#61b5e5"><div class="vid"><div class="est"><span class="isla"></span></div><div class="caps"><img class="on" src="presentacion/img/areas-1.webp" width="780" height="1688" alt="EPSS a la mano"></div></div></div>
+        <div class="tel" style="--barra:#245477"><div class="vid"><div class="est"><span class="isla"></span></div><div class="caps"><img class="on" src="presentacion/img/crit-1.webp" width="780" height="1688" alt="Criterios de referencia"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fit.fin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;row-gap:calc(var(--u)*1.5);align-items:center;padding-top:calc(var(--u)*1.2);padding-bottom:calc(var(--u)*.8)}
+.fit.fin::before{background:radial-gradient(calc(var(--u)*60) calc(var(--u)*26) at 50% 58%,color-mix(in srgb,var(--app) 18%,transparent),transparent 74%)}
+.cab{display:flex;align-items:flex-end;gap:calc(var(--u)*3.5)}
+.cab h2{font-size:calc(var(--u)*4.5);font-weight:800;font-stretch:114%;letter-spacing:-.028em;line-height:.98;white-space:nowrap}
+.cab p{font-size:calc(var(--u)*1.5);line-height:1.36;color:var(--bruma);max-width:calc(var(--u)*46);padding-bottom:calc(var(--u)*.3)}
+.fichas{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*2.4)}
+.ficha{background:var(--papel);color:var(--tinta);border-radius:calc(var(--u)*1.7);padding:calc(var(--u)*1.3) calc(var(--u)*1.5) calc(var(--u)*1.2);display:grid;justify-items:center;gap:calc(var(--u)*.7)}
+.ficha header{justify-self:stretch;display:grid;grid-template-columns:auto 1fr;column-gap:calc(var(--u)*1.1);align-items:center;min-height:calc(var(--u)*5.9)}
+.ficha header img{display:block;width:calc(var(--u)*4.4);height:auto;aspect-ratio:1;border-radius:23%}
+.ficha h3{font-size:calc(var(--u)*1.85);font-weight:800;font-stretch:112%;letter-spacing:-.015em;line-height:1.1}
+.ficha header p{font-size:calc(var(--u)*1.14);line-height:1.3;color:#3e6079}
+.ficha button{width:calc(var(--u)*22.6);display:block;border-radius:calc(var(--u)*.6)}
+.ficha svg{display:block;width:100%;height:auto}
+.ficha a{font-size:calc(var(--u)*1.05);font-weight:650;color:#0f5f93;text-underline-offset:.22em;overflow-wrap:anywhere;text-align:center}
+.cola{display:flex;justify-content:space-between;gap:calc(var(--u)*3);font-size:calc(var(--u)*1.2);color:var(--bruma);line-height:1.4}
+.cola a{color:var(--espuma);font-weight:600;text-underline-offset:.22em}
+@container scene (max-aspect-ratio: 4/3){
+  .fit.fin{grid-template-rows:none;row-gap:calc(var(--u)*3);padding-top:calc(var(--u)*3.2);padding-bottom:calc(var(--u)*5)}
+  .cab{display:grid;gap:calc(var(--u)*1.6)}
+  .cab h2{font-size:calc(var(--u)*5.4);white-space:normal}
+  .cab p{font-size:max(16px,calc(var(--u)*1.85));max-width:none}
+  .fichas{grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*2.2);justify-items:center}
+  .ficha{width:min(100%,calc(var(--u)*40));padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*1.8);gap:calc(var(--u)*1.2)}
+  .ficha header img{width:calc(var(--u)*6);height:auto}
+  .ficha h3{font-size:max(18px,calc(var(--u)*2.3))}
+  .ficha header p{font-size:max(13px,calc(var(--u)*1.45))}
+  .ficha button{width:calc(var(--u)*26)}
+  .ficha a{font-size:max(13px,calc(var(--u)*1.45))}
+  .cola{display:grid;gap:calc(var(--u)*1.2);font-size:max(14px,calc(var(--u)*1.5))}
+}
+</style>
+<section class="scene" id="e-abrir" data-hash="abrir" aria-label="Códigos para abrir las apps" style="--app:#ffc94a">
+  <div class="fit fin">
+    <div class="cab">
+      <h2>Ábranlas ahora</h2>
+      <p>Apunten la cámara del teléfono a un código. Para dejarla instalada, el botón Instalar app está en el encabezado.</p>
+    </div>
+    <ul class="fichas">
+      <li class="ficha">
+        <header><img src="presentacion/img/icon-areas.webp" alt="" width="192" height="192"><div><h3>EPSS a la mano</h3><p>Áreas de salud, con la actualización 2027</p></div></header>
+        <button type="button" data-qr="areas" data-nombre="EPSS a la mano, áreas de salud" data-url="epss-area-salud-dripssha.web.app" aria-label="Ampliar el código QR de EPSS a la mano"><svg viewBox="-3 -3 39 39" aria-hidden="true"><use href="#qr-areas"/></svg></button>
+        <a href="https://epss-area-salud-dripssha.web.app/" target="_blank" rel="noopener">epss-area-salud-dripssha.web.app</a>
+      </li>
+      <li class="ficha">
+        <header><img src="presentacion/img/icon-hosp.webp" alt="" width="192" height="192"><div><h3>EPSS Hospitales</h3><p>Segundo y tercer nivel, con la actualización 2027</p></div></header>
+        <button type="button" data-qr="hosp" data-nombre="EPSS Hospitales" data-url="epss-hospitales-dripssha.web.app" aria-label="Ampliar el código QR de EPSS Hospitales"><svg viewBox="-3 -3 39 39" aria-hidden="true"><use href="#qr-hosp"/></svg></button>
+        <a href="https://epss-hospitales-dripssha.web.app/" target="_blank" rel="noopener">epss-hospitales-dripssha.web.app</a>
+      </li>
+      <li class="ficha">
+        <header><img src="presentacion/img/icon-crit.webp" alt="" width="192" height="192"><div><h3>Criterios de referencia</h3><p>Del primer nivel a la especialidad</p></div></header>
+        <button type="button" data-qr="crit" data-nombre="Criterios de referencia" data-url="criterios-referencia-dripssha.web.app" aria-label="Ampliar el código QR de Criterios de referencia"><svg viewBox="-3 -3 39 39" aria-hidden="true"><use href="#qr-crit"/></svg></button>
+        <a href="https://criterios-referencia-dripssha.web.app/" target="_blank" rel="noopener">criterios-referencia-dripssha.web.app</a>
+      </li>
+    </ul>
+    <p class="cola"><span>Estas direcciones abren desde la red institucional.</span><span>Iniciativa de la DRIPSSHA, Huetar Atlántica</span></p>
+  </div>
+</section>
+
+</main>
+
+<style>
+.pie{display:flex;align-items:center;gap:14px;padding:6px clamp(14px,2.4vw,34px) 12px;font-size:clamp(12px,.95vw,15px);color:var(--bruma);min-width:0}
+.pc{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--linea);color:var(--espuma);white-space:nowrap}
+.pc:hover{background:var(--mar-2)}
+.pc svg,.flecha svg{width:17px;height:17px;display:block}
+.ayuda{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cuenta{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flecha{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--mar-2);box-shadow:inset 0 0 0 1px var(--linea);color:var(--espuma)}
+.flecha:hover:not(:disabled){background:var(--linea)}
+.flecha:disabled{opacity:.35;cursor:default}
+@media (max-width:640px){.ayuda{display:none}}
+#zoom{position:fixed;inset:0;z-index:20;background:rgba(3,14,22,.92);display:grid;place-items:center;padding:16px}
+.caja{background:#fff;color:var(--tinta);border-radius:24px;padding:clamp(14px,2.6vmin,32px);display:grid;justify-items:center;gap:clamp(6px,1.2vmin,14px);position:relative;max-width:100%}
+.caja svg{display:block;width:min(72vmin,700px);max-width:100%;height:auto}
+.caja h2{font-size:clamp(20px,3.6vmin,42px);font-weight:800;font-stretch:114%;letter-spacing:-.02em;text-align:center;padding:0 46px}
+.zurl{font-size:clamp(13px,2vmin,24px);font-weight:600;overflow-wrap:anywhere;text-align:center}
+.cerrar{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:#e3edf5;color:var(--tinta);display:grid;place-items:center}
+.cerrar svg{width:18px;height:18px}
+</style>
+<footer class="pie">
+  <button type="button" class="pc" id="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button>
+  <span class="ayuda">Avance con las flechas del teclado o deslizando.</span>
+  <span class="cuenta" id="cuenta" aria-live="polite">1 de 6</span>
+  <button type="button" class="flecha" id="ant" aria-label="Escena anterior" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="flecha" id="sig" aria-label="Escena siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</footer>
+
+<div id="zoom" role="dialog" aria-modal="true" aria-labelledby="ztit" hidden>
+  <div class="caja">
+    <button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="ztit"></h2>
+    <svg id="zsvg" viewBox="-3 -3 39 39" role="img" aria-label="Código QR"><use id="zuse" href="#qr-areas"/></svg>
+    <p class="zurl" id="zurl"></p>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <path id="qr-areas" fill="#0a2233" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM14 0h1v1h-1zM16 0h2v1h-2zM19 0h2v1h-2zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h2v1h-2zM14 1h1v1h-1zM16 1h2v1h-2zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h2v1h-2zM12 2h4v1h-4zM17 2h2v1h-2zM20 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h5v1h-5zM19 3h2v1h-2zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM12 4h1v1h-1zM15 4h2v1h-2zM18 4h1v1h-1zM21 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h4v1h-4zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM10 7h2v1h-2zM13 7h1v1h-1zM16 7h1v1h-1zM21 7h4v1h-4zM1 8h7v1h-7zM9 8h3v1h-3zM13 8h1v1h-1zM15 8h3v1h-3zM22 8h1v1h-1zM24 8h1v1h-1zM27 8h2v1h-2zM32 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM14 9h2v1h-2zM18 9h7v1h-7zM26 9h2v1h-2zM29 9h4v1h-4zM1 10h3v1h-3zM6 10h4v1h-4zM13 10h4v1h-4zM18 10h1v1h-1zM20 10h2v1h-2zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h2v1h-2zM1 11h2v1h-2zM4 11h2v1h-2zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM21 11h4v1h-4zM28 11h3v1h-3zM6 12h1v1h-1zM8 12h3v1h-3zM16 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM24 12h2v1h-2zM27 12h3v1h-3zM31 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM7 13h2v1h-2zM10 13h3v1h-3zM14 13h1v1h-1zM16 13h2v1h-2zM20 13h4v1h-4zM26 13h1v1h-1zM30 13h3v1h-3zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h3v1h-3zM11 14h1v1h-1zM13 14h1v1h-1zM16 14h4v1h-4zM25 14h2v1h-2zM28 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h2v1h-2zM16 15h6v1h-6zM25 15h3v1h-3zM29 15h2v1h-2zM0 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM14 16h2v1h-2zM19 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h2v1h-2zM32 16h1v1h-1zM1 17h1v1h-1zM4 17h2v1h-2zM7 17h1v1h-1zM10 17h4v1h-4zM16 17h6v1h-6zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM0 18h2v1h-2zM3 18h2v1h-2zM6 18h5v1h-5zM12 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM20 18h2v1h-2zM27 18h2v1h-2zM30 18h2v1h-2zM2 19h4v1h-4zM7 19h3v1h-3zM11 19h3v1h-3zM15 19h2v1h-2zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h3v1h-3zM27 19h5v1h-5zM0 20h2v1h-2zM5 20h2v1h-2zM9 20h1v1h-1zM11 20h1v1h-1zM13 20h2v1h-2zM16 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM28 20h2v1h-2zM31 20h2v1h-2zM0 21h1v1h-1zM4 21h2v1h-2zM7 21h3v1h-3zM11 21h2v1h-2zM16 21h2v1h-2zM21 21h3v1h-3zM26 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h3v1h-3zM8 22h3v1h-3zM12 22h4v1h-4zM17 22h1v1h-1zM21 22h2v1h-2zM25 22h1v1h-1zM28 22h4v1h-4zM0 23h1v1h-1zM2 23h2v1h-2zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h2v1h-2zM21 23h3v1h-3zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h3v1h-3zM0 24h1v1h-1zM3 24h6v1h-6zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h6v1h-6zM32 24h1v1h-1zM8 25h5v1h-5zM14 25h1v1h-1zM16 25h1v1h-1zM19 25h3v1h-3zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM8 26h4v1h-4zM14 26h1v1h-1zM16 26h3v1h-3zM20 26h2v1h-2zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h6v1h-6zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h2v1h-2zM23 27h2v1h-2zM28 27h3v1h-3zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h3v1h-3zM15 28h2v1h-2zM18 28h2v1h-2zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h4v1h-4zM13 29h3v1h-3zM17 29h1v1h-1zM21 29h1v1h-1zM24 29h2v1h-2zM28 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h3v1h-3zM14 30h4v1h-4zM20 30h2v1h-2zM24 30h4v1h-4zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h2v1h-2zM12 31h5v1h-5zM19 31h5v1h-5zM25 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM9 32h3v1h-3zM17 32h3v1h-3zM23 32h2v1h-2zM26 32h2v1h-2zM29 32h1v1h-1zM31 32h1v1h-1z"/>
+  <path id="qr-hosp" fill="#0a2233" d="M0 0h7v1h-7zM8 0h3v1h-3zM12 0h2v1h-2zM17 0h3v1h-3zM21 0h3v1h-3zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM14 1h2v1h-2zM18 1h1v1h-1zM23 1h2v1h-2zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h3v1h-3zM15 3h1v1h-1zM17 3h2v1h-2zM20 3h1v1h-1zM22 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM18 4h4v1h-4zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM15 5h1v1h-1zM18 5h2v1h-2zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM10 7h4v1h-4zM15 7h1v1h-1zM17 7h2v1h-2zM21 7h2v1h-2zM1 8h1v1h-1zM3 8h1v1h-1zM5 8h4v1h-4zM14 8h2v1h-2zM21 8h1v1h-1zM23 8h5v1h-5zM29 8h2v1h-2zM32 8h1v1h-1zM0 9h1v1h-1zM2 9h4v1h-4zM9 9h1v1h-1zM11 9h4v1h-4zM16 9h3v1h-3zM20 9h2v1h-2zM25 9h3v1h-3zM32 9h1v1h-1zM4 10h1v1h-1zM6 10h2v1h-2zM10 10h1v1h-1zM15 10h2v1h-2zM18 10h2v1h-2zM25 10h1v1h-1zM27 10h2v1h-2zM30 10h1v1h-1zM32 10h1v1h-1zM3 11h2v1h-2zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h6v1h-6zM25 11h2v1h-2zM28 11h2v1h-2zM31 11h2v1h-2zM1 12h1v1h-1zM3 12h2v1h-2zM6 12h1v1h-1zM10 12h2v1h-2zM14 12h2v1h-2zM18 12h1v1h-1zM20 12h2v1h-2zM24 12h3v1h-3zM29 12h1v1h-1zM31 12h2v1h-2zM1 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h2v1h-2zM31 13h2v1h-2zM1 14h1v1h-1zM4 14h8v1h-8zM13 14h2v1h-2zM16 14h4v1h-4zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM1 15h2v1h-2zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h3v1h-3zM18 15h1v1h-1zM20 15h5v1h-5zM26 15h2v1h-2zM31 15h1v1h-1zM0 16h4v1h-4zM5 16h3v1h-3zM9 16h2v1h-2zM12 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h3v1h-3zM26 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h3v1h-3zM16 17h2v1h-2zM21 17h5v1h-5zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM1 18h3v1h-3zM6 18h1v1h-1zM8 18h2v1h-2zM13 18h3v1h-3zM17 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM26 18h1v1h-1zM30 18h3v1h-3zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM11 19h2v1h-2zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h3v1h-3zM25 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM0 20h5v1h-5zM6 20h2v1h-2zM9 20h2v1h-2zM12 20h3v1h-3zM16 20h3v1h-3zM21 20h1v1h-1zM23 20h2v1h-2zM27 20h1v1h-1zM31 20h2v1h-2zM2 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h3v1h-3zM18 21h2v1h-2zM21 21h2v1h-2zM24 21h3v1h-3zM29 21h4v1h-4zM0 22h2v1h-2zM3 22h2v1h-2zM6 22h1v1h-1zM8 22h3v1h-3zM14 22h1v1h-1zM18 22h4v1h-4zM26 22h5v1h-5zM32 22h1v1h-1zM1 23h2v1h-2zM8 23h3v1h-3zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h6v1h-6zM26 23h2v1h-2zM29 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h2v1h-2zM5 24h2v1h-2zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h2v1h-2zM17 24h2v1h-2zM21 24h1v1h-1zM24 24h6v1h-6zM8 25h4v1h-4zM13 25h2v1h-2zM17 25h1v1h-1zM19 25h3v1h-3zM24 25h1v1h-1zM28 25h2v1h-2zM32 25h1v1h-1zM0 26h7v1h-7zM8 26h2v1h-2zM11 26h1v1h-1zM14 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h3v1h-3zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h3v1h-3zM17 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h2v1h-2zM20 28h2v1h-2zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h3v1h-3zM15 29h1v1h-1zM18 29h4v1h-4zM26 29h1v1h-1zM28 29h1v1h-1zM31 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM14 30h2v1h-2zM22 30h1v1h-1zM24 30h2v1h-2zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h5v1h-5zM16 31h2v1h-2zM19 31h4v1h-4zM24 31h3v1h-3zM0 32h7v1h-7zM9 32h2v1h-2zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM31 32h1v1h-1z"/>
+  <path id="qr-crit" fill="#0a2233" d="M0 0h7v1h-7zM9 0h4v1h-4zM18 0h6v1h-6zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h2v1h-2zM13 1h3v1h-3zM17 1h1v1h-1zM20 1h1v1h-1zM23 1h2v1h-2zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h2v1h-2zM20 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM12 3h3v1h-3zM16 3h3v1h-3zM20 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h2v1h-2zM17 4h1v1h-1zM19 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h2v1h-2zM14 5h1v1h-1zM18 5h2v1h-2zM21 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM12 7h2v1h-2zM15 7h4v1h-4zM20 7h1v1h-1zM23 7h1v1h-1zM1 8h3v1h-3zM5 8h2v1h-2zM10 8h3v1h-3zM14 8h1v1h-1zM17 8h3v1h-3zM21 8h1v1h-1zM23 8h1v1h-1zM30 8h2v1h-2zM1 9h3v1h-3zM9 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h2v1h-2zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM0 10h2v1h-2zM3 10h2v1h-2zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h5v1h-5zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h3v1h-3zM26 10h4v1h-4zM31 10h2v1h-2zM2 11h2v1h-2zM5 11h1v1h-1zM11 11h6v1h-6zM18 11h3v1h-3zM22 11h1v1h-1zM24 11h4v1h-4zM29 11h1v1h-1zM31 11h2v1h-2zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h3v1h-3zM12 12h4v1h-4zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h2v1h-2zM28 12h2v1h-2zM31 12h2v1h-2zM0 13h4v1h-4zM10 13h1v1h-1zM12 13h2v1h-2zM19 13h1v1h-1zM21 13h2v1h-2zM24 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h2v1h-2zM15 14h1v1h-1zM19 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h3v1h-3zM3 15h3v1h-3zM10 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM21 15h6v1h-6zM29 15h2v1h-2zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h2v1h-2zM14 16h1v1h-1zM17 16h2v1h-2zM20 16h7v1h-7zM28 16h3v1h-3zM4 17h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h5v1h-5zM28 17h2v1h-2zM31 17h2v1h-2zM1 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM17 18h1v1h-1zM22 18h1v1h-1zM26 18h3v1h-3zM30 18h2v1h-2zM0 19h6v1h-6zM9 19h6v1h-6zM17 19h4v1h-4zM22 19h2v1h-2zM25 19h2v1h-2zM28 19h1v1h-1zM31 19h2v1h-2zM1 20h1v1h-1zM3 20h2v1h-2zM6 20h1v1h-1zM8 20h4v1h-4zM14 20h2v1h-2zM19 20h1v1h-1zM21 20h1v1h-1zM23 20h2v1h-2zM29 20h2v1h-2zM0 21h2v1h-2zM3 21h1v1h-1zM5 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM17 21h4v1h-4zM23 21h1v1h-1zM25 21h2v1h-2zM32 21h1v1h-1zM4 22h4v1h-4zM9 22h1v1h-1zM12 22h2v1h-2zM20 22h5v1h-5zM26 22h2v1h-2zM31 22h2v1h-2zM1 23h3v1h-3zM5 23h1v1h-1zM11 23h1v1h-1zM13 23h3v1h-3zM18 23h1v1h-1zM20 23h1v1h-1zM23 23h1v1h-1zM26 23h2v1h-2zM29 23h1v1h-1zM31 23h2v1h-2zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h3v1h-3zM9 24h3v1h-3zM16 24h5v1h-5zM22 24h1v1h-1zM24 24h5v1h-5zM31 24h2v1h-2zM8 25h1v1h-1zM14 25h6v1h-6zM22 25h3v1h-3zM28 25h2v1h-2zM0 26h7v1h-7zM10 26h4v1h-4zM16 26h2v1h-2zM19 26h2v1h-2zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM11 27h2v1h-2zM14 27h1v1h-1zM18 27h1v1h-1zM20 27h5v1h-5zM28 27h3v1h-3zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM9 28h1v1h-1zM13 28h1v1h-1zM16 28h13v1h-13zM30 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h3v1h-3zM22 29h1v1h-1zM24 29h1v1h-1zM27 29h1v1h-1zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h2v1h-2zM11 30h1v1h-1zM14 30h3v1h-3zM18 30h1v1h-1zM24 30h4v1h-4zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h2v1h-2zM16 31h5v1h-5zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h4v1h-4zM32 31h1v1h-1zM0 32h7v1h-7zM9 32h2v1h-2zM12 32h1v1h-1zM15 32h2v1h-2zM19 32h1v1h-1zM21 32h3v1h-3zM25 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z"/>
+</defs></svg>
+
+<script src="presentacion/presentacion.js"></script>
+</body>
+</html>
