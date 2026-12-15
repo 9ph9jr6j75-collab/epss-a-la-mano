@@ -27,7 +27,7 @@ function references(input){
 }
 const expected=references('D50');
 test('Referencias de D50 verificadas',()=>assert.equal(expected.length,hospital?6:7));
-for(const input of ['CIE 10 D50','CIE-10  D50','CIE10 D50','CIE-10D50','CIE10D50','CIE 10D50','cie\u00a010\tD50']){
+for(const input of ['CIE-10:D50','CIE-10: D50','cie 10 :  d50','CIE 10 D50','CIE-10  D50','CIE10 D50','CIE-10D50','CIE10D50','CIE 10D50','cie\u00a010\tD50']){
  test(input,()=>assert.deepEqual(references(input),expected));
 }
 test('La búsqueda conserva el apartado en la estrella y en la apertura de cada tarjeta',()=>{
@@ -101,4 +101,25 @@ test('La instalación aprovecha la primera carga solo en su propia edición',asy
   }
   assert.deepEqual(deleted,[first]);
  }
+});
+
+// A01 evalúa las tarjetas que se pintan en la portada, no el contador analítico.
+test('DM2 en el inicio muestra los 21 indicadores sin duplicar ediciones',()=>{
+ const slots=new Map();
+ const get=s=>{
+  if(!slots.has(s))slots.set(s,{value:'',addEventListener(){},setAttribute(){},classList:{toggle(){}}});
+  return slots.get(s);
+ };
+ const home=vm.createContext({catalog,mr:JSON.parse(read('assets/mr.json')).currentSet,
+  navigator:{},localStorage:{getItem(){return null;}},window:{addEventListener(){}},
+  document:{addEventListener(){},querySelector:get,querySelectorAll:()=>[]}});
+ vm.runInContext(app.replace(/\ninit\(\);\s*$/,'\n'),home);
+ vm.runInContext('all=catalog.items; archived=catalog.archivedItems; mrSet=mr; mrByFamily=new Map(mr.items.map(x=>[x.family,x]))',home);
+ get('#search').value='DM2';
+ vm.runInContext('renderCatalog()',home);
+ const ids=Array.from(get('#cards').innerHTML.matchAll(/data-open="([^"]+)"/g),m=>m[1]);
+ assert.equal(ids.length,21);
+ assert.equal(new Set(ids).size,21);
+ assert.ok(ids.includes('06-01-2.1')&&!ids.includes('06-01-2.0'));
+ assert.equal(get('#result-count').textContent,'21 indicadores');
 });

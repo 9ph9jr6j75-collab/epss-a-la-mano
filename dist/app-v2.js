@@ -129,7 +129,7 @@ function wordMatch(field,t) {
 }
 function parseQuery(value) {
   const raw=cleanCode(value);
-  const parts=raw.replace(/^(?:C[ÓO]DIGO\s+|INDICADOR\s+|CIE[\s-]*10\s*|EPSS\s+)+(?=[A-Z]?\d{2})/,'').split(/\s+/).filter(Boolean);
+  const parts=raw.replace(/^(?:C[ÓO]DIGO\s+|INDICADOR\s+|CIE[\s-]*10\s*(?::\s*)?|EPSS\s+)+(?=[A-Z]?\d{2})/,'').split(/\s+/).filter(Boolean);
   const id=parts.find(t=>asIndicator(t)||/^\d{5,}[A-Z]?$/.test(t));
   const rest=parts.filter(t=>t!==id);
   if(!id&&raw.includes('-')&&cieParts(raw).every(part=>part.length<=2&&part.every(Boolean)))return {raw,cie:raw,terms:[]};
@@ -304,17 +304,29 @@ function resetSearch(keepText=false){
     activeHospital='all';$('#hospital-filter').value='all';$('#service-filter').value='';
   }
 }
-function renderMatches(q){
+// La pantalla inicial muestra MR cuando no hay texto. Durante una búsqueda
+// solo se restringe a MR si la persona eligió esa sección explícitamente.
+let onlyMR=false;
+function renderMatches(q,combined=false){
   const pool=[...all,...archived].map(item=>({item,rank:rankItem(item,q)})).filter(x=>isFinite(x.rank));
   const entries=pool.filter(x=>fitsFilters(x.item));
   const sections=searchSections.map(([view,label])=>({view,label,list:entries.filter(x=>belongs(x.item,view))}));
-  const current=sections.find(s=>s.view===activeView),results=current.list;
+  const selected=combined?'todas':activeView;
   const nav=$('#search-scopes');
   // Un resultado en otra sección también responde a la búsqueda. No duplicar MR.
   // Una ficha archivada vinculada a su reemplazo cuenta una sola vez entre períodos.
   const resultKey=item=>item.historical&&item.replacedBy?item.replacedBy:item.id;
-  const found=new Set(sections.flatMap(s=>s.list.map(x=>resultKey(x.item))));
-  if(q.id)for(const x of entries)if(x.item.historical&&codeRank(x.item,q.id)<Infinity)found.add(resultKey(x.item));
+  // Una sola colección determina tanto las tarjetas visibles como el contador.
+  // Dar prioridad a la ficha vigente, salvo si se pidió un código histórico.
+  const found=new Map();
+  for(const section of sections)for(const entry of section.list){
+    const key=resultKey(entry.item);
+    if(!found.has(key)||!entry.item.historical)found.set(key,entry);
+  }
+  if(q.id)for(const entry of entries){
+    if(entry.item.historical&&codeRank(entry.item,q.id)<Infinity)found.set(resultKey(entry.item),entry);
+  }
+  const results=combined?[...found.values()]:sections.find(s=>s.view===activeView).list;
   usage.results.search=found.size;
   const cieLink=$('.search-codes-link');
   if(cieLink){
@@ -341,13 +353,14 @@ function renderMatches(q){
     }
   }
   if(q.raw&&!q.id&&sections[0].list.some(({item})=>item.historical&&item.replacedBy)){
-    extra+='<div class="version-match">La MR conserva la ficha del período 2026. Para consultar la edición de 2027, elija Evaluación.</div>';
+    extra+='<div class="version-match">Para consultar las fichas históricas de la Medida Resumen, elija MR 2026.</div>';
   }
   if(q.raw&&!sections.some(section=>section.list.length)&&!extra)extra+=suggestion(q);
   if(filters&&pool.length!==entries.length){
     extra+='<button type="button" class="scope-reset" data-relax>Quitar filtros y conservar la búsqueda</button>';
   }
-  nav.innerHTML=nav.hidden?'':sections.map(s=>'<button type="button" data-result-view="'+s.view+'" aria-pressed="'+(s.view===activeView)+'">'+s.label+' <b>'+s.list.length+'</b></button>').join('')+extra;
+  const tabs=q.raw?[{view:'todas',label:'Todas',list:[...found.values()]},...sections]:sections;
+  nav.innerHTML=nav.hidden?'':tabs.map(s=>'<button type="button" data-result-view="'+s.view+'" aria-pressed="'+(s.view===selected)+'">'+s.label+' <b>'+s.list.length+'</b></button>').join('')+extra;
   const order=$('#sort-filter').value;
   const sortBy=(a,b)=>order==='name'?a.title.localeCompare(b.title,'es'):order==='updates'?
     (b.changes?.length||0)-(a.changes?.length||0)||a.id.localeCompare(b.id):
@@ -363,6 +376,8 @@ function emptyResults(others){
     '</p>'+jump+' <button type="button" class="btn ghost" data-reset>Limpiar búsqueda y filtros</button></div>';
 }
 function jumpSection(next) {
+  onlyMR=next==='mr';
+  if(next==='todas')next='mr';
   const dest=next==='codigos'?'#code-search':'#search';
   if(activeView==='codigos'&&next!=='codigos'){
     resetSearch();$('#search').value=$('#code-search').value;
@@ -567,25 +582,35 @@ function restoreBookmarks(){
  favorites=keys(favorites);
  recent=[...keys(recent)].slice(0,8);
 }
-function card(item,q=null){
+function card(item,q=null,combined=false){
  const key=bookmarkKey(item,q?.id);
- const ref=activeView==='mr'&&!!mrMembership(item),fav=favorites.has(key);
+ const ref=!combined&&activeView==='mr'&&!!mrMembership(item),fav=favorites.has(key);
  return `<article class="ficha-card ${item.kind==='complementary'?'complementary-card':'principal-card'} ${ref?'mr-card':''}" data-id="${esc(key)}" data-family="${esc(item.categoryId)}" style="--topic:${COLOR[item.categoryId]||'#536875'};--topic-tint:${TINT[item.categoryId]||'#EEF3F5'}"><div class="card-top"><span class="code">${esc(codesLabel(item,q?.id,true))}</span><button class="favorite-btn ${fav?'saved':''}" data-favorite="${esc(key)}" aria-label="${fav?'Quitar de':'Guardar en'} favoritas: ${esc(item.title)}" aria-pressed="${fav}">${svg('star')}</button></div><span class="card-type-label">${item.kind==='evaluation'?'INDICADOR DE EVALUACIÓN':'COMPLEMENTARIO · APOYO'}</span><div class="card-badges">${mrBadge(item)}${statusPill(item)}${item.historical?'<span class="pill">Histórica, edición anterior a 2027</span>':''}</div><span class="topic-label"><span class="topic-dot"></span>${esc(item.category)}</span><h3><button type="button" class="card-title-button" data-open="${esc(key)}">${esc(item.title)}</button></h3>${badgeForResult(item,q)}<p>${esc(short(item.population||item.requiredActions))}</p>${item.changes?.length?`<span class="change-pill">${svg('refresh')} Modificación incorporada</span>`:''}<div class="card-footer"><div><span class="meta-label">${item.kind==='evaluation'?'META DE LA FICHA PUBLICADA':'USO EN LA CONSULTA'}</span><span class="meta-value">${esc(item.kind==='evaluation'?short(item.target||'Consultar ficha',90):'Análisis y seguimiento')}</span></div><span class="card-open">${svg('arrow')}</span></div></article>`;
 }
 function renderTopics(){const ids=Object.keys(categories).sort().filter(id=>all.some(x=>x.categoryId===id));$('#side-topics').innerHTML=ids.map(id=>`<button data-topic="${id}"><span class="topic-dot" style="--topic:${COLOR[id]}"></span>${esc(categories[id])}</button>`).join('');$('#topic-chips').innerHTML='<button class="chip active" data-topic="all">Todos los temas</button>'+ids.map(id=>`<button class="chip" data-topic="${id}" style="--topic:${COLOR[id]};--topic-tint:${TINT[id]}">${esc(categories[id])}</button>`).join('');}
 function renderCatalog(){
- if(!isCatalog())return;const isMR=activeView==='mr',isComp=activeView==='complementarios';
+ if(!isCatalog())return;
+ const q=parseQuery($('#search').value);
+ const combined=activeView==='mr'&&!onlyMR&&!!q.raw;
+ const isMR=activeView==='mr'&&!combined,isComp=activeView==='complementarios';
+ markView(combined?'todas':activeView);
  $('#mr-explanation').classList.toggle('hidden',!isMR);
+ if(combined){
+  $('#catalog-eyebrow').textContent='ÁREAS DE SALUD';
+  $('#catalog-title').textContent='Todas las secciones';
+  $('#catalog-intro').textContent='Busque en todo el catálogo o seleccione una sección para limitar los resultados.';
+  $('#catalog-status').innerHTML=svg('info')+'<div><b>Una ficha por indicador.</b><p>Si coinciden dos ediciones se muestra la vigente. Las fichas históricas se identifican por su código.</p></div>';
+ }else{
  $('#catalog-eyebrow').textContent=isMR?'PRIORIDAD DE CONSULTA':isComp?'APOYO AL ANÁLISIS':'ÁREAS DE SALUD';
  $('#catalog-title').textContent=isMR?'Medida Resumen':isComp?'Indicadores complementarios':'Indicadores de evaluación';
  $('#catalog-intro').textContent=isMR?'Consulte los indicadores de la referencia MR disponible y abra la ficha que necesita.':isComp?'Consulte los indicadores de apoyo cuando los necesite, con sus fuentes y criterios.':'Encuentre qué se evalúa y cómo debe quedar registrado en cada ficha publicada.';
  $('#catalog-status').innerHTML=isMR?`${svg('calendar')}<div><b>${mrSet.items.length} indicadores de referencia MR · 2026.</b><p>${esc(mrSet.referenceLabel)}. Las incorporaciones se identifican en cada ficha.</p></div>`:`${svg(isComp?'file':'check')}<div><b>${isComp?'Complementarios separados de la evaluación.':'Fichas técnicas EPSS 2024-2028.'}</b><p>${isComp?'Aportan contexto para el seguimiento; su presencia no los convierte en miembros de la MR.':'Consulta del diseño aplicable para 2027. Revise el código, el ámbito y la versión de cada ficha.'}</p></div>`;
- const q=parseQuery($('#search').value);
- const {list:result,others}=renderMatches(q);
+ }
+ const {list:result,others}=renderMatches(q,combined);
 
- $('#results-heading').textContent=isMR?'Indicadores MR · I y II trimestre 2026':isComp?'Complementarios por tema':'Fichas de evaluación';
+ $('#results-heading').textContent=combined?'Resultados de todas las secciones':isMR?'Indicadores MR · I y II trimestre 2026':isComp?'Complementarios por tema':'Fichas de evaluación';
  $('#result-count').textContent=`${result.length} ${result.length===1?'indicador':'indicadores'}${activeTopic!=='all'?' · '+categories[activeTopic]:''}`;
- $('#cards').innerHTML=result.length?result.map(item=>card(item,q)).join(''):emptyResults(others);
+ $('#cards').innerHTML=result.length?result.map(item=>card(item,q,combined)).join(''):emptyResults(others);
  highlightTerms('#cards .ficha-card h3,#cards .ficha-card > p',q);
  usage.refresh();
  $$('[data-topic]').forEach(b=>b.classList.toggle('active',b.dataset.topic===activeTopic));
@@ -730,7 +755,10 @@ function openFicha(id,opt={}){
 }
 function setDetailMode(mode){detailMode=mode==='full'?'full':'resumen';$('#detail-summary').classList.toggle('hidden',detailMode==='full');$('#detail-full').classList.toggle('hidden',detailMode!=='full');$$('[data-detail-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.detailMode===detailMode);b.setAttribute('aria-pressed',String(b.dataset.detailMode===detailMode));});$('#detail-'+(detailMode==='full'?'full':'summary')).scrollIntoView({block:'start',behavior:'instant'});track('read_mode',{indicator:activeId,mode:detailMode});}
 
-function setView(view,opt={}){if(view==='explorar')view='evaluacion';if(!['mr','evaluacion','complementarios','codigos','favoritas','cambios','actualizacion-2027','fuentes'].includes(view))view='mr';if(activeId)closeDetail(true);activeView=view;$('#edition-strip').classList.toggle('hidden',view==='actualizacion-2027');$$('.view').forEach(el=>el.classList.toggle('hidden',el.id!==('view-'+(isCatalog()?'explorar':view))));$$('[data-view]').forEach(el=>{el.classList.toggle('active',el.dataset.view===view);if(el.closest('nav'))el.setAttribute('aria-current',el.dataset.view===view?'page':'false');});if(!opt.noHash)history.replaceState(null,'','#'+view);if(isCatalog())renderCatalog();if(view==='favoritas')renderFavorites();if(view==='codigos')renderCodes();if(!opt.noScroll)window.scrollTo({top:0,behavior:'instant'});if(!opt.noAnalytics){analyticsPage();track('section_view',{section:view});}}
+function markView(view){
+ $$('[data-view]').forEach(el=>{el.classList.toggle('active',el.dataset.view===view);if(el.closest('nav'))el.setAttribute('aria-current',el.dataset.view===view?'page':'false');});
+}
+function setView(view,opt={}){if(view==='explorar')view='evaluacion';if(!['mr','evaluacion','complementarios','codigos','favoritas','cambios','actualizacion-2027','fuentes'].includes(view))view='mr';if(activeId)closeDetail(true);activeView=view;$('#edition-strip').classList.toggle('hidden',view==='actualizacion-2027');$$('.view').forEach(el=>el.classList.toggle('hidden',el.id!==('view-'+(isCatalog()?'explorar':view))));markView(view);if(!opt.noHash)history.replaceState(null,'','#'+view);if(isCatalog())renderCatalog();if(view==='favoritas')renderFavorites();if(view==='codigos')renderCodes();if(!opt.noScroll)window.scrollTo({top:0,behavior:'instant'});if(!opt.noAnalytics){analyticsPage();track('section_view',{section:view});}}
 // El historial conserva el panel de origen. La búsqueda libre nunca se copia en
 // la URL ni se transmite como dato de navegación.
 const linkId=(item,selectedCode)=>selectedCode&&officialCodes(item).length>1?selectedCode:item.id;
@@ -830,7 +858,7 @@ async function requestInstall(){
 // En una instalación limpia la página ya recibió los JSON de esta edición.
 // Entregar una copia temporal al instalador antes de registrar el servicio.
 // No intervenir en actualizaciones ni en la caché de una edición activa.
-const INITIAL_CACHE='inicio:epss-dripssha-20261214-r3';
+const INITIAL_CACHE='inicio:epss-dripssha-20261214-r4';
 function firstCopies(responses){
  if(!navigator.serviceWorker||navigator.serviceWorker.controller||!('caches' in window))return [];
  return responses.filter(r=>r.status===200&&!r.redirected).map(r=>r.clone());
@@ -919,7 +947,7 @@ document.addEventListener('click',async e=>{
  if(el.hasAttribute('data-relax')){resetSearch(true);renderCatalog();$('#search').focus({preventScroll:true});return;}
  if(el.dataset.view){
    if(el.classList.contains('search-codes-link')&&$('#search').value.trim())jumpSection('codigos');
-   else setView(el.dataset.view);
+   else {onlyMR=el.dataset.view==='mr';setView(el.dataset.view);}
    return;
  }
  if(el.dataset.topic){activeTopic=el.dataset.topic;if(!isCatalog())setView('evaluacion');else renderCatalog();return;}
@@ -954,5 +982,5 @@ $('#search').addEventListener('input',renderCatalog);$('#sort-filter').addEventL
 window.addEventListener('hashchange',useHash);window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=isAppInstalled()?null:e;updateInstallButton();});window.addEventListener('appinstalled',()=>{installPrompt=null;syncInstallState();});$('#native-install').addEventListener('click',requestInstall);
 if(installDisplay?.addEventListener)installDisplay.addEventListener('change',syncInstallState);else installDisplay?.addListener?.(syncInstallState);window.addEventListener('pageshow',syncInstallState);document.addEventListener('visibilitychange',syncInstallState);syncInstallState();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#install-modal').classList.contains('hidden'))closeInstall();else if(activeId)closeDetail();}if(e.key==='/'&&!e.target.matches('input,textarea,select')&&!document.body.classList.contains('modal-open')){e.preventDefault();if(!isCatalog())setView('evaluacion');$('#search').focus();}if(e.key==='Tab'&&document.body.classList.contains('modal-open')){const modal=!$('#install-modal').classList.contains('hidden')?$('#install-modal'):$('#detail-modal'),n=[...modal.querySelectorAll('button,a[href],input,select,summary,[tabindex="0"]')].filter(el=>!el.hidden&&!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');if(!n.length)return;if(!modal.contains(document.activeElement)){e.preventDefault();n[0].focus();return;}if(e.shiftKey&&document.activeElement===n[0]){e.preventDefault();n.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===n.at(-1)){e.preventDefault();n[0].focus();}}});
-async function init(){fillIcons();try{const res=await Promise.all([fetch('assets/catalogo.json?v=20261214-r3',{cache:'no-cache'}),fetch('assets/mr.json?v=20261214-r3',{cache:'no-cache'})]);if(res.some(r=>!r.ok))throw Error('No se pudo cargar el catálogo.');const copies=firstCopies(res);const [c,m]=await Promise.all(res.map(r=>r.json()));all=c.items;archived=c.archivedItems||[];categories=c.categories;documents=c.documents;window.EPSSDocumentViewer?.setCatalog?.(documents);docById=new Map(documents.map(d=>[d.id,d]));mrSet=m.currentSet||{};historicalSet=m.historicalSets?.[0]||{};mrByFamily=new Map((mrSet.items||[]).map(x=>[x.family,x]));mrHistoryByFamily=new Map((historicalSet.items||[]).map(x=>[x.family,x]));mrPendingByFamily=new Map((mrSet.pendingParticipation||[]).map(x=>[x.family,x]));restoreBookmarks();codeEntries=all.flatMap(item=>(item.cie10||[]).map(e=>({...e,itemId:item.id,itemCode:item.code||'',itemTitle:item.title,categoryId:item.categoryId})));$('#count-mr').textContent=String(mrSet.items?.length||0);$('#count-mr').title='Referencia I y II trimestre 2026: '+mrSet.items.length+' indicadores';$('#count-evaluation').textContent=all.filter(x=>x.kind==='evaluation').length;$('#count-complementary').textContent=all.filter(x=>x.kind==='complementary').length;$('#total-side').textContent=all.filter(x=>x.kind==='evaluation').length;$('#mr-explanation .mr-explanation-body').innerHTML=`<p>La MR combina resultados y metas alcanzadas. El informe anual 2025 describe una suma de porcentajes, con cada resultado limitado a un máximo de 100 %, multiplicada por la proporción de metas cumplidas.</p><div class="mr-formula"><span>MR</span><span>=</span><span>Suma de resultados</span><span>×</span><span class="fraction"><span>Metas alcanzadas</span><span>Total de metas evaluadas</span></span></div><p class="small-text">La referencia de consulta de esta edición corresponde al I y II trimestre de 2026, con 24 indicadores. Las metas y los requisitos se consultan en cada ficha.</p><a class="source-link" href="assets/informe-epss-pna-2025.pdf#page=205" target="_blank" rel="noopener">${svg('file')}Metodología general · informe anual 2025, anexo 12.1</a>`;enableSearch();renderTopics();renderFavorites();renderCodes();renderChanges();renderSources();useHash();offline(copies);analytics();}catch(e){$('#cards').innerHTML=`<div class="empty-state"><h2>No se pudo abrir el catálogo</h2><p>Revise la conexión y vuelva a intentarlo. Los archivos guardados se conservan.</p><button class="btn" id="retry-catalog" type="button">Reintentar</button></div>`;$('#retry-catalog')?.addEventListener('click',()=>location.reload());$('#catalog-status').innerHTML=`${svg('info')}<div>El contenido no está disponible en esta sesión. No se muestran contadores ni fichas incompletas.</div>`;}}
+async function init(){fillIcons();try{const res=await Promise.all([fetch('assets/catalogo.json?v=20261214-r4',{cache:'no-cache'}),fetch('assets/mr.json?v=20261214-r4',{cache:'no-cache'})]);if(res.some(r=>!r.ok))throw Error('No se pudo cargar el catálogo.');const copies=firstCopies(res);const [c,m]=await Promise.all(res.map(r=>r.json()));all=c.items;archived=c.archivedItems||[];categories=c.categories;documents=c.documents;window.EPSSDocumentViewer?.setCatalog?.(documents);docById=new Map(documents.map(d=>[d.id,d]));mrSet=m.currentSet||{};historicalSet=m.historicalSets?.[0]||{};mrByFamily=new Map((mrSet.items||[]).map(x=>[x.family,x]));mrHistoryByFamily=new Map((historicalSet.items||[]).map(x=>[x.family,x]));mrPendingByFamily=new Map((mrSet.pendingParticipation||[]).map(x=>[x.family,x]));restoreBookmarks();codeEntries=all.flatMap(item=>(item.cie10||[]).map(e=>({...e,itemId:item.id,itemCode:item.code||'',itemTitle:item.title,categoryId:item.categoryId})));$('#count-mr').textContent=String(mrSet.items?.length||0);$('#count-mr').title='Referencia I y II trimestre 2026: '+mrSet.items.length+' indicadores';$('#count-evaluation').textContent=all.filter(x=>x.kind==='evaluation').length;$('#count-complementary').textContent=all.filter(x=>x.kind==='complementary').length;$('#total-side').textContent=all.filter(x=>x.kind==='evaluation').length;$('#mr-explanation .mr-explanation-body').innerHTML=`<p>La MR combina resultados y metas alcanzadas. El informe anual 2025 describe una suma de porcentajes, con cada resultado limitado a un máximo de 100 %, multiplicada por la proporción de metas cumplidas.</p><div class="mr-formula"><span>MR</span><span>=</span><span>Suma de resultados</span><span>×</span><span class="fraction"><span>Metas alcanzadas</span><span>Total de metas evaluadas</span></span></div><p class="small-text">La referencia de consulta de esta edición corresponde al I y II trimestre de 2026, con 24 indicadores. Las metas y los requisitos se consultan en cada ficha.</p><a class="source-link" href="assets/informe-epss-pna-2025.pdf#page=205" target="_blank" rel="noopener">${svg('file')}Metodología general · informe anual 2025, anexo 12.1</a>`;enableSearch();renderTopics();renderFavorites();renderCodes();renderChanges();renderSources();useHash();offline(copies);analytics();}catch(e){$('#cards').innerHTML=`<div class="empty-state"><h2>No se pudo abrir el catálogo</h2><p>Revise la conexión y vuelva a intentarlo. Los archivos guardados se conservan.</p><button class="btn" id="retry-catalog" type="button">Reintentar</button></div>`;$('#retry-catalog')?.addEventListener('click',()=>location.reload());$('#catalog-status').innerHTML=`${svg('info')}<div>El contenido no está disponible en esta sesión. No se muestran contadores ni fichas incompletas.</div>`;}}
 init();
