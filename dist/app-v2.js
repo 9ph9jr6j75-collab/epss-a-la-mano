@@ -74,7 +74,22 @@ const cieParts = code => cleanCode(code).split(/\s*(?:;|,|\/|\bY\b)\s*/).map(p=>
 function cieRank(code,query) {
   if(cleanCode(code)===cleanCode(query))return 0;
   const q=cieToken(query);
-  if(!q)return cleanCode(code).split(/\s*;\s*/).includes(cleanCode(query))?0:Infinity;
+  if(!q){
+    // Un intervalo solicitado puede cortar otro intervalo o incluir un código individual.
+    // Solo se comparan las referencias explícitas de la misma letra del catálogo.
+    const parts=cieParts(query);
+    if(parts.length!==1||parts[0].length!==2)return Infinity;
+    const [from,to]=parts[0];
+    if(!from||!to||from.letter!==to.letter||from.suffix==='X'||to.suffix==='X')return Infinity;
+    const limit=to.n+(to.suffix?0:99);
+    if(from.n>limit)return Infinity;
+    for(const [start,end=start] of cieParts(code)){
+      if(!start||!end||from.letter!==start.letter||from.letter!==end.letter)continue;
+      const last=end.n+(!end.suffix||end.suffix==='X'?99:0);
+      if(start.n<=limit&&last>=from.n)return 3;
+    }
+    return Infinity;
+  }
   let best=Infinity;
   for(const [start,end] of cieParts(code)) {
     if(!start||start.letter!==q.letter)continue;
@@ -92,7 +107,7 @@ function cieRank(code,query) {
   }
   return best;
 }
-const cieReason = rank => ['Código exacto','Incluido en el rango de la ficha','Misma familia. Revise la subcategoría en la fuente.'][rank]||'';
+const cieReason = rank => ['Código exacto','Incluido en el rango de la ficha','Misma familia. Revise la subcategoría en la fuente.','La ficha incluye códigos del intervalo consultado. Revise su función.'][rank]||'';
 // A igual precisión, distinga los usos que documentan la atención de los de análisis.
 function ciePriority(entry,query){
   const role=norm(entry.role);
@@ -102,7 +117,9 @@ function ciePriority(entry,query){
 const wordsOf = text => norm(text).replace(/ⅱ/g,'ii').replace(/ⅰ/g,'i').replace(/[^a-z0-9]+/g,' ').trim();
 // Conservar la búsqueda general, pero exigir mención expresa al pedir un tipo.
 // No combinar «diabetes» con «tipo» y una cifra de otro apartado de la ficha.
-const diabetesTypes = text => text.replace(/\b(?:diabetes (?:mellitus )?tipo |dm ?(?:tipo )?)(ii|i|2|1)\b/g,
+const diabetesTypes = text => text
+  .replace(/\bd m(?= ?(?:tipo )?(?:ii?|[12])\b)/g,'dm')
+  .replace(/\b(?:diabetes (?:mellitus )?tipo |dm ?(?:tipo )?)(ii|i|2|1)\b/g,
   (_,type) => type==='1'||type==='i'?'dm1':'dm2');
 const diabetesTerms=['diabetes','diabetico','diabetica','dm1','dm2'];
 const wordAliases=[
@@ -111,8 +128,8 @@ const wordAliases=[
   ['dislipidemia','dislipidemias','lipidemias'],['iam','iamcest','infarto'],
   ['emergencias','urgencias','urgencia','emergencia'],['cirugia','quirurgica','quirurgico'],
   ['infeccion','infecciones'],['reingreso','reingresos'],['posparto','postparto'],
-  ['embarazo','embarazada','embarazadas','prenatal'],
-  ['glicemia','glucemia'],['hemoglobina','hb'],['a1c','hba1c']
+  ['embarazo','embarazada','embarazadas','prenatal','gestante','gestantes'],
+  ['glicemia','glucemia','glicemico','glicemica','glucemico','glucemica','glicemicos','glucemicos'],['hemoglobina','hb'],['a1c','hba1c']
 ];
 const synonyms=new Map(wordAliases.flatMap(group=>group.map(word=>[word,group])));
 function wordMatch(field,t) {
@@ -129,14 +146,35 @@ function wordMatch(field,t) {
 }
 function parseQuery(value) {
   const raw=cleanCode(value);
-  const parts=raw.replace(/^(?:C[ÓO]DIGO\s+|INDICADOR\s+|CIE[\s-]*10\s*(?::\s*)?|EPSS\s+)+(?=[A-Z]?\d{2})/,'').split(/\s+/).filter(Boolean);
+  let input=raw.replace(/^(?:C[ÓO]DIGO\s+|INDICADOR\s+|CIE[\s-]*10\s*(?::\s*)?|EPSS\s+)+(?=[A-Z]?\d{2})/,'');
+  // Reconocer el identificador completo antes de separar las palabras. No unir
+  // los números de un intervalo de edades ni interpretar como cifras sueltas una versión.
+  // Las cifras compactas sin punto se cotejan con todas las claves oficiales.
+  // 090323C representa 09-03-2-3C y no permite deducir dónde va el último guion.
+  if(!/^\d{5,}[A-Z]?(?=\s|$)/.test(input)){
+    input=input.replace(/^(\d{2})[-\s]*(\d{2})[-\s]*(\d+(?:[-\s]+\d+)*)(\.\d+|[A-Z])(?=\s|$)/,
+      (_,a,b,c,d)=>a+'-'+b+'-'+c.replace(/[-\s]+/g,'-')+d);
+  }
+  if(/^[A-Z]\d\d(?:\.?[\dX]{1,2})?(?:-|\s+A\s+)[A-Z]\d\d(?:\.?[\dX]{1,2})?$/.test(input)){
+    return {raw,cie:input,terms:[]};
+  }
+  const plain=wordsOf(input);
+  if(/^(?:\d|tipo ?(?:ii?|[12]))$/.test(plain)){
+    return {raw,terms:[],incomplete:true,type2:/^tipo ?(?:ii|2)$/.test(plain)};
+  }
+  // En una frase sobre una población, «10-19 años» no es la familia de un indicador.
+  if(/\b(?:ANOS|AÑOS|EDAD|SALUD ORAL)\b/.test(input))input=input.replace(/(^|\s)(\d{1,2})-(\d{1,2})(?=\s|$)/g,'$1$2 A $3');
+  const parts=input.split(/\s+/).filter(Boolean);
   const id=parts.find(t=>asIndicator(t)||/^\d{5,}[A-Z]?$/.test(t));
   const rest=parts.filter(t=>t!==id);
-  if(!id&&raw.includes('-')&&cieParts(raw).every(part=>part.length<=2&&part.every(Boolean)))return {raw,cie:raw,terms:[]};
   const cie=rest.find(t=>cieToken(t));
   const text=diabetesTypes(wordsOf(rest.filter(t=>t!==cie).join(' ')))
+    .replace(/\badultos mayores\b/g,'adulto mayor')
+    .replace(/\b(?:c|clostridium) difficile\b/g,'clostridioides difficile')
+    .replace(/\bstemi\b/g,'iamcest')
     .replace(/\b(?:nino[s]? |nina[s]? |bebe[s]? )?menor(?:es)? de (?:1|un) anos?\b/g,'menores de un ano');
-  return {raw,id,cie,terms:text.split(' ').filter(Boolean)};
+  const age=text.match(/\b\d{1,2} a \d{1,2}\b|\b\d{1,2} anos y mas\b/)?.[0];
+  return {raw,id,cie,age,terms:[...new Set(text.split(' ').filter(Boolean))]};
 }
 function cieMatches(entry,q) {
   if(!q.raw)return true;
@@ -165,6 +203,13 @@ function nearWord(a,b) {
 }
 const suggestionWords=new Map();
 function suggestion(q,forCodes=false){
+  // Orientar sin atribuir al indicador un código que la ficha no documenta.
+  const topic=wordsOf(q.raw)==='irc'?'renal':wordsOf(q.raw)==='presion alta'?'hipertensión':'';
+  if(topic){
+    const action=forCodes?'data-search':'data-suggest';
+    const hint='Puede buscar por tema.';
+    return '<div class="search-suggestion">'+hint+' <button type="button" class="text-link" '+action+'="'+esc(topic)+'">'+esc(topic)+'</button></div>';
+  }
   if(q.id||q.cie||q.terms.length!==1||!/^[a-z]{5,28}$/.test(norm(q.raw)))return '';
   if(!suggestionWords.size){
     // Solo términos del catálogo. Conservamos la búsqueda literal y sugerimos al no hallar resultados.
@@ -237,6 +282,11 @@ function rankItem(item,q){
   }
   if(!q.terms.length)return q.id||q.cie?rank:Infinity;
   const {heading,fields,body}=itemIndex(item);
+  if(q.age){
+    const span=heading.match(/\b\d{1,2} a \d{1,2}\b|\b\d{1,2} anos y mas\b/)?.[0];
+    if(span&&span!==q.age)return Infinity;
+    if(!(' '+body+' ').includes(' '+q.age+' '))return Infinity;
+  }
   // En la búsqueda por edad, evitar combinar palabras sueltas de párrafos distintos.
   if(q.terms.join(' ').includes('menores de un ano')&&!/\bmenor(?:es)? de (?:un|1) ano\b/.test(body))return Infinity;
   if(diabetesTypes(heading)===diabetesTypes(wordsOf(q.raw)))return 0;
@@ -314,8 +364,12 @@ function renderMatches(q,combined=false){
   const selected=combined?'todas':activeView;
   const nav=$('#search-scopes');
   // Un resultado en otra sección también responde a la búsqueda. No duplicar MR.
-  // Una ficha archivada vinculada a su reemplazo cuenta una sola vez entre períodos.
-  const resultKey=item=>item.historical&&item.replacedBy?item.replacedBy:item.id;
+  // Solo unificar ediciones de la misma familia. Un indicador nuevo puede
+  // reemplazar a varios indicadores históricos de grupos de edad distintos.
+  const resultKey=item=>{
+    if(!item.historical||!item.replacedBy||!item.family)return item.id;
+    return resolveItem(item.replacedBy)?.family===item.family?item.replacedBy:item.id;
+  };
   // Una sola colección determina tanto las tarjetas visibles como el contador.
   // Dar prioridad a la ficha vigente, salvo si se pidió un código histórico.
   const found=new Map();
@@ -367,12 +421,18 @@ function renderMatches(q,combined=false){
     (HOSPITAL_APP?familySort(a.categoryId,b.categoryId):a.categoryId.localeCompare(b.categoryId))||
       (officialCodes(a)[0]||a.title).localeCompare(officialCodes(b)[0]||b.title,'es',{numeric:true});
   results.sort((a,b)=>a.rank-b.rank||sortBy(a.item,b.item));
-  return {list:results.map(entry=>entry.item),others:sections.filter(s=>s.view!==activeView&&s.list.length)};
+  return {list:results.map(entry=>entry.item),others:sections.filter(s=>s.view!==activeView&&s.list.length),filtered:!!filters};
 }
-function emptyResults(others){
+function emptyResults(others,q,filtered){
   const jump=others.map(s=>'<button type="button" class="btn ghost" data-result-view="'+s.view+'">Ver '+s.list.length+' en '+s.label+'</button>').join(' ');
-  return '<div class="empty-state"><h2>Sin coincidencias en esta sección</h2><p>'+
-    (jump?'Hay resultados en otras secciones. Se conservará su consulta.':'Revise el código o pruebe con otro término. También puede quitar los filtros.')+
+  const hint=jump?'Hay resultados en otras secciones. Se conservará su consulta.':
+    filtered?'Quite los filtros o pruebe con otro término.':
+    q.type2?'Indique el tema completo. Si busca diabetes tipo 2, escriba DM2.':
+    q.incomplete?'Escriba el tema o el código completo.':
+    q.terms.includes('iaas')||/^(?:10|12|15)\d{2}/.test(indicatorKey(q.id))?
+      'Para indicadores de atención hospitalaria, consulte EPSS Hospitales.':
+      'Revise el código o pruebe con otro término.';
+  return '<div class="empty-state"><h2>Sin coincidencias en esta sección</h2><p>'+hint+
     '</p>'+jump+' <button type="button" class="btn ghost" data-reset>Limpiar búsqueda y filtros</button></div>';
 }
 function jumpSection(next) {
@@ -606,11 +666,11 @@ function renderCatalog(){
  $('#catalog-intro').textContent=isMR?'Consulte los indicadores de la referencia MR disponible y abra la ficha que necesita.':isComp?'Consulte los indicadores de apoyo cuando los necesite, con sus fuentes y criterios.':'Encuentre qué se evalúa y cómo debe quedar registrado en cada ficha publicada.';
  $('#catalog-status').innerHTML=isMR?`${svg('calendar')}<div><b>${mrSet.items.length} indicadores de referencia MR · 2026.</b><p>${esc(mrSet.referenceLabel)}. Las incorporaciones se identifican en cada ficha.</p></div>`:`${svg(isComp?'file':'check')}<div><b>${isComp?'Complementarios separados de la evaluación.':'Fichas técnicas EPSS 2024-2028.'}</b><p>${isComp?'Aportan contexto para el seguimiento; su presencia no los convierte en miembros de la MR.':'Consulta del diseño aplicable para 2027. Revise el código, el ámbito y la versión de cada ficha.'}</p></div>`;
  }
- const {list:result,others}=renderMatches(q,combined);
+ const {list:result,others,filtered}=renderMatches(q,combined);
 
  $('#results-heading').textContent=combined?'Resultados de todas las secciones':isMR?'Indicadores MR · I y II trimestre 2026':isComp?'Complementarios por tema':'Fichas de evaluación';
  $('#result-count').textContent=`${result.length} ${result.length===1?'indicador':'indicadores'}${activeTopic!=='all'?' · '+categories[activeTopic]:''}`;
- $('#cards').innerHTML=result.length?result.map(item=>card(item,q,combined)).join(''):emptyResults(others);
+ $('#cards').innerHTML=result.length?result.map(item=>card(item,q,combined)).join(''):emptyResults(others,q,filtered);
  highlightTerms('#cards .ficha-card h3,#cards .ficha-card > p',q);
  usage.refresh();
  $$('[data-topic]').forEach(b=>b.classList.toggle('active',b.dataset.topic===activeTopic));
@@ -858,7 +918,7 @@ async function requestInstall(){
 // En una instalación limpia la página ya recibió los JSON de esta edición.
 // Entregar una copia temporal al instalador antes de registrar el servicio.
 // No intervenir en actualizaciones ni en la caché de una edición activa.
-const INITIAL_CACHE='inicio:epss-dripssha-20261214-r4';
+const INITIAL_CACHE='inicio:epss-dripssha-20261215-r5';
 function firstCopies(responses){
  if(!navigator.serviceWorker||navigator.serviceWorker.controller||!('caches' in window))return [];
  return responses.filter(r=>r.status===200&&!r.redirected).map(r=>r.clone());
@@ -982,5 +1042,5 @@ $('#search').addEventListener('input',renderCatalog);$('#sort-filter').addEventL
 window.addEventListener('hashchange',useHash);window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=isAppInstalled()?null:e;updateInstallButton();});window.addEventListener('appinstalled',()=>{installPrompt=null;syncInstallState();});$('#native-install').addEventListener('click',requestInstall);
 if(installDisplay?.addEventListener)installDisplay.addEventListener('change',syncInstallState);else installDisplay?.addListener?.(syncInstallState);window.addEventListener('pageshow',syncInstallState);document.addEventListener('visibilitychange',syncInstallState);syncInstallState();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#install-modal').classList.contains('hidden'))closeInstall();else if(activeId)closeDetail();}if(e.key==='/'&&!e.target.matches('input,textarea,select')&&!document.body.classList.contains('modal-open')){e.preventDefault();if(!isCatalog())setView('evaluacion');$('#search').focus();}if(e.key==='Tab'&&document.body.classList.contains('modal-open')){const modal=!$('#install-modal').classList.contains('hidden')?$('#install-modal'):$('#detail-modal'),n=[...modal.querySelectorAll('button,a[href],input,select,summary,[tabindex="0"]')].filter(el=>!el.hidden&&!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');if(!n.length)return;if(!modal.contains(document.activeElement)){e.preventDefault();n[0].focus();return;}if(e.shiftKey&&document.activeElement===n[0]){e.preventDefault();n.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===n.at(-1)){e.preventDefault();n[0].focus();}}});
-async function init(){fillIcons();try{const res=await Promise.all([fetch('assets/catalogo.json?v=20261214-r4',{cache:'no-cache'}),fetch('assets/mr.json?v=20261214-r4',{cache:'no-cache'})]);if(res.some(r=>!r.ok))throw Error('No se pudo cargar el catálogo.');const copies=firstCopies(res);const [c,m]=await Promise.all(res.map(r=>r.json()));all=c.items;archived=c.archivedItems||[];categories=c.categories;documents=c.documents;window.EPSSDocumentViewer?.setCatalog?.(documents);docById=new Map(documents.map(d=>[d.id,d]));mrSet=m.currentSet||{};historicalSet=m.historicalSets?.[0]||{};mrByFamily=new Map((mrSet.items||[]).map(x=>[x.family,x]));mrHistoryByFamily=new Map((historicalSet.items||[]).map(x=>[x.family,x]));mrPendingByFamily=new Map((mrSet.pendingParticipation||[]).map(x=>[x.family,x]));restoreBookmarks();codeEntries=all.flatMap(item=>(item.cie10||[]).map(e=>({...e,itemId:item.id,itemCode:item.code||'',itemTitle:item.title,categoryId:item.categoryId})));$('#count-mr').textContent=String(mrSet.items?.length||0);$('#count-mr').title='Referencia I y II trimestre 2026: '+mrSet.items.length+' indicadores';$('#count-evaluation').textContent=all.filter(x=>x.kind==='evaluation').length;$('#count-complementary').textContent=all.filter(x=>x.kind==='complementary').length;$('#total-side').textContent=all.filter(x=>x.kind==='evaluation').length;$('#mr-explanation .mr-explanation-body').innerHTML=`<p>La MR combina resultados y metas alcanzadas. El informe anual 2025 describe una suma de porcentajes, con cada resultado limitado a un máximo de 100 %, multiplicada por la proporción de metas cumplidas.</p><div class="mr-formula"><span>MR</span><span>=</span><span>Suma de resultados</span><span>×</span><span class="fraction"><span>Metas alcanzadas</span><span>Total de metas evaluadas</span></span></div><p class="small-text">La referencia de consulta de esta edición corresponde al I y II trimestre de 2026, con 24 indicadores. Las metas y los requisitos se consultan en cada ficha.</p><a class="source-link" href="assets/informe-epss-pna-2025.pdf#page=205" target="_blank" rel="noopener">${svg('file')}Metodología general · informe anual 2025, anexo 12.1</a>`;enableSearch();renderTopics();renderFavorites();renderCodes();renderChanges();renderSources();useHash();offline(copies);analytics();}catch(e){$('#cards').innerHTML=`<div class="empty-state"><h2>No se pudo abrir el catálogo</h2><p>Revise la conexión y vuelva a intentarlo. Los archivos guardados se conservan.</p><button class="btn" id="retry-catalog" type="button">Reintentar</button></div>`;$('#retry-catalog')?.addEventListener('click',()=>location.reload());$('#catalog-status').innerHTML=`${svg('info')}<div>El contenido no está disponible en esta sesión. No se muestran contadores ni fichas incompletas.</div>`;}}
+async function init(){fillIcons();try{const res=await Promise.all([fetch('assets/catalogo.json?v=20261215-r5',{cache:'no-cache'}),fetch('assets/mr.json?v=20261215-r5',{cache:'no-cache'})]);if(res.some(r=>!r.ok))throw Error('No se pudo cargar el catálogo.');const copies=firstCopies(res);const [c,m]=await Promise.all(res.map(r=>r.json()));all=c.items;archived=c.archivedItems||[];categories=c.categories;documents=c.documents;window.EPSSDocumentViewer?.setCatalog?.(documents);docById=new Map(documents.map(d=>[d.id,d]));mrSet=m.currentSet||{};historicalSet=m.historicalSets?.[0]||{};mrByFamily=new Map((mrSet.items||[]).map(x=>[x.family,x]));mrHistoryByFamily=new Map((historicalSet.items||[]).map(x=>[x.family,x]));mrPendingByFamily=new Map((mrSet.pendingParticipation||[]).map(x=>[x.family,x]));restoreBookmarks();codeEntries=all.flatMap(item=>(item.cie10||[]).map(e=>({...e,itemId:item.id,itemCode:item.code||'',itemTitle:item.title,categoryId:item.categoryId})));$('#count-mr').textContent=String(mrSet.items?.length||0);$('#count-mr').title='Referencia I y II trimestre 2026: '+mrSet.items.length+' indicadores';$('#count-evaluation').textContent=all.filter(x=>x.kind==='evaluation').length;$('#count-complementary').textContent=all.filter(x=>x.kind==='complementary').length;$('#total-side').textContent=all.filter(x=>x.kind==='evaluation').length;$('#mr-explanation .mr-explanation-body').innerHTML=`<p>La MR combina resultados y metas alcanzadas. El informe anual 2025 describe una suma de porcentajes, con cada resultado limitado a un máximo de 100 %, multiplicada por la proporción de metas cumplidas.</p><div class="mr-formula"><span>MR</span><span>=</span><span>Suma de resultados</span><span>×</span><span class="fraction"><span>Metas alcanzadas</span><span>Total de metas evaluadas</span></span></div><p class="small-text">La referencia de consulta de esta edición corresponde al I y II trimestre de 2026, con 24 indicadores. Las metas y los requisitos se consultan en cada ficha.</p><a class="source-link" href="assets/informe-epss-pna-2025.pdf#page=205" target="_blank" rel="noopener">${svg('file')}Metodología general · informe anual 2025, anexo 12.1</a>`;enableSearch();renderTopics();renderFavorites();renderCodes();renderChanges();renderSources();useHash();offline(copies);analytics();}catch(e){$('#cards').innerHTML=`<div class="empty-state"><h2>No se pudo abrir el catálogo</h2><p>Revise la conexión y vuelva a intentarlo. Los archivos guardados se conservan.</p><button class="btn" id="retry-catalog" type="button">Reintentar</button></div>`;$('#retry-catalog')?.addEventListener('click',()=>location.reload());$('#catalog-status').innerHTML=`${svg('info')}<div>El contenido no está disponible en esta sesión. No se muestran contadores ni fichas incompletas.</div>`;}}
 init();
