@@ -27,7 +27,7 @@
       suffix + '</summary><div class="ft-content">' + content + '</div></details>';
   }
 
-  function codeDirectory(item, selectedCode) {
+  function codeDirectory(item, selectedCode, difference) {
     const codes = item.officialCodes || [];
     if (codes.length < 2) return '';
     const choices = codes.map(code => {
@@ -38,9 +38,9 @@
         (label ? '<p>' + escape(label) + '</p>' : '') + '</li>';
     }).join('');
     const design = item.designPage && item.sourceFile !== designFile
-      ? link(designFile, item.designPage, 'Diseño EPSS 2027', 'Diseño 2027, pág. ' + item.designPage) : '';
+      ? link(designFile, item.designPage, 'Diseño EPSS 2027', 'Diseño 2027' + (difference?.design ? ' ' + difference.design : '') + ', pág. ' + item.designPage) : '';
     return panel('codes', 'Códigos de esta ficha (' + codes.length + ')',
-      '<ul class="ft-code-list">' + choices + '</ul><div class="ft-actions">' + source(item, 'Ver ficha original') + design + '</div>');
+      '<ul class="ft-code-list">' + choices + '</ul><div class="ft-actions">' + source(item, difference?.individual ? 'Ficha individual ' + difference.individual : 'Ver ficha original') + design + '</div>');
   }
 
   // Only use explicitly labelled exclusions. Restrict to a single definition,
@@ -239,12 +239,12 @@
       cards + transferTimes(item, all));
   }
 
-  function mount({item, all, archived, mrSet, selectedCode}) {
+  function mount({item, all, archived, mrSet, selectedCode, difference}) {
     const surface = document.getElementById('detail-body');
     const anchor = surface?.querySelector('.detail-actions');
     if (!anchor) return;
     surface.querySelectorAll('.ft-tools').forEach(el => el.remove());
-    const content = codeDirectory(item, selectedCode) + versions(item, all, archived, mrSet) +
+    const content = codeDirectory(item, selectedCode, difference) + versions(item, all, archived, mrSet) +
       timing(item, all) + (item.historical ? '' : review(item, all));
     if (!content) return;
     anchor.insertAdjacentHTML('afterend', '<div class="ft-tools">' + content + '</div>');
