@@ -8,7 +8,13 @@
 
 /* El panel se abre opaco y los controles táctiles conservan un área útil. */
 @media screen {
- #detail-modal .detail-panel {animation:none}
+ /* Reservar la zona del sistema fuera del panel que se desplaza.
+    La cabecera y el cierre se mantienen dentro del área útil al girar el teléfono. */
+ #detail-modal {
+   padding:env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+           env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+ }
+ #detail-modal .detail-panel {animation:none;min-width:0}
 }
 @media screen and (max-width:1023px), screen and (pointer:coarse) {
  .close-btn,#install-modal .close-btn,.favorite-btn,.topbar-actions .icon-btn,
